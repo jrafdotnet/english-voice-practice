@@ -7,7 +7,7 @@ const STORAGE_API_KEY = 'english_voice_gemini_api_key';
 const STORAGE_SPEED_KEY = 'english_voice_speech_rate';
 const STORAGE_VOICE_KEY = 'english_voice_selected_name';
 const STORAGE_SAVED_JSONS_KEY = 'english_voice_saved_datasets_v1';
-const GEMINI_MODEL = 'gemini-2.5-flash-lite';
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 // ==========================================
 // 1. NAVEGACIÓN DE PESTAÑAS
