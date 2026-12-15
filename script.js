@@ -1,41 +1,50 @@
 let originalItems = [];
 let shuffledItems = [];
 let currentIndex = -1;
-let isTextVisible = false; // Oculto por defecto
+let isTextVisible = false;
 
 const STORAGE_API_KEY = 'english_voice_gemini_api_key';
 const STORAGE_SPEED_KEY = 'english_voice_speech_rate';
 const STORAGE_VOICE_KEY = 'english_voice_selected_name';
+const STORAGE_SAVED_JSONS_KEY = 'english_voice_saved_datasets_v1';
+const GEMINI_MODEL = 'gemini-2.5-flash-lite';
 
-// DOM Elements
+// ==========================================
+// 1. NAVEGACIÓN DE PESTAÑAS
+// ==========================================
+const tabBtnPractice = document.getElementById('tab-btn-practice');
+const tabBtnCreator = document.getElementById('tab-btn-creator');
+const tabPractice = document.getElementById('tab-practice');
+const tabCreator = document.getElementById('tab-creator');
+
+function switchTab(target) {
+  const isPractice = target === 'practice';
+  tabBtnPractice.classList.toggle('active', isPractice);
+  tabBtnPractice.setAttribute('aria-selected', String(isPractice));
+  tabPractice.classList.toggle('hidden', !isPractice);
+
+  tabBtnCreator.classList.toggle('active', !isPractice);
+  tabBtnCreator.setAttribute('aria-selected', String(!isPractice));
+  tabCreator.classList.toggle('hidden', isPractice);
+
+  if (!isPractice) {
+    renderSavedDatasetsList();
+  } else {
+    populateSavedJsonDropdown();
+  }
+}
+
+tabBtnPractice.addEventListener('click', () => switchTab('practice'));
+tabBtnCreator.addEventListener('click', () => switchTab('creator'));
+
+// ==========================================
+// 2. GESTIÓN DE GEMINI API KEY
+// ==========================================
 const apiKeyInput = document.getElementById('gemini-api-key-input');
 const saveApiKeyBtn = document.getElementById('save-api-key-btn');
 const clearApiKeyBtn = document.getElementById('clear-api-key-btn');
 const apiKeyStatus = document.getElementById('api-key-status');
 
-const speedSelect = document.getElementById('speed-select');
-const voiceSelect = document.getElementById('voice-select');
-
-const sourceRadios = document.querySelectorAll('input[name="json-source"]');
-const serverPanel = document.getElementById('server-panel');
-const uploadPanel = document.getElementById('upload-panel');
-const serverJsonSelect = document.getElementById('server-json-select');
-const fileInput = document.getElementById('json-file');
-const fileStatus = document.getElementById('file-status');
-
-const progressEl = document.getElementById('progress');
-const toggleVisibilityBtn = document.getElementById('toggle-visibility-btn');
-const questionImage = document.getElementById('question-image');
-const questionText = document.getElementById('question-text');
-const repeatBtn = document.getElementById('repeat-btn');
-const micBtn = document.getElementById('mic-btn');
-const nextBtn = document.getElementById('next-btn');
-const statusEl = document.getElementById('status');
-const userAnswerEl = document.getElementById('user-answer');
-const starRatingEl = document.getElementById('star-rating');
-const feedbackEl = document.getElementById('feedback');
-
-// API Key management (localStorage)
 function refreshApiKeyStatus() {
   const saved = localStorage.getItem(STORAGE_API_KEY);
   if (saved) {
@@ -43,7 +52,7 @@ function refreshApiKeyStatus() {
     apiKeyStatus.textContent = '✅ API key saved in this browser';
   } else {
     apiKeyInput.value = '';
-    apiKeyStatus.textContent = '⚠️ No API key saved (required for open questions)';
+    apiKeyStatus.textContent = '⚠️ No API key saved (required for AI features)';
   }
 }
 
@@ -64,7 +73,12 @@ clearApiKeyBtn.addEventListener('click', () => {
 
 refreshApiKeyStatus();
 
-// Speech Speed & Voices (2 to 3 English voices)
+// ==========================================
+// 3. VOCES TTS (ESCRITORIO Y MÓVIL)
+// ==========================================
+const speedSelect = document.getElementById('speed-select');
+const voiceSelect = document.getElementById('voice-select');
+const voiceCountEl = document.getElementById('voice-count');
 const synth = window.speechSynthesis;
 let availableVoices = [];
 
@@ -79,21 +93,51 @@ speedSelect.addEventListener('change', () => {
   localStorage.setItem(STORAGE_SPEED_KEY, speedSelect.value);
 });
 
+// Clasifica y prioriza voces US/UK (masculina y femenina) en escritorio y móviles
+function classifyEnglishVoice(voice) {
+  const name = (voice.name || '').toLowerCase();
+  const lang = (voice.lang || '').toLowerCase();
+
+  const isGoogle = name.includes('google');
+  const isUS = lang.startsWith('en-us') || name.includes('united states') || name.includes('us english');
+  const isUK = lang.startsWith('en-gb') || name.includes('united kingdom') || name.includes('uk english');
+
+  // Patrones conocidos de voces femeninas y masculinas en Chrome, Android TTS e iOS
+  const femaleHints = ['female', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'nicky', 'ava', 'allison', 'susan', 'zira', 'jenny', 'aria', 'sfg', 'tpf', 'iol'];
+  const maleHints = ['male', 'daniel', 'alex', 'aaron', 'fred', 'oliver', 'arthur', 'gordon', 'david', 'mark', 'guy', 'ryan', 'iob', 'iom', 'tpd'];
+
+  let genderTag = '';
+  if (femaleHints.some((h) => name.includes(h))) genderTag = '♀';
+  else if (maleHints.some((h) => name.includes(h))) genderTag = '♂';
+
+  let priority = 50;
+  if (isGoogle && isUS) priority = 1;
+  else if (isGoogle && isUK && name.includes('female')) priority = 2;
+  else if (isGoogle && isUK && name.includes('male')) priority = 3;
+  else if (isGoogle && isUK) priority = 4;
+  else if (isUS && genderTag === '♂') priority = 5;
+  else if (isUS && genderTag === '♀') priority = 6;
+  else if (isUS) priority = 7;
+  else if (isUK && genderTag === '♀') priority = 8;
+  else if (isUK && genderTag === '♂') priority = 9;
+  else if (isUK) priority = 10;
+
+  return { voice, priority, genderTag };
+}
+
 function populateVoiceOptions() {
   if (!synth) return;
   const allVoices = synth.getVoices() || [];
+  const englishVoices = allVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
 
-  const englishVoices = allVoices.filter((v) =>
-    v.lang && v.lang.toLowerCase().startsWith('en')
-  );
+  const classified = englishVoices
+    .map(classifyEnglishVoice)
+    .sort((a, b) => a.priority - b.priority || a.voice.name.localeCompare(b.voice.name));
 
-  englishVoices.sort((a, b) => {
-    const aScore = a.lang.toLowerCase().startsWith('en-us') ? 0 : a.lang.toLowerCase().startsWith('en-gb') ? 1 : 2;
-    const bScore = b.lang.toLowerCase().startsWith('en-us') ? 0 : b.lang.toLowerCase().startsWith('en-gb') ? 1 : 2;
-    return aScore - bScore;
-  });
-
-  availableVoices = englishVoices.slice(0, 3);
+  availableVoices = classified.map((c) => c.voice);
+  if (voiceCountEl) {
+    voiceCountEl.textContent = String(availableVoices.length);
+  }
 
   const savedVoiceName = localStorage.getItem(STORAGE_VOICE_KEY);
   voiceSelect.innerHTML = '';
@@ -106,10 +150,11 @@ function populateVoiceOptions() {
     return;
   }
 
-  availableVoices.forEach((voice, idx) => {
+  classified.forEach(({ voice, genderTag }) => {
     const option = document.createElement('option');
     option.value = voice.name;
-    option.textContent = `Voice ${idx + 1}: ${voice.name} (${voice.lang})`;
+    const tagPrefix = genderTag ? `${genderTag} ` : '';
+    option.textContent = `${tagPrefix}${voice.name} (${voice.lang})`;
     voiceSelect.appendChild(option);
   });
 
@@ -130,8 +175,81 @@ populateVoiceOptions();
 if (synth && typeof synth.addEventListener === 'function') {
   synth.addEventListener('voiceschanged', populateVoiceOptions);
 }
+// Reintento diferido para navegadores móviles (Android/iOS) donde getVoices() tarda en poblarse
+setTimeout(populateVoiceOptions, 500);
+setTimeout(populateVoiceOptions, 1500);
 
-// Fisher-Yates shuffle for random order without repetition
+// ==========================================
+// 4. ALMACENAMIENTO LOCAL DE DATASETS JSON
+// ==========================================
+function getSavedDatasets() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SAVED_JSONS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function setSavedDatasets(list) {
+  localStorage.setItem(STORAGE_SAVED_JSONS_KEY, JSON.stringify(list));
+  populateSavedJsonDropdown();
+}
+
+function getTypeLabel(type) {
+  const labels = {
+    qa_closed: 'Q&A + Answers',
+    phrases: 'Phrases',
+    qa_open: 'Open Questions',
+    image_vocab: 'Image Vocab'
+  };
+  return labels[type] || 'Custom JSON';
+}
+
+// ==========================================
+// 5. PESTAÑA PRÁCTICA (FUENTES Y SESIÓN)
+// ==========================================
+const sourceRadios = document.querySelectorAll('input[name="json-source"]');
+const serverPanel = document.getElementById('server-panel');
+const savedPanel = document.getElementById('saved-panel');
+const uploadPanel = document.getElementById('upload-panel');
+const serverJsonSelect = document.getElementById('server-json-select');
+const savedJsonSelect = document.getElementById('saved-json-select');
+const fileInput = document.getElementById('json-file');
+const fileStatus = document.getElementById('file-status');
+
+const progressEl = document.getElementById('progress');
+const toggleVisibilityBtn = document.getElementById('toggle-visibility-btn');
+const questionImage = document.getElementById('question-image');
+const questionText = document.getElementById('question-text');
+const repeatBtn = document.getElementById('repeat-btn');
+const micBtn = document.getElementById('mic-btn');
+const nextBtn = document.getElementById('next-btn');
+const statusEl = document.getElementById('status');
+const userAnswerEl = document.getElementById('user-answer');
+const starRatingEl = document.getElementById('star-rating');
+const feedbackEl = document.getElementById('feedback');
+
+function populateSavedJsonDropdown() {
+  const saved = getSavedDatasets();
+  const previousValue = savedJsonSelect.value;
+  savedJsonSelect.innerHTML = '<option value="">-- Select a saved JSON --</option>';
+
+  saved.forEach((ds) => {
+    const opt = document.createElement('option');
+    opt.value = ds.id;
+    opt.textContent = `${ds.name} (${ds.items.length} items)`;
+    savedJsonSelect.appendChild(opt);
+  });
+
+  if (previousValue && saved.some((d) => d.id === previousValue)) {
+    savedJsonSelect.value = previousValue;
+  }
+}
+
+populateSavedJsonDropdown();
+
 function shuffleArray(array) {
   const copy = [...array];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -141,22 +259,23 @@ function shuffleArray(array) {
   return copy;
 }
 
-// 1. Radio buttons: Server JSON vs Load JSON
 sourceRadios.forEach((radio) => {
   radio.addEventListener('change', (e) => {
     const mode = e.target.value;
     resetSessionState();
 
+    serverPanel.classList.toggle('hidden', mode !== 'server');
+    savedPanel.classList.toggle('hidden', mode !== 'saved');
+    uploadPanel.classList.toggle('hidden', mode !== 'upload');
+
     if (mode === 'server') {
-      serverPanel.classList.remove('hidden');
-      uploadPanel.classList.add('hidden');
-      fileStatus.textContent = 'Select a JSON file from the dropdown';
-      if (serverJsonSelect.value) {
-        loadServerJson(serverJsonSelect.value);
-      }
+      fileStatus.textContent = 'Select a server JSON from the dropdown';
+      if (serverJsonSelect.value) loadServerJson(serverJsonSelect.value);
+    } else if (mode === 'saved') {
+      populateSavedJsonDropdown();
+      fileStatus.textContent = 'Select a saved dataset from localStorage';
+      if (savedJsonSelect.value) loadSavedDatasetById(savedJsonSelect.value);
     } else {
-      serverPanel.classList.add('hidden');
-      uploadPanel.classList.remove('hidden');
       fileStatus.textContent = 'No file loaded';
     }
   });
@@ -194,11 +313,6 @@ function normalizeBase64ImageSrc(rawImage) {
   return `data:image/png;base64,${trimmed}`;
 }
 
-// Normaliza y valida:
-// - Solo frase: { phrase: "..." }
-// - Imagen + respuesta: { image: "base64...", answer: "..." } (o answers: ["..."])
-// - Pregunta + respuestas: { question: "...", answers: ["..."] }
-// - Solo pregunta abierta: { question: "..." }
 function parseAndNormalizeDataset(rawData) {
   if (!Array.isArray(rawData) || rawData.length === 0) {
     throw new Error('JSON must be a non-empty array.');
@@ -293,31 +407,42 @@ function handleLoadError(sourceLabel) {
   toggleVisibilityBtn.disabled = true;
 }
 
-// 1a. Fetch JSON from server dropdown
 async function loadServerJson(url) {
   if (!url) return;
   fileStatus.textContent = `⏳ Loading ${url}...`;
   try {
     const response = await fetch(url, { cache: 'no-store' });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const json = await response.json();
     initializeDataset(json, url.split('/').pop());
-  } catch (err) {
+  } catch {
     handleLoadError(url);
   }
 }
 
-serverJsonSelect.addEventListener('change', (e) => {
-  if (e.target.value) {
-    loadServerJson(e.target.value);
-  } else {
+function loadSavedDatasetById(id) {
+  const dataset = getSavedDatasets().find((d) => d.id === id);
+  if (!dataset) {
     resetSessionState();
+    return;
   }
+  try {
+    initializeDataset(dataset.items, dataset.name);
+  } catch {
+    handleLoadError(dataset.name);
+  }
+}
+
+serverJsonSelect.addEventListener('change', (e) => {
+  if (e.target.value) loadServerJson(e.target.value);
+  else resetSessionState();
 });
 
-// 1b. Load JSON file from device
+savedJsonSelect.addEventListener('change', (e) => {
+  if (e.target.value) loadSavedDatasetById(e.target.value);
+  else resetSessionState();
+});
+
 fileInput.addEventListener('change', (event) => {
   const file = event.target.files[0];
   if (!file) return;
@@ -327,14 +452,16 @@ fileInput.addEventListener('change', (event) => {
     try {
       const parsedData = JSON.parse(e.target.result);
       initializeDataset(parsedData, file.name);
-    } catch (err) {
+    } catch {
       handleLoadError(file.name);
     }
   };
   reader.readAsText(file);
 });
 
-// 2. Text-to-Speech (TTS) in English with selected speed & voice
+// ==========================================
+// 6. TTS Y RECONOCIMIENTO DE VOZ (STT)
+// ==========================================
 function speak(text) {
   if (!synth || !text) return;
   synth.cancel();
@@ -358,13 +485,7 @@ function speak(text) {
   }, 150);
 }
 
-// 3. Speech-to-Text (STT) in English with 3 alternatives
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-if (!SpeechRecognition) {
-  alert('Your browser does not support speech recognition. Use Chrome on Android or Safari on iPhone.');
-}
-
 const recognition = SpeechRecognition ? new SpeechRecognition() : null;
 if (recognition) {
   recognition.lang = 'en-US';
@@ -372,53 +493,21 @@ if (recognition) {
   recognition.maxAlternatives = 3;
 }
 
-// Normalize English text & expand common contractions
 function normalizeEnglish(text) {
-  let clean = text
-    .toLowerCase()
-    .replace(/[’‘]/g, "'")
-    .trim();
+  let clean = text.toLowerCase().replace(/[’‘]/g, "'").trim();
 
   const contractions = {
-    "i'm": "i am",
-    "you're": "you are",
-    "he's": "he is",
-    "she's": "she is",
-    "it's": "it is",
-    "we're": "we are",
-    "they're": "they are",
-    "don't": "do not",
-    "doesn't": "does not",
-    "didn't": "did not",
-    "can't": "cannot",
-    "cannot": "can not",
-    "won't": "will not",
-    "wouldn't": "would not",
-    "couldn't": "could not",
-    "shouldn't": "should not",
-    "isn't": "is not",
-    "aren't": "are not",
-    "wasn't": "was not",
-    "weren't": "were not",
-    "haven't": "have not",
-    "hasn't": "has not",
-    "hadn't": "had not",
-    "i've": "i have",
-    "you've": "you have",
-    "we've": "we have",
-    "they've": "they have",
-    "i'll": "i will",
-    "you'll": "you will",
-    "he'll": "he will",
-    "she'll": "she will",
-    "we'll": "we will",
-    "they'll": "they will",
-    "what's": "what is",
-    "where's": "where is",
-    "who's": "who is",
-    "that's": "that is",
-    "there's": "there is",
-    "let's": "let us"
+    "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is",
+    "it's": "it is", "we're": "we are", "they're": "they are", "don't": "do not",
+    "doesn't": "does not", "didn't": "did not", "can't": "cannot", "cannot": "can not",
+    "won't": "will not", "wouldn't": "would not", "couldn't": "could not",
+    "shouldn't": "should not", "isn't": "is not", "aren't": "are not",
+    "wasn't": "was not", "weren't": "were not", "haven't": "have not",
+    "hasn't": "has not", "hadn't": "had not", "i've": "i have", "you've": "you have",
+    "we've": "we have", "they've": "they have", "i'll": "i will", "you'll": "you will",
+    "he'll": "he will", "she'll": "she will", "we'll": "we will", "they'll": "they will",
+    "what's": "what is", "where's": "where is", "who's": "who is", "that's": "that is",
+    "there's": "there is", "let's": "let us"
   };
 
   for (const [shortForm, fullForm] of Object.entries(contractions)) {
@@ -432,14 +521,12 @@ function normalizeEnglish(text) {
     .trim();
 }
 
-// Calcula palabras coincidentes EN ORDEN (LCS sobre palabras)
 function orderedMatchedWordsCount(expectedWords, spokenWords) {
   const m = expectedWords.length;
   const n = spokenWords.length;
   if (m === 0 || n === 0) return 0;
 
   const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
       if (expectedWords[i - 1] === spokenWords[j - 1]) {
@@ -449,11 +536,9 @@ function orderedMatchedWordsCount(expectedWords, spokenWords) {
       }
     }
   }
-
   return dp[m][n];
 }
 
-// Evalúa frases o respuestas cerradas por orden y número de palabras correctas
 function evaluateClosedSpeech(alternatives, validTargets) {
   let bestResult = {
     stars: 0,
@@ -484,17 +569,8 @@ function evaluateClosedSpeech(alternatives, validTargets) {
       else if (ratio >= 0.25) stars = 2;
       else if (matched >= 1) stars = 1;
 
-      if (
-        stars > bestResult.stars ||
-        (stars === bestResult.stars && ratio > bestResult.scoreRatio)
-      ) {
-        bestResult = {
-          stars,
-          matchedWords: matched,
-          totalWords,
-          bestTarget: target,
-          scoreRatio: ratio
-        };
+      if (stars > bestResult.stars || (stars === bestResult.stars && ratio > bestResult.scoreRatio)) {
+        bestResult = { stars, matchedWords: matched, totalWords, bestTarget: target, scoreRatio: ratio };
       }
     }
   }
@@ -502,26 +578,23 @@ function evaluateClosedSpeech(alternatives, validTargets) {
   return bestResult;
 }
 
-// Evalúa preguntas abiertas con Gemini y da ejemplo corto si no es correcta
 async function evaluateOpenQuestionWithGemini(question, spokenAlternatives) {
   const apiKey = localStorage.getItem(STORAGE_API_KEY);
-  if (!apiKey) {
-    throw new Error('Missing Gemini API key.');
-  }
+  if (!apiKey) throw new Error('Missing Gemini API key.');
 
   const prompt = [
     'You are a concise English speaking tutor.',
     `Question: "${question}"`,
     `Spoken transcripts (top alternatives): ${JSON.stringify(spokenAlternatives)}`,
-    'Judge if the student answered the question properly and naturally in English (accept valid personal details like names and natural contractions).',
+    'Judge if the student answered the question properly and naturally in English.',
     'Rate from 0 to 5 stars considering relevance to the question, word order, and English correctness.',
     'Keep "feedback" VERY SHORT (max 1 short sentence).',
-    'If stars < 4 or the answer is wrong/off-topic, start with "Incorrect. You can say: " followed by a brief natural example answer (e.g., "Incorrect. You can say: My name is John.").',
+    'If stars < 4, start with "Incorrect. You can say: " followed by a brief natural example answer.',
     'If stars >= 4, give a short positive note (e.g., "Great answer!").',
     'Respond ONLY with valid JSON: {"stars": 0..5, "feedback": "..."}'
   ].join('\n');
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   const response = await fetch(url, {
     method: 'POST',
@@ -535,9 +608,7 @@ async function evaluateOpenQuestionWithGemini(question, spokenAlternatives) {
     })
   });
 
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
-  }
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
   const data = await response.json();
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
@@ -554,12 +625,9 @@ async function evaluateOpenQuestionWithGemini(question, spokenAlternatives) {
 }
 
 function renderStars(stars) {
-  const filled = '★'.repeat(stars);
-  const empty = '☆'.repeat(5 - stars);
-  return `${filled}${empty} (${stars}/5)`;
+  return `${'★'.repeat(stars)}${'☆'.repeat(5 - stars)} (${stars}/5)`;
 }
 
-// Renderiza la pregunta/frase/imagen respetando si está oculta o visible
 function renderCurrentPrompt() {
   if (currentIndex < 0 || !shuffledItems[currentIndex]) return;
   const item = shuffledItems[currentIndex];
@@ -605,12 +673,10 @@ toggleVisibilityBtn.addEventListener('click', () => {
   renderCurrentPrompt();
 });
 
-// 4. Load next random item
 function loadNextItem() {
   if (shuffledItems.length === 0) return;
 
   currentIndex++;
-
   if (currentIndex >= shuffledItems.length) {
     shuffledItems = shuffleArray(originalItems);
     currentIndex = 0;
@@ -640,7 +706,6 @@ function loadNextItem() {
   }
 }
 
-// Button listeners
 nextBtn.addEventListener('click', loadNextItem);
 
 repeatBtn.addEventListener('click', () => {
@@ -652,16 +717,18 @@ repeatBtn.addEventListener('click', () => {
 });
 
 micBtn.addEventListener('click', () => {
-  if (!recognition) return;
+  if (!recognition) {
+    statusEl.textContent = 'Speech recognition is not supported in this browser.';
+    return;
+  }
   try {
     synth.cancel();
     recognition.start();
-  } catch (error) {
+  } catch {
     recognition.stop();
   }
 });
 
-// Microphone events
 if (recognition) {
   recognition.onstart = () => {
     micBtn.classList.add('listening');
@@ -683,21 +750,13 @@ if (recognition) {
         const aiResult = await evaluateOpenQuestionWithGemini(currentItem.spokenPrompt, alternatives);
         starRatingEl.textContent = renderStars(aiResult.stars);
         feedbackEl.textContent = aiResult.feedback;
-
-        if (aiResult.stars >= 4) {
-          feedbackEl.className = 'feedback correct';
-        } else if (aiResult.stars >= 2) {
-          feedbackEl.className = 'feedback partial';
-        } else {
-          feedbackEl.className = 'feedback incorrect';
-        }
-
+        feedbackEl.className =
+          aiResult.stars >= 4 ? 'feedback correct' : aiResult.stars >= 2 ? 'feedback partial' : 'feedback incorrect';
         speak(aiResult.feedback);
-      } catch (err) {
+      } catch {
         starRatingEl.textContent = '☆☆☆☆☆ (0/5)';
         feedbackEl.textContent = 'Incorrect. Save a valid Gemini API key to evaluate open questions.';
         feedbackEl.className = 'feedback incorrect';
-        console.log(err);
       } finally {
         statusEl.textContent = '';
         micBtn.disabled = false;
@@ -705,7 +764,6 @@ if (recognition) {
       return;
     }
 
-    // Modo cerrado: frase, imagen con respuesta o pregunta con respuestas esperadas
     const result = evaluateClosedSpeech(alternatives, currentItem.expectedTargets);
     starRatingEl.textContent = renderStars(result.stars);
 
@@ -737,3 +795,295 @@ if (recognition) {
     statusEl.textContent = `Microphone error: ${event.error}`;
   };
 }
+
+// ==========================================
+// 7. PESTAÑA 2: CREADOR DE JSON CON GEMINI
+// ==========================================
+const jsonTypeSelect = document.getElementById('json-type-select');
+const jsonNameInput = document.getElementById('json-name-input');
+const jsonVocabInput = document.getElementById('json-vocab-input');
+const generateJsonBtn = document.getElementById('generate-json-btn');
+const creatorStatus = document.getElementById('creator-status');
+
+const previewBox = document.getElementById('preview-box');
+const previewCount = document.getElementById('preview-count');
+const jsonPreviewTextarea = document.getElementById('json-preview-textarea');
+const saveLocalJsonBtn = document.getElementById('save-local-json-btn');
+const exportCurrentJsonBtn = document.getElementById('export-current-json-btn');
+
+const searchSavedInput = document.getElementById('search-saved-input');
+const savedJsonListEl = document.getElementById('saved-json-list');
+const savedTotalBadge = document.getElementById('saved-total-badge');
+
+function buildSchemaInstructions(jsonType) {
+  switch (jsonType) {
+    case 'qa_closed':
+      return [
+        'Return a JSON array of objects with exact keys "question" (string) and "answers" (array of 2 to 4 natural valid English answer strings).',
+        'Example: [{"question": "Conjugate: Verb: be | Simple Present | 3rd Person Negative (with a complement)", "answers": ["he is not ready", "he isn\'t ready", "she is not here"]}]'
+      ].join('\n');
+
+    case 'phrases':
+      return [
+        'Return a JSON array of objects with exact key "phrase" (string, natural English sentence or expression to practice speaking).',
+        'Example: [{"phrase": "Ordering coffee and breakfast"}, {"phrase": "Could I have the bill, please?"}]'
+      ].join('\n');
+
+    case 'qa_open':
+      return [
+        'Return a JSON array of objects with exact key "question" (string, open-ended conversational English question).',
+        'Example: [{"question": "What do you usually do on weekends?"}]'
+      ].join('\n');
+
+    case 'image_vocab':
+      return [
+        'Return a JSON array of objects with exact keys "svg" (a clean, simple, self-contained <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">...</svg> illustration representing the vocabulary word) and "answer" (the exact English word or short noun phrase).',
+        'Example: [{"svg": "<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 120 120\'><circle cx=\'60\' cy=\'60\' r=\'40\' fill=\'#ef4444\'/></svg>", "answer": "red circle"}]'
+      ].join('\n');
+
+    default:
+      return 'Return a valid JSON array.';
+  }
+}
+
+function svgToDataUri(svgString) {
+  const cleanSvg = svgString.trim();
+  const base64 = btoa(unescape(encodeURIComponent(cleanSvg)));
+  return `data:image/svg+xml;base64,${base64}`;
+}
+
+async function generateDatasetWithGemini() {
+  const apiKey = localStorage.getItem(STORAGE_API_KEY);
+  if (!apiKey) {
+    creatorStatus.textContent = '⚠️ Save your Gemini API key above first.';
+    return;
+  }
+
+  const jsonType = jsonTypeSelect.value;
+  const datasetName = jsonNameInput.value.trim();
+  const vocabPrompt = jsonVocabInput.value.trim();
+
+  if (!datasetName) {
+    creatorStatus.textContent = '⚠️ Enter a dataset name.';
+    return;
+  }
+  if (!vocabPrompt) {
+    creatorStatus.textContent = '⚠️ Enter the vocabulary or topic to generate.';
+    return;
+  }
+
+  generateJsonBtn.disabled = true;
+  creatorStatus.textContent = '⏳ Generating JSON with Gemini...';
+
+  const prompt = [
+    'You are an English teaching assistant creating structured practice datasets (CEFR A1-B2).',
+    `Dataset Name: "${datasetName}"`,
+    `Requested Vocabulary / Topic / Instructions: "${vocabPrompt}"`,
+    'Generate between 8 and 15 high-quality items unless the user explicitly requested a different count.',
+    buildSchemaInstructions(jsonType),
+    'Respond ONLY with a valid JSON array (no markdown fences, no commentary).'
+  ].join('\n');
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.4,
+          responseMimeType: 'application/json'
+        }
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+    let parsedItems = JSON.parse(rawText);
+
+    if (!Array.isArray(parsedItems) || parsedItems.length === 0) {
+      throw new Error('Gemini returned an empty or invalid array.');
+    }
+
+    // Si es vocabulario con imagen, convierte el SVG generado a data:image/svg+xml;base64,...
+    if (jsonType === 'image_vocab') {
+      parsedItems = parsedItems.map((entry) => {
+        if (entry.svg && !entry.image) {
+          return {
+            image: svgToDataUri(entry.svg),
+            answer: String(entry.answer || '').trim()
+          };
+        }
+        return entry;
+      });
+    }
+
+    // Valida compatibilidad con el reproductor principal
+    parseAndNormalizeDataset(parsedItems);
+
+    jsonPreviewTextarea.value = JSON.stringify(parsedItems, null, 2);
+    previewCount.textContent = `${parsedItems.length} items ready`;
+    previewBox.classList.remove('hidden');
+    creatorStatus.textContent = '✅ JSON generated! Review, save to localStorage, or export.';
+  } catch (err) {
+    creatorStatus.textContent = `❌ Generation failed: ${err.message}`;
+  } finally {
+    generateJsonBtn.disabled = false;
+  }
+}
+
+generateJsonBtn.addEventListener('click', generateDatasetWithGemini);
+
+function downloadJsonFile(filename, dataObject) {
+  const safeName = filename
+    .toLowerCase()
+    .replace(/[^a-z0-9-_]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'english-practice';
+
+  const blob = new Blob([JSON.stringify(dataObject, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${safeName}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+saveLocalJsonBtn.addEventListener('click', () => {
+  const name = jsonNameInput.value.trim();
+  if (!name) {
+    creatorStatus.textContent = '⚠️ Enter a dataset name before saving.';
+    return;
+  }
+
+  try {
+    const items = JSON.parse(jsonPreviewTextarea.value);
+    parseAndNormalizeDataset(items);
+
+    const list = getSavedDatasets();
+    const newEntry = {
+      id: `ds_${Date.now()}`,
+      name,
+      type: jsonTypeSelect.value,
+      vocabulary: jsonVocabInput.value.trim(),
+      createdAt: new Date().toISOString(),
+      items
+    };
+
+    list.unshift(newEntry);
+    setSavedDatasets(list);
+    renderSavedDatasetsList();
+    creatorStatus.textContent = `💾 Saved "${name}" to localStorage!`;
+  } catch (err) {
+    creatorStatus.textContent = `❌ Invalid JSON in preview: ${err.message}`;
+  }
+});
+
+exportCurrentJsonBtn.addEventListener('click', () => {
+  try {
+    const items = JSON.parse(jsonPreviewTextarea.value);
+    const name = jsonNameInput.value.trim() || 'english-practice';
+    downloadJsonFile(name, items);
+  } catch (err) {
+    creatorStatus.textContent = `❌ Cannot export invalid JSON: ${err.message}`;
+  }
+});
+
+// ==========================================
+// 8. LISTAR, BUSCAR, EXPORTAR Y CARGAR GUARDADOS
+// ==========================================
+function renderSavedDatasetsList() {
+  const all = getSavedDatasets();
+  savedTotalBadge.textContent = String(all.length);
+
+  const query = (searchSavedInput.value || '').toLowerCase().trim();
+  const filtered = query
+    ? all.filter((ds) => {
+        const inName = (ds.name || '').toLowerCase().includes(query);
+        const inVocab = (ds.vocabulary || '').toLowerCase().includes(query);
+        const inType = getTypeLabel(ds.type).toLowerCase().includes(query);
+        const inContent = JSON.stringify(ds.items).toLowerCase().includes(query);
+        return inName || inVocab || inType || inContent;
+      })
+    : all;
+
+  if (filtered.length === 0) {
+    savedJsonListEl.innerHTML = `<p class="empty-msg">${
+      all.length === 0 ? 'No saved JSON datasets yet.' : 'No datasets match your search.'
+    }</p>`;
+    return;
+  }
+
+  savedJsonListEl.innerHTML = '';
+
+  filtered.forEach((ds) => {
+    const card = document.createElement('div');
+    card.className = 'saved-item-card';
+
+    const dateStr = ds.createdAt ? new Date(ds.createdAt).toLocaleDateString() : '';
+
+    card.innerHTML = `
+      <div class="saved-item-top">
+        <div>
+          <div class="saved-item-title">${escapeHtml(ds.name)}</div>
+          <div class="saved-item-meta">${getTypeLabel(ds.type)} • ${ds.items.length} items • ${dateStr}</div>
+        </div>
+      </div>
+      <div class="saved-item-actions">
+        <button type="button" class="small-btn success-btn" data-action="practice" data-id="${ds.id}">▶ Practice</button>
+        <button type="button" class="small-btn" data-action="export" data-id="${ds.id}">⬇️ Export</button>
+        <button type="button" class="small-btn danger-btn" data-action="delete" data-id="${ds.id}">🗑️</button>
+      </div>
+    `;
+
+    savedJsonListEl.appendChild(card);
+  });
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+searchSavedInput.addEventListener('input', renderSavedDatasetsList);
+
+savedJsonListEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+
+  const action = btn.dataset.action;
+  const id = btn.dataset.id;
+  const list = getSavedDatasets();
+  const target = list.find((d) => d.id === id);
+  if (!target) return;
+
+  if (action === 'practice') {
+    switchTab('practice');
+    document.getElementById('source-saved').checked = true;
+    serverPanel.classList.add('hidden');
+    savedPanel.classList.remove('hidden');
+    uploadPanel.classList.add('hidden');
+    populateSavedJsonDropdown();
+    savedJsonSelect.value = target.id;
+    loadSavedDatasetById(target.id);
+  } else if (action === 'export') {
+    downloadJsonFile(target.name, target.items);
+  } else if (action === 'delete') {
+    const updated = list.filter((d) => d.id !== id);
+    setSavedDatasets(updated);
+    renderSavedDatasetsList();
+  }
+});
+
+renderSavedDatasetsList();

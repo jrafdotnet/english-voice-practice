@@ -2,16 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>English Voice Practice</title>
 
-  <!-- Ícono para pestaña de navegador -->
   <link rel="icon" type="image/png" href="./icon.png">
-
-  <!-- Ícono para acceso directo en iPhone / iPad -->
   <link rel="apple-touch-icon" href="./icon.png">
-
-  <!-- Manifiesto para acceso directo en Android -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0066cc">
 
@@ -19,9 +14,35 @@
 </head>
 <body>
   <div class="container">
-    <h2>English Voice Practice</h2>
+    <header class="app-header">
+      <h2>English Voice Practice</h2>
 
-    <!-- API Key local (BYOK - guardada en este navegador) -->
+      <!-- Navegación por pestañas -->
+      <nav class="tabs-nav" role="tablist" aria-label="Main sections">
+        <button
+          type="button"
+          id="tab-btn-practice"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-practice"
+        >
+          🎧 Practice
+        </button>
+        <button
+          type="button"
+          id="tab-btn-creator"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-creator"
+        >
+          ✨ AI JSON Creator
+        </button>
+      </nav>
+    </header>
+
+    <!-- API Key local compartida por ambas pestañas -->
     <details class="api-key-box">
       <summary>🔑 Gemini API Key (Saved in browser)</summary>
       <div class="api-key-controls">
@@ -37,81 +58,173 @@
       <span id="api-key-status" class="file-status"></span>
     </details>
 
-    <!-- Ajustes de voz y velocidad TTS -->
-    <div class="voice-settings">
-      <div class="setting-field">
-        <label for="speed-select">⚡ Speed</label>
-        <select id="speed-select" aria-label="Speech speed">
-          <option value="0.75">Low (Baja)</option>
-          <option value="0.95" selected>Medium (Media)</option>
-          <option value="1.2">Fast (Rápida)</option>
-        </select>
+    <!-- ==========================================
+         PESTAÑA 1: PRÁCTICA (LISTENING & SPEAKING)
+         ========================================== -->
+    <main id="tab-practice" class="tab-panel active" role="tabpanel">
+      <!-- Ajustes de voz y velocidad TTS -->
+      <div class="voice-settings">
+        <div class="setting-field">
+          <label for="speed-select">⚡ Speed</label>
+          <select id="speed-select" aria-label="Speech speed">
+            <option value="0.75">Low (0.75x)</option>
+            <option value="0.95" selected>Medium (0.95x)</option>
+            <option value="1.2">Fast (1.2x)</option>
+          </select>
+        </div>
+
+        <div class="setting-field">
+          <label for="voice-select">🗣️ Voice (<span id="voice-count">0</span>)</label>
+          <select id="voice-select" aria-label="Select English voice">
+            <option value="">Default English Voice</option>
+          </select>
+        </div>
       </div>
 
-      <div class="setting-field">
-        <label for="voice-select">🗣️ Voice</label>
-        <select id="voice-select" aria-label="Select English voice">
-          <option value="">Default English Voice</option>
-        </select>
+      <!-- Fuente del JSON: Servidor, Guardados en LocalStorage o Subir archivo -->
+      <div class="source-section">
+        <div class="radio-group" role="radiogroup" aria-label="JSON Source">
+          <label class="radio-option">
+            <input type="radio" name="json-source" id="source-server" value="server" checked>
+            <span>🌐 Server</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="json-source" id="source-saved" value="saved">
+            <span>💾 Saved</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="json-source" id="source-upload" value="upload">
+            <span>📂 File</span>
+          </label>
+        </div>
+
+        <!-- Opción 1: JSON en el servidor -->
+        <div id="server-panel" class="source-panel">
+          <select id="server-json-select" aria-label="Select server JSON">
+            <option value="">-- Select a server JSON --</option>
+            <option value="./data/all_100_verbs_12_tenses_without_answers.json">100 Verbs 12 tenses</option>
+            <option value="./data/questions-only.json">Open Questions (questions-only.json)</option>
+            <option value="./data/qa-sample.json">Q&amp;A Sample (qa-sample.json)</option>
+            <option value="./data/phrases-sample.json">Phrases Sample (phrases-sample.json)</option>
+            <option value="./data/kitchen-items-images.json">Kitchen vocabulary</option>
+          </select>
+        </div>
+
+        <!-- Opción 2: JSON guardados en LocalStorage -->
+        <div id="saved-panel" class="source-panel hidden">
+          <select id="saved-json-select" aria-label="Select saved JSON">
+            <option value="">-- Select a saved JSON --</option>
+          </select>
+        </div>
+
+        <!-- Opción 3: Cargar archivo JSON local -->
+        <div id="upload-panel" class="source-panel hidden">
+          <label for="json-file" class="upload-btn">📂 Choose JSON File (.json)</label>
+          <input type="file" id="json-file" accept=".json,application/json" hidden>
+        </div>
+
+        <span id="file-status" class="file-status">Select a JSON or create one in AI JSON Creator</span>
       </div>
-    </div>
 
-    <!-- Fuente del JSON: Servidor vs Subir archivo -->
-    <div class="source-section">
-      <div class="radio-group" role="radiogroup" aria-label="JSON Source">
-        <label class="radio-option">
-          <input type="radio" name="json-source" id="source-server" value="server" checked>
-          <span>🌐 Server JSON</span>
-        </label>
-        <label class="radio-option">
-          <input type="radio" name="json-source" id="source-upload" value="upload">
-          <span>📂 Load JSON</span>
-        </label>
+      <div class="meta-bar">
+        <p id="progress" class="progress"></p>
+        <button type="button" id="toggle-visibility-btn" class="visibility-btn" disabled>👁️ Show</button>
       </div>
 
-      <!-- Opción 1: Dropdown de JSON en el servidor -->
-      <div id="server-panel" class="source-panel">
-        <select id="server-json-select" aria-label="Select server JSON">
-          <option value="">-- Select a JSON list --</option>
-          <option value="./data/all_100_verbs_12_tenses_without_answers.json">100 Verbs 12 tenses</option>
-          <option value="./data/questions-only.json">Open Questions (questions-only.json)</option>
-          <option value="./data/qa-sample.json">Q&amp;A Sample (qa-sample.json)</option>
-          <option value="./data/phrases-sample.json">Phrases Sample (phrases-sample.json)</option>
-          <option value="./data/kitchen-items-images.json">Kitchen vocabulary</option>
-
-        </select>
+      <div id="prompt-area" class="prompt-area">
+        <img id="question-image" class="question-image hidden" alt="Practice item image">
+        <p id="question-text" class="question">Select or load a JSON to start practicing</p>
       </div>
 
-      <!-- Opción 2: Cargar archivo JSON local -->
-      <div id="upload-panel" class="source-panel hidden">
-        <label for="json-file" class="upload-btn">📂 Choose JSON File (.json)</label>
-        <input type="file" id="json-file" accept=".json,application/json" hidden>
+      <p id="status" class="status"></p>
+      <p id="user-answer" class="transcript"></p>
+      <div id="star-rating" class="star-rating" aria-label="Star rating"></div>
+      <p id="feedback" class="feedback"></p>
+
+      <!-- Barra fija en móvil para garantizar visibilidad del botón Speak -->
+      <div class="sticky-action-bar">
+        <div class="controls">
+          <button type="button" id="repeat-btn" disabled>🔊 Repeat</button>
+          <button type="button" id="mic-btn" class="speak-btn" disabled>🎤 Speak</button>
+        </div>
+        <button type="button" id="next-btn" class="next-btn" disabled>Next Item ➔</button>
+      </div>
+    </main>
+
+    <!-- ==========================================
+         PESTAÑA 2: CREADOR DE JSON CON IA (GEMINI)
+         ========================================== -->
+    <section id="tab-creator" class="tab-panel hidden" role="tabpanel">
+      <div class="creator-form">
+        <div class="form-field">
+          <label for="json-type-select">1. JSON Structure Type</label>
+          <select id="json-type-select">
+            <option value="qa_closed">Q&amp;A with Answers (question + answers[])</option>
+            <option value="phrases">Phrases Only (phrase)</option>
+            <option value="qa_open">Open Questions (question only)</option>
+            <option value="image_vocab">Image Vocabulary (SVG/Base64 image + answer)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="json-name-input">2. Dataset Name</label>
+          <input
+            type="text"
+            id="json-name-input"
+            placeholder="e.g., Phrasal Verbs B1 or Restaurant Phrases"
+            maxlength="80"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="json-vocab-input">3. Vocabulary / Topic / Instructions</label>
+          <textarea
+            id="json-vocab-input"
+            rows="3"
+            placeholder="e.g., Generate 10 items using: get over, look forward to, run out of, figure out, bring up..."
+          ></textarea>
+        </div>
+
+        <button type="button" id="generate-json-btn" class="primary-action-btn">
+          ✨ Generate JSON with Gemini
+        </button>
+
+        <p id="creator-status" class="status"></p>
+
+        <!-- Vista previa y acciones sobre el JSON generado -->
+        <div id="preview-box" class="preview-box hidden">
+          <div class="preview-header">
+            <span id="preview-count" class="progress">0 items</span>
+            <div class="preview-actions">
+              <button type="button" id="save-local-json-btn" class="small-btn success-btn">💾 Save</button>
+              <button type="button" id="export-current-json-btn" class="small-btn">⬇️ Export</button>
+            </div>
+          </div>
+          <textarea id="json-preview-textarea" rows="7" spellcheck="false"></textarea>
+        </div>
       </div>
 
-      <span id="file-status" class="file-status">Select a server JSON or load a file</span>
-    </div>
+      <hr class="divider">
 
-    <div class="meta-bar">
-      <p id="progress" class="progress"></p>
-      <button type="button" id="toggle-visibility-btn" class="visibility-btn" disabled>👁️ Show</button>
-    </div>
+      <!-- Listado y búsqueda de JSON guardados en LocalStorage -->
+      <div class="saved-manager">
+        <div class="saved-header">
+          <h3>💾 Saved JSON Datasets</h3>
+          <span id="saved-total-badge" class="badge">0</span>
+        </div>
 
-    <div id="prompt-area" class="prompt-area">
-      <img id="question-image" class="question-image hidden" alt="Practice item image">
-      <p id="question-text" class="question">Select or load a JSON to start practicing</p>
-    </div>
+        <input
+          type="search"
+          id="search-saved-input"
+          class="search-input"
+          placeholder="🔍 Search by name, type, or vocabulary..."
+        >
 
-    <div class="controls">
-      <button type="button" id="repeat-btn" disabled>🔊 Repeat</button>
-      <button type="button" id="mic-btn" disabled>🎤 Speak</button>
-    </div>
-
-    <p id="status" class="status"></p>
-    <p id="user-answer" class="transcript"></p>
-    <div id="star-rating" class="star-rating" aria-label="Star rating"></div>
-    <p id="feedback" class="feedback"></p>
-
-    <button type="button" id="next-btn" class="next-btn" disabled>Next Item</button>
+        <div id="saved-json-list" class="saved-list">
+          <p class="empty-msg">No saved JSON datasets yet.</p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script src="script.js"></script>
