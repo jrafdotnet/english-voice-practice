@@ -15,7 +15,18 @@
 <body>
   <div class="container">
     <header class="app-header">
-      <h2>English Voice Practice</h2>
+      <div class="header-top" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+        <h2 style="margin: 0;">English Voice Practice</h2>
+        <a
+          href="./english-voice-practice-guide.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Guía de uso, esquemas JSON y descarga de Skill IA"
+          style="font-size: 0.8rem; font-weight: 600; color: #0066cc; background: #eef2ff; border: 1px solid #bfdbfe; padding: 5px 10px; border-radius: 8px; text-decoration: none; white-space: nowrap;"
+        >
+          📘 Guide &amp; JSON Skill
+        </a>
+      </div>
 
       <!-- Navegación por pestañas -->
       <nav class="tabs-nav" role="tablist" aria-label="Main sections">
@@ -157,7 +168,17 @@
     <section id="tab-creator" class="tab-panel hidden" role="tabpanel">
       <div class="creator-form">
         <div class="form-field">
-          <label for="json-type-select">1. JSON Structure Type</label>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+            <label for="json-type-select" style="margin: 0;">1. JSON Structure Type</label>
+            <a
+              href="./english-voice-practice-guide.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="font-size: 0.78rem; color: #0066cc; text-decoration: none; font-weight: 600;"
+            >
+              📄 Ver ejemplos &amp; Skill (.md) ↗
+            </a>
+          </div>
           <select id="json-type-select">
             <option value="qa_closed">Q&amp;A with Answers (question + answers[])</option>
             <option value="phrases">Phrases Only (phrase)</option>
