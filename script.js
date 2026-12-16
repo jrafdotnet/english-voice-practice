@@ -879,7 +879,7 @@ async function generateDatasetWithGemini() {
     'You are an English teaching assistant creating structured practice datasets (CEFR A1-B2).',
     `Dataset Name: "${datasetName}"`,
     `Requested Vocabulary / Topic / Instructions: "${vocabPrompt}"`,
-    'Generate between 8 and 15 high-quality items unless the user explicitly requested a different count.',
+    'Generate between 10 and 100 high-quality items unless the user explicitly requested a different count.',
     buildSchemaInstructions(jsonType),
     'Respond ONLY with a valid JSON array (no markdown fences, no commentary).'
   ].join('\n');
