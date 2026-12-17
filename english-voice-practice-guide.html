@@ -34,6 +34,25 @@
       flex-direction: column;
       gap: 20px;
     }
+    .top-nav,
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+    }
+    .bottom-nav {
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+    .btn-back {
+      background-color: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .btn-back:hover {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+    }
     .hero {
       background: linear-gradient(135deg, #0066cc 0%, #4f46e5 100%);
       color: #ffffff;
@@ -66,7 +85,7 @@
       font-size: 0.95rem;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.1s, opacity 0.2s;
+      transition: transform 0.1s, opacity 0.2s, background-color 0.2s, border-color 0.2s;
     }
     .btn:active { transform: scale(0.98); }
     .btn-download {
@@ -198,6 +217,11 @@
 </head>
 <body>
   <div class="wrapper">
+    <!-- Botón regresar al comienzo -->
+    <nav class="top-nav" aria-label="Navegación superior">
+      <a href="index.html" class="btn btn-back">← Regresar</a>
+    </nav>
+
     <!-- Encabezado y descarga directa de la Skill .md -->
     <header class="hero">
       <h1>🎧 English Voice Practice — Guía &amp; Esquemas JSON</h1>
@@ -343,6 +367,11 @@
 ]</pre>
       </div>
     </section>
+
+    <!-- Botón regresar al final -->
+    <nav class="bottom-nav" aria-label="Navegación inferior">
+      <a href="index.html" class="btn btn-back">← Regresar</a>
+    </nav>
   </div>
 
   <div id="toast" class="toast"></div>
