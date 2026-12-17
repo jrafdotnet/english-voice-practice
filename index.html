@@ -48,12 +48,22 @@
           aria-selected="false"
           aria-controls="tab-creator"
         >
-          ✨ AI JSON Creator
+          ✨ AI JSON
+        </button>
+        <button
+          type="button"
+          id="tab-btn-stats"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-stats"
+        >
+          📊 Stats
         </button>
       </nav>
     </header>
 
-    <!-- API Key local compartida por ambas pestañas -->
+    <!-- API Key local compartida por las pestañas -->
     <details class="api-key-box">
       <summary>🔑 Gemini API Key (Saved in browser)</summary>
       <div class="api-key-controls">
@@ -134,12 +144,21 @@
           <input type="file" id="json-file" accept=".json,application/json" hidden>
         </div>
 
-        <span id="file-status" class="file-status">Select a JSON or create one in AI JSON Creator</span>
+        <span id="file-status" class="file-status">Select a JSON or create one in AI JSON</span>
       </div>
 
+      <!-- Progreso del ítem, completadas del JSON y botón de reinicio -->
       <div class="meta-bar">
-        <p id="progress" class="progress"></p>
-        <button type="button" id="toggle-visibility-btn" class="visibility-btn" disabled>👁️ Show</button>
+        <div class="progress-group">
+          <p id="progress" class="progress"></p>
+          <p id="completed-summary" class="completed-summary"></p>
+        </div>
+        <div class="meta-actions">
+          <button type="button" id="reset-progress-btn" class="reset-btn" disabled title="Reset progress for this JSON">
+            🔄 Reset
+          </button>
+          <button type="button" id="toggle-visibility-btn" class="visibility-btn" disabled>👁️ Show</button>
+        </div>
       </div>
 
       <div id="prompt-area" class="prompt-area">
@@ -246,6 +265,51 @@
         </div>
       </div>
     </section>
+
+    <!-- ==========================================
+         PESTAÑA 3: ESTADÍSTICAS POR JSON
+         ========================================== -->
+    <section id="tab-stats" class="tab-panel hidden" role="tabpanel">
+      <div class="stats-header">
+        <h3>📊 Progress Statistics by JSON</h3>
+        <span id="stats-datasets-badge" class="badge">0</span>
+      </div>
+
+      <input
+        type="search"
+        id="search-stats-input"
+        class="search-input"
+        placeholder="🔍 Search JSON by name or file..."
+      >
+
+      <div id="stats-summary-strip" class="stats-global-strip"></div>
+
+      <div id="stats-json-list" class="stats-list">
+        <p class="empty-msg">No JSON progress recorded yet.</p>
+      </div>
+    </section>
+
+    <!-- Modal de advertencia con estilos propios de la página -->
+    <div
+      id="warning-modal"
+      class="warning-modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="warning-modal-title"
+      aria-describedby="warning-modal-desc"
+    >
+      <div class="warning-modal-card">
+        <div class="warning-badge">⚠️ Warning</div>
+        <h3 id="warning-modal-title" class="warning-modal-title">Reset JSON Progress?</h3>
+        <p id="warning-modal-desc" class="warning-modal-desc">
+          This action will clear all completed, correct, and incorrect records for this JSON.
+        </p>
+        <div class="warning-modal-actions">
+          <button type="button" id="cancel-warning-btn" class="small-btn secondary-btn">Cancel</button>
+          <button type="button" id="confirm-warning-btn" class="small-btn danger-btn">Yes, Reset</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="script.js"></script>

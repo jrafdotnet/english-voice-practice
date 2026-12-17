@@ -1,0 +1,13 @@
+
+
+python split_verbs.py all_100_verbs_12_tenses_without_answers.json -n 2
+------------------
+
+Unir todos los JSON de splits/ en merged_verbs.json
+
+python merge_verbs.py splits -o merged_verbs.json
+
+
+Unir solo las partes generadas con un patrón específico y evitar duplicados por un campo (por ejemplo phrase):
+python merge_verbs.py splits -p "*_part_*.json" --dedup-key phrase -o merged_verbs.json
+

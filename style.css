@@ -14,6 +14,7 @@ body {
 }
 
 .container {
+  position: relative;
   background: white;
   padding: 20px;
   border-radius: 12px;
@@ -42,8 +43,8 @@ h3 {
 /* Navegación por pestañas */
 .tabs-nav {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
   background-color: #f1f5f9;
   padding: 4px;
   border-radius: 10px;
@@ -51,12 +52,13 @@ h3 {
 
 .tab-btn {
   min-height: 38px;
-  padding: 8px 10px;
-  font-size: 0.9rem;
+  padding: 8px 8px;
+  font-size: 0.85rem;
   border-radius: 8px;
   background-color: transparent;
   color: #475569;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .tab-btn.active {
@@ -236,8 +238,15 @@ select {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 30px;
+  min-height: 34px;
   gap: 8px;
+}
+
+.progress-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .progress {
@@ -245,6 +254,41 @@ select {
   font-weight: 700;
   color: #0066cc;
   margin: 0;
+}
+
+.completed-summary {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #16a34a;
+  margin: 0;
+}
+
+.meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.reset-btn {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 0.78rem;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+.reset-btn:hover:not(:disabled) {
+  background-color: #fee2e2;
+}
+
+.reset-btn:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  border-color: #e2e8f0;
 }
 
 .visibility-btn {
@@ -521,6 +565,203 @@ button.listening {
   margin: 12px 0;
 }
 
+/* ==========================================
+   ESTILOS PESTAÑA ESTADÍSTICAS POR JSON
+   ========================================== */
+.stats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.stats-global-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.stat-pill {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-pill-num {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.stat-pill-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.stat-correct .stat-pill-num,
+.stat-metric-val.correct {
+  color: #16a34a;
+}
+
+.stat-incorrect .stat-pill-num,
+.stat-metric-val.incorrect {
+  color: #dc2626;
+}
+
+.stat-completed .stat-pill-num,
+.stat-metric-val.completed {
+  color: #0066cc;
+}
+
+.stat-total .stat-pill-num,
+.stat-metric-val.total {
+  color: #1e293b;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.stat-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-card-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.stat-card-meta {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.stat-progress-track {
+  width: 100%;
+  height: 7px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-progress-fill {
+  height: 100%;
+  background-color: #0066cc;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.stat-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 4px;
+}
+
+.stat-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-metric-val {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.stat-metric-lbl {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.stat-card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ==========================================
+   MODAL DE ADVERTENCIA ESTILIZADO
+   ========================================== */
+.warning-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 42, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.warning-modal-card {
+  width: 100%;
+  max-width: 380px;
+  background-color: #ffffff;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+  padding: 18px;
+  text-align: left;
+}
+
+.warning-badge {
+  display: inline-block;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.warning-modal-title {
+  margin: 0 0 6px 0;
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+
+.warning-modal-desc {
+  margin: 0 0 14px 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.warning-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 @keyframes pulse {
   0% { opacity: 1; }
   50% { opacity: 0.65; }
@@ -541,6 +782,11 @@ button.listening {
   h2 {
     font-size: 1.18rem;
     margin-bottom: 8px;
+  }
+
+  .tab-btn {
+    font-size: 0.8rem;
+    padding: 7px 6px;
   }
 
   .voice-settings {

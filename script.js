@@ -2,11 +2,14 @@ let originalItems = [];
 let shuffledItems = [];
 let currentIndex = -1;
 let isTextVisible = false;
+let activeDatasetKey = '';
+let activeDatasetLabel = '';
 
 const STORAGE_API_KEY = 'english_voice_gemini_api_key';
 const STORAGE_SPEED_KEY = 'english_voice_speech_rate';
 const STORAGE_VOICE_KEY = 'english_voice_selected_name';
 const STORAGE_SAVED_JSONS_KEY = 'english_voice_saved_datasets_v1';
+const STORAGE_PROGRESS_KEY = 'english_voice_progress_v1';
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 // ==========================================
@@ -14,28 +17,41 @@ const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 // ==========================================
 const tabBtnPractice = document.getElementById('tab-btn-practice');
 const tabBtnCreator = document.getElementById('tab-btn-creator');
+const tabBtnStats = document.getElementById('tab-btn-stats');
 const tabPractice = document.getElementById('tab-practice');
 const tabCreator = document.getElementById('tab-creator');
+const tabStats = document.getElementById('tab-stats');
 
 function switchTab(target) {
   const isPractice = target === 'practice';
+  const isCreator = target === 'creator';
+  const isStats = target === 'stats';
+
   tabBtnPractice.classList.toggle('active', isPractice);
   tabBtnPractice.setAttribute('aria-selected', String(isPractice));
   tabPractice.classList.toggle('hidden', !isPractice);
 
-  tabBtnCreator.classList.toggle('active', !isPractice);
-  tabBtnCreator.setAttribute('aria-selected', String(!isPractice));
-  tabCreator.classList.toggle('hidden', isPractice);
+  tabBtnCreator.classList.toggle('active', isCreator);
+  tabBtnCreator.setAttribute('aria-selected', String(isCreator));
+  tabCreator.classList.toggle('hidden', !isCreator);
 
-  if (!isPractice) {
+  tabBtnStats.classList.toggle('active', isStats);
+  tabBtnStats.setAttribute('aria-selected', String(isStats));
+  tabStats.classList.toggle('hidden', !isStats);
+
+  if (isCreator) {
     renderSavedDatasetsList();
+  } else if (isStats) {
+    renderStatsList();
   } else {
     populateSavedJsonDropdown();
+    updateCompletedSummaryUI();
   }
 }
 
 tabBtnPractice.addEventListener('click', () => switchTab('practice'));
 tabBtnCreator.addEventListener('click', () => switchTab('creator'));
+tabBtnStats.addEventListener('click', () => switchTab('stats'));
 
 // ==========================================
 // 2. GESTIÓN DE GEMINI API KEY
@@ -93,7 +109,6 @@ speedSelect.addEventListener('change', () => {
   localStorage.setItem(STORAGE_SPEED_KEY, speedSelect.value);
 });
 
-// Clasifica y prioriza voces US/UK (masculina y femenina) en escritorio y móviles
 function classifyEnglishVoice(voice) {
   const name = (voice.name || '').toLowerCase();
   const lang = (voice.lang || '').toLowerCase();
@@ -102,7 +117,6 @@ function classifyEnglishVoice(voice) {
   const isUS = lang.startsWith('en-us') || name.includes('united states') || name.includes('us english');
   const isUK = lang.startsWith('en-gb') || name.includes('united kingdom') || name.includes('uk english');
 
-  // Patrones conocidos de voces femeninas y masculinas en Chrome, Android TTS e iOS
   const femaleHints = ['female', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'nicky', 'ava', 'allison', 'susan', 'zira', 'jenny', 'aria', 'sfg', 'tpf', 'iol'];
   const maleHints = ['male', 'daniel', 'alex', 'aaron', 'fred', 'oliver', 'arthur', 'gordon', 'david', 'mark', 'guy', 'ryan', 'iob', 'iom', 'tpd'];
 
@@ -175,12 +189,11 @@ populateVoiceOptions();
 if (synth && typeof synth.addEventListener === 'function') {
   synth.addEventListener('voiceschanged', populateVoiceOptions);
 }
-// Reintento diferido para navegadores móviles (Android/iOS) donde getVoices() tarda en poblarse
 setTimeout(populateVoiceOptions, 500);
 setTimeout(populateVoiceOptions, 1500);
 
 // ==========================================
-// 4. ALMACENAMIENTO LOCAL DE DATASETS JSON
+// 4. ALMACENAMIENTO LOCAL DE DATASETS Y PROGRESO
 // ==========================================
 function getSavedDatasets() {
   try {
@@ -207,8 +220,176 @@ function getTypeLabel(type) {
   return labels[type] || 'Custom JSON';
 }
 
+function getAllProgressStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_PROGRESS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function setAllProgressStore(store) {
+  localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(store));
+}
+
+function buildItemKey(item, index) {
+  const base = item.spokenPrompt || item.displayPrompt || `item_${index}`;
+  return `${item.type}::${base.trim().toLowerCase()}`;
+}
+
+function ensureDatasetProgressEntry(datasetKey, datasetName, totalItems) {
+  if (!datasetKey) return null;
+  const store = getAllProgressStore();
+  if (!store[datasetKey]) {
+    store[datasetKey] = {
+      key: datasetKey,
+      name: datasetName || datasetKey,
+      total: Number.isFinite(totalItems) ? totalItems : 0,
+      updatedAt: new Date().toISOString(),
+      items: {}
+    };
+  } else {
+    if (datasetName) store[datasetKey].name = datasetName;
+    if (Number.isFinite(totalItems) && totalItems > 0) {
+      store[datasetKey].total = totalItems;
+    }
+  }
+  setAllProgressStore(store);
+  return store[datasetKey];
+}
+
+function recordItemEvaluation(datasetKey, datasetName, totalItems, item, itemKey, stars) {
+  if (!datasetKey || !itemKey) return;
+  const store = getAllProgressStore();
+  const entry = store[datasetKey] || {
+    key: datasetKey,
+    name: datasetName || datasetKey,
+    total: totalItems || 0,
+    updatedAt: new Date().toISOString(),
+    items: {}
+  };
+
+  entry.name = datasetName || entry.name || datasetKey;
+  if (Number.isFinite(totalItems) && totalItems > 0) {
+    entry.total = totalItems;
+  }
+
+  const prev = entry.items[itemKey] || { attempts: 0 };
+  const status = stars >= 4 ? 'correct' : 'incorrect';
+
+  entry.items[itemKey] = {
+    completed: true,
+    status,
+    lastStars: stars,
+    attempts: (prev.attempts || 0) + 1,
+    label: item.spokenPrompt || item.displayPrompt || '',
+    updatedAt: new Date().toISOString()
+  };
+  entry.updatedAt = new Date().toISOString();
+
+  store[datasetKey] = entry;
+  setAllProgressStore(store);
+  updateCompletedSummaryUI();
+}
+
+function computeDatasetStats(entry, fallbackTotal = 0) {
+  const itemsMap = entry && entry.items && typeof entry.items === 'object' ? entry.items : {};
+  const records = Object.values(itemsMap);
+
+  const completed = records.filter((r) => r && r.completed).length;
+  const correct = records.filter((r) => r && r.completed && r.status === 'correct').length;
+  const incorrect = records.filter((r) => r && r.completed && r.status === 'incorrect').length;
+  const total = Math.max(
+    Number(entry?.total) || 0,
+    Number(fallbackTotal) || 0,
+    completed
+  );
+
+  return {
+    completed,
+    correct,
+    incorrect,
+    total
+  };
+}
+
+function resetDatasetProgress(datasetKey) {
+  if (!datasetKey) return;
+  const store = getAllProgressStore();
+  if (store[datasetKey]) {
+    delete store[datasetKey];
+    setAllProgressStore(store);
+  }
+  if (datasetKey === activeDatasetKey && originalItems.length > 0) {
+    ensureDatasetProgressEntry(activeDatasetKey, activeDatasetLabel, originalItems.length);
+  }
+  updateCompletedSummaryUI();
+  renderStatsList();
+}
+
 // ==========================================
-// 5. PESTAÑA PRÁCTICA (FUENTES Y SESIÓN)
+// 5. MODAL DE ADVERTENCIA ESTILIZADO
+// ==========================================
+const warningModal = document.getElementById('warning-modal');
+const warningModalTitle = document.getElementById('warning-modal-title');
+const warningModalDesc = document.getElementById('warning-modal-desc');
+const cancelWarningBtn = document.getElementById('cancel-warning-btn');
+const confirmWarningBtn = document.getElementById('confirm-warning-btn');
+const resetProgressBtn = document.getElementById('reset-progress-btn');
+
+let pendingWarningAction = null;
+
+function openWarningModal({ title, message, confirmText = 'Yes, Reset', onConfirm }) {
+  warningModalTitle.textContent = title;
+  warningModalDesc.textContent = message;
+  confirmWarningBtn.textContent = confirmText;
+  pendingWarningAction = typeof onConfirm === 'function' ? onConfirm : null;
+  warningModal.classList.remove('hidden');
+}
+
+function closeWarningModal() {
+  warningModal.classList.add('hidden');
+  pendingWarningAction = null;
+}
+
+cancelWarningBtn.addEventListener('click', closeWarningModal);
+
+confirmWarningBtn.addEventListener('click', () => {
+  const action = pendingWarningAction;
+  closeWarningModal();
+  if (action) action();
+});
+
+warningModal.addEventListener('click', (e) => {
+  if (e.target === warningModal) {
+    closeWarningModal();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !warningModal.classList.contains('hidden')) {
+    closeWarningModal();
+  }
+});
+
+resetProgressBtn.addEventListener('click', () => {
+  if (!activeDatasetKey || originalItems.length === 0) return;
+
+  openWarningModal({
+    title: 'Reset JSON Progress?',
+    message: `You are about to erase all saved progress (completed, correct, and incorrect items) for "${activeDatasetLabel}". This cannot be undone.`,
+    confirmText: 'Reset Progress',
+    onConfirm: () => {
+      resetDatasetProgress(activeDatasetKey);
+      statusEl.textContent = '🔄 Progress reset for this JSON.';
+    }
+  });
+});
+
+// ==========================================
+// 6. PESTAÑA PRÁCTICA (FUENTES Y SESIÓN)
 // ==========================================
 const sourceRadios = document.querySelectorAll('input[name="json-source"]');
 const serverPanel = document.getElementById('server-panel');
@@ -220,6 +401,7 @@ const fileInput = document.getElementById('json-file');
 const fileStatus = document.getElementById('file-status');
 
 const progressEl = document.getElementById('progress');
+const completedSummaryEl = document.getElementById('completed-summary');
 const toggleVisibilityBtn = document.getElementById('toggle-visibility-btn');
 const questionImage = document.getElementById('question-image');
 const questionText = document.getElementById('question-text');
@@ -230,6 +412,19 @@ const statusEl = document.getElementById('status');
 const userAnswerEl = document.getElementById('user-answer');
 const starRatingEl = document.getElementById('star-rating');
 const feedbackEl = document.getElementById('feedback');
+
+function updateCompletedSummaryUI() {
+  if (!activeDatasetKey || originalItems.length === 0) {
+    completedSummaryEl.textContent = '';
+    resetProgressBtn.disabled = true;
+    return;
+  }
+
+  const store = getAllProgressStore();
+  const stats = computeDatasetStats(store[activeDatasetKey], originalItems.length);
+  completedSummaryEl.textContent = `Completed: ${stats.completed} / ${stats.total}`;
+  resetProgressBtn.disabled = false;
+}
 
 function populateSavedJsonDropdown() {
   const saved = getSavedDatasets();
@@ -286,8 +481,11 @@ function resetSessionState() {
   shuffledItems = [];
   currentIndex = -1;
   isTextVisible = false;
+  activeDatasetKey = '';
+  activeDatasetLabel = '';
 
   progressEl.textContent = '';
+  completedSummaryEl.textContent = '';
   questionImage.src = '';
   questionImage.classList.add('hidden');
   questionText.textContent = 'Select or load a JSON to start practicing';
@@ -300,6 +498,7 @@ function resetSessionState() {
 
   toggleVisibilityBtn.disabled = true;
   toggleVisibilityBtn.textContent = '👁️ Show';
+  resetProgressBtn.disabled = true;
   repeatBtn.disabled = true;
   micBtn.disabled = true;
   nextBtn.disabled = true;
@@ -318,7 +517,9 @@ function parseAndNormalizeDataset(rawData) {
     throw new Error('JSON must be a non-empty array.');
   }
 
-  return rawData.map((item) => {
+  return rawData.map((item, idx) => {
+    let normalizedItem;
+
     if (typeof item.image === 'string' && item.image.trim() !== '') {
       const answers = Array.isArray(item.answers)
         ? item.answers.filter((a) => typeof a === 'string' && a.trim() !== '')
@@ -330,26 +531,22 @@ function parseAndNormalizeDataset(rawData) {
         throw new Error('Image item must contain "answer" (or "answers").');
       }
 
-      return {
+      normalizedItem = {
         type: 'image',
         imageSrc: normalizeBase64ImageSrc(item.image),
         displayPrompt: `Answer: "${answers[0]}"`,
         spokenPrompt: '',
         expectedTargets: answers
       };
-    }
-
-    if (typeof item.phrase === 'string' && item.phrase.trim() !== '') {
+    } else if (typeof item.phrase === 'string' && item.phrase.trim() !== '') {
       const phrase = item.phrase.trim();
-      return {
+      normalizedItem = {
         type: 'phrase',
         displayPrompt: `Say the phrase: "${phrase}"`,
         spokenPrompt: phrase,
         expectedTargets: [phrase]
       };
-    }
-
-    if (typeof item.question === 'string' && item.question.trim() !== '') {
+    } else if (typeof item.question === 'string' && item.question.trim() !== '') {
       const answers = Array.isArray(item.answers)
         ? item.answers.filter((a) => typeof a === 'string' && a.trim() !== '')
         : typeof item.answer === 'string' && item.answer.trim() !== ''
@@ -357,27 +554,36 @@ function parseAndNormalizeDataset(rawData) {
           : [];
 
       const question = item.question.trim();
-      return {
+      normalizedItem = {
         type: answers.length > 0 ? 'qa_closed' : 'qa_open',
         displayPrompt: question,
         spokenPrompt: question,
         expectedTargets: answers
       };
+    } else {
+      throw new Error('Each item must contain "image"+"answer", "phrase", or "question".');
     }
 
-    throw new Error('Each item must contain "image"+"answer", "phrase", or "question".');
+    normalizedItem.progressKey = buildItemKey(normalizedItem, idx);
+    return normalizedItem;
   });
 }
 
-function initializeDataset(parsedData, sourceLabel) {
+function initializeDataset(parsedData, sourceLabel, datasetKey = '') {
   const normalized = parseAndNormalizeDataset(parsedData);
   originalItems = normalized;
   shuffledItems = shuffleArray(originalItems);
   currentIndex = -1;
   isTextVisible = false;
 
-  fileStatus.textContent = `✅ ${sourceLabel} (${originalItems.length} items)`;
+  activeDatasetLabel = sourceLabel || 'Custom JSON';
+  activeDatasetKey = datasetKey || `custom::${activeDatasetLabel}::${originalItems.length}`;
+  ensureDatasetProgressEntry(activeDatasetKey, activeDatasetLabel, originalItems.length);
+
+  fileStatus.textContent = `✅ ${activeDatasetLabel} (${originalItems.length} items)`;
   progressEl.textContent = '';
+  updateCompletedSummaryUI();
+
   questionImage.src = '';
   questionImage.classList.add('hidden');
   questionText.textContent = 'Ready. Tap "Next Item" to begin.';
@@ -390,6 +596,7 @@ function initializeDataset(parsedData, sourceLabel) {
 
   toggleVisibilityBtn.disabled = true;
   toggleVisibilityBtn.textContent = '👁️ Show';
+  resetProgressBtn.disabled = false;
   nextBtn.disabled = false;
   repeatBtn.disabled = true;
   micBtn.disabled = true;
@@ -405,6 +612,7 @@ function handleLoadError(sourceLabel) {
   repeatBtn.disabled = true;
   micBtn.disabled = true;
   toggleVisibilityBtn.disabled = true;
+  resetProgressBtn.disabled = true;
 }
 
 async function loadServerJson(url) {
@@ -414,7 +622,8 @@ async function loadServerJson(url) {
     const response = await fetch(url, { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const json = await response.json();
-    initializeDataset(json, url.split('/').pop());
+    const label = url.split('/').pop() || url;
+    initializeDataset(json, label, `server::${url}`);
   } catch {
     handleLoadError(url);
   }
@@ -427,7 +636,7 @@ function loadSavedDatasetById(id) {
     return;
   }
   try {
-    initializeDataset(dataset.items, dataset.name);
+    initializeDataset(dataset.items, dataset.name, `saved::${dataset.id}`);
   } catch {
     handleLoadError(dataset.name);
   }
@@ -451,7 +660,7 @@ fileInput.addEventListener('change', (event) => {
   reader.onload = (e) => {
     try {
       const parsedData = JSON.parse(e.target.result);
-      initializeDataset(parsedData, file.name);
+      initializeDataset(parsedData, file.name, `file::${file.name}`);
     } catch {
       handleLoadError(file.name);
     }
@@ -460,7 +669,7 @@ fileInput.addEventListener('change', (event) => {
 });
 
 // ==========================================
-// 6. TTS Y RECONOCIMIENTO DE VOZ (STT)
+// 7. TTS Y RECONOCIMIENTO DE VOZ (STT)
 // ==========================================
 function speak(text) {
   if (!synth || !text) return;
@@ -689,6 +898,7 @@ function loadNextItem() {
   isTextVisible = false;
 
   progressEl.textContent = `Item ${currentIndex + 1} of ${shuffledItems.length}`;
+  updateCompletedSummaryUI();
   renderCurrentPrompt();
   userAnswerEl.textContent = '';
   starRatingEl.textContent = '';
@@ -748,12 +958,28 @@ if (recognition) {
 
       try {
         const aiResult = await evaluateOpenQuestionWithGemini(currentItem.spokenPrompt, alternatives);
+        recordItemEvaluation(
+          activeDatasetKey,
+          activeDatasetLabel,
+          originalItems.length,
+          currentItem,
+          currentItem.progressKey,
+          aiResult.stars
+        );
         starRatingEl.textContent = renderStars(aiResult.stars);
         feedbackEl.textContent = aiResult.feedback;
         feedbackEl.className =
           aiResult.stars >= 4 ? 'feedback correct' : aiResult.stars >= 2 ? 'feedback partial' : 'feedback incorrect';
         speak(aiResult.feedback);
       } catch {
+        recordItemEvaluation(
+          activeDatasetKey,
+          activeDatasetLabel,
+          originalItems.length,
+          currentItem,
+          currentItem.progressKey,
+          0
+        );
         starRatingEl.textContent = '☆☆☆☆☆ (0/5)';
         feedbackEl.textContent = 'Incorrect. Save a valid Gemini API key to evaluate open questions.';
         feedbackEl.className = 'feedback incorrect';
@@ -765,6 +991,14 @@ if (recognition) {
     }
 
     const result = evaluateClosedSpeech(alternatives, currentItem.expectedTargets);
+    recordItemEvaluation(
+      activeDatasetKey,
+      activeDatasetLabel,
+      originalItems.length,
+      currentItem,
+      currentItem.progressKey,
+      result.stars
+    );
     starRatingEl.textContent = renderStars(result.stars);
 
     if (result.stars >= 4) {
@@ -797,7 +1031,7 @@ if (recognition) {
 }
 
 // ==========================================
-// 7. PESTAÑA 2: CREADOR DE JSON CON GEMINI
+// 8. PESTAÑA 2: CREADOR DE JSON CON GEMINI
 // ==========================================
 const jsonTypeSelect = document.getElementById('json-type-select');
 const jsonNameInput = document.getElementById('json-name-input');
@@ -911,7 +1145,6 @@ async function generateDatasetWithGemini() {
       throw new Error('Gemini returned an empty or invalid array.');
     }
 
-    // Si es vocabulario con imagen, convierte el SVG generado a data:image/svg+xml;base64,...
     if (jsonType === 'image_vocab') {
       parsedItems = parsedItems.map((entry) => {
         if (entry.svg && !entry.image) {
@@ -924,7 +1157,6 @@ async function generateDatasetWithGemini() {
       });
     }
 
-    // Valida compatibilidad con el reproductor principal
     parseAndNormalizeDataset(parsedItems);
 
     jsonPreviewTextarea.value = JSON.stringify(parsedItems, null, 2);
@@ -980,6 +1212,7 @@ saveLocalJsonBtn.addEventListener('click', () => {
 
     list.unshift(newEntry);
     setSavedDatasets(list);
+    ensureDatasetProgressEntry(`saved::${newEntry.id}`, newEntry.name, items.length);
     renderSavedDatasetsList();
     creatorStatus.textContent = `💾 Saved "${name}" to localStorage!`;
   } catch (err) {
@@ -998,7 +1231,7 @@ exportCurrentJsonBtn.addEventListener('click', () => {
 });
 
 // ==========================================
-// 8. LISTAR, BUSCAR, EXPORTAR Y CARGAR GUARDADOS
+// 9. LISTAR, BUSCAR, EXPORTAR Y CARGAR GUARDADOS
 // ==========================================
 function renderSavedDatasetsList() {
   const all = getSavedDatasets();
@@ -1069,14 +1302,7 @@ savedJsonListEl.addEventListener('click', (e) => {
   if (!target) return;
 
   if (action === 'practice') {
-    switchTab('practice');
-    document.getElementById('source-saved').checked = true;
-    serverPanel.classList.add('hidden');
-    savedPanel.classList.remove('hidden');
-    uploadPanel.classList.add('hidden');
-    populateSavedJsonDropdown();
-    savedJsonSelect.value = target.id;
-    loadSavedDatasetById(target.id);
+    activateSavedDatasetForPractice(target.id);
   } else if (action === 'export') {
     downloadJsonFile(target.name, target.items);
   } else if (action === 'delete') {
@@ -1086,4 +1312,233 @@ savedJsonListEl.addEventListener('click', (e) => {
   }
 });
 
+function activateSavedDatasetForPractice(id) {
+  switchTab('practice');
+  document.getElementById('source-saved').checked = true;
+  serverPanel.classList.add('hidden');
+  savedPanel.classList.remove('hidden');
+  uploadPanel.classList.add('hidden');
+  populateSavedJsonDropdown();
+  savedJsonSelect.value = id;
+  loadSavedDatasetById(id);
+}
+
+function activateServerDatasetForPractice(url) {
+  switchTab('practice');
+  document.getElementById('source-server').checked = true;
+  serverPanel.classList.remove('hidden');
+  savedPanel.classList.add('hidden');
+  uploadPanel.classList.add('hidden');
+  serverJsonSelect.value = url;
+  loadServerJson(url);
+}
+
 renderSavedDatasetsList();
+
+// ==========================================
+// 10. PESTAÑA 3: ESTADÍSTICAS POR JSON
+// ==========================================
+const searchStatsInput = document.getElementById('search-stats-input');
+const statsJsonListEl = document.getElementById('stats-json-list');
+const statsDatasetsBadge = document.getElementById('stats-datasets-badge');
+const statsSummaryStrip = document.getElementById('stats-summary-strip');
+
+function getKnownJsonEntriesForStats() {
+  const store = getAllProgressStore();
+  const saved = getSavedDatasets();
+  const serverOptions = Array.from(serverJsonSelect.options)
+    .filter((opt) => opt.value)
+    .map((opt) => ({
+      key: `server::${opt.value}`,
+      name: opt.textContent.trim(),
+      sourceType: 'Server',
+      serverUrl: opt.value,
+      savedId: '',
+      total: 0
+    }));
+
+  const savedEntries = saved.map((ds) => ({
+    key: `saved::${ds.id}`,
+    name: ds.name,
+    sourceType: 'Saved JSON',
+    serverUrl: '',
+    savedId: ds.id,
+    total: Array.isArray(ds.items) ? ds.items.length : 0
+  }));
+
+  const mergedMap = new Map();
+
+  [...serverOptions, ...savedEntries].forEach((item) => {
+    mergedMap.set(item.key, { ...item });
+  });
+
+  Object.values(store).forEach((prog) => {
+    if (!prog || !prog.key) return;
+    const existing = mergedMap.get(prog.key);
+    if (existing) {
+      existing.name = prog.name || existing.name;
+      existing.total = Math.max(existing.total || 0, Number(prog.total) || 0);
+      existing.progressEntry = prog;
+    } else {
+      mergedMap.set(prog.key, {
+        key: prog.key,
+        name: prog.name || prog.key,
+        sourceType: prog.key.startsWith('file::') ? 'File JSON' : 'Custom JSON',
+        serverUrl: '',
+        savedId: '',
+        total: Number(prog.total) || 0,
+        progressEntry: prog
+      });
+    }
+  });
+
+  return Array.from(mergedMap.values()).map((entry) => {
+    const stats = computeDatasetStats(entry.progressEntry, entry.total);
+    return {
+      ...entry,
+      stats,
+      updatedAt: entry.progressEntry?.updatedAt || ''
+    };
+  });
+}
+
+function renderStatsList() {
+  const allEntries = getKnownJsonEntriesForStats();
+  const query = (searchStatsInput.value || '').toLowerCase().trim();
+
+  const filtered = query
+    ? allEntries.filter(
+        (e) =>
+          e.name.toLowerCase().includes(query) ||
+          e.key.toLowerCase().includes(query) ||
+          e.sourceType.toLowerCase().includes(query)
+      )
+    : allEntries;
+
+  statsDatasetsBadge.textContent = String(filtered.length);
+
+  const totals = filtered.reduce(
+    (acc, item) => {
+      acc.correct += item.stats.correct;
+      acc.incorrect += item.stats.incorrect;
+      acc.completed += item.stats.completed;
+      acc.total += item.stats.total;
+      return acc;
+    },
+    { correct: 0, incorrect: 0, completed: 0, total: 0 }
+  );
+
+  statsSummaryStrip.innerHTML = `
+    <div class="stat-pill stat-correct">
+      <span class="stat-pill-num">${totals.correct}</span>
+      <span class="stat-pill-label">Correct</span>
+    </div>
+    <div class="stat-pill stat-incorrect">
+      <span class="stat-pill-num">${totals.incorrect}</span>
+      <span class="stat-pill-label">Incorrect</span>
+    </div>
+    <div class="stat-pill stat-completed">
+      <span class="stat-pill-num">${totals.completed}</span>
+      <span class="stat-pill-label">Completed</span>
+    </div>
+    <div class="stat-pill stat-total">
+      <span class="stat-pill-num">${totals.total}</span>
+      <span class="stat-pill-label">Total</span>
+    </div>
+  `;
+
+  if (filtered.length === 0) {
+    statsJsonListEl.innerHTML = `<p class="empty-msg">No JSON matches "${escapeHtml(searchStatsInput.value)}".</p>`;
+    return;
+  }
+
+  statsJsonListEl.innerHTML = '';
+
+  filtered.forEach((item) => {
+    const { correct, incorrect, completed, total } = item.stats;
+    const pct = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
+
+    const card = document.createElement('div');
+    card.className = 'stat-card';
+
+    card.innerHTML = `
+      <div class="stat-card-top">
+        <div>
+          <div class="stat-card-title">${escapeHtml(item.name)}</div>
+          <div class="stat-card-meta">${escapeHtml(item.sourceType)} • ${pct}% completed</div>
+        </div>
+      </div>
+
+      <div class="stat-progress-track" aria-hidden="true">
+        <div class="stat-progress-fill" style="width: ${pct}%;"></div>
+      </div>
+
+      <div class="stat-metrics-grid">
+        <div class="stat-metric">
+          <span class="stat-metric-val correct">${correct}</span>
+          <span class="stat-metric-lbl">Correct</span>
+        </div>
+        <div class="stat-metric">
+          <span class="stat-metric-val incorrect">${incorrect}</span>
+          <span class="stat-metric-lbl">Incorrect</span>
+        </div>
+        <div class="stat-metric">
+          <span class="stat-metric-val completed">${completed}</span>
+          <span class="stat-metric-lbl">Completed</span>
+        </div>
+        <div class="stat-metric">
+          <span class="stat-metric-val total">${total}</span>
+          <span class="stat-metric-lbl">Total</span>
+        </div>
+      </div>
+
+      <div class="stat-card-actions">
+        ${
+          item.savedId
+            ? `<button type="button" class="small-btn success-btn" data-stat-action="practice-saved" data-id="${escapeHtml(item.savedId)}">▶ Practice</button>`
+            : item.serverUrl
+              ? `<button type="button" class="small-btn success-btn" data-stat-action="practice-server" data-url="${escapeHtml(item.serverUrl)}">▶ Practice</button>`
+              : `<span></span>`
+        }
+        <button
+          type="button"
+          class="small-btn danger-btn"
+          data-stat-action="reset"
+          data-key="${escapeHtml(item.key)}"
+          data-name="${escapeHtml(item.name)}"
+          ${completed === 0 && correct === 0 && incorrect === 0 ? 'disabled' : ''}
+        >
+          🔄 Reset
+        </button>
+      </div>
+    `;
+
+    statsJsonListEl.appendChild(card);
+  });
+}
+
+searchStatsInput.addEventListener('input', renderStatsList);
+
+statsJsonListEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-stat-action]');
+  if (!btn) return;
+
+  const action = btn.dataset.statAction;
+
+  if (action === 'practice-saved' && btn.dataset.id) {
+    activateSavedDatasetForPractice(btn.dataset.id);
+  } else if (action === 'practice-server' && btn.dataset.url) {
+    activateServerDatasetForPractice(btn.dataset.url);
+  } else if (action === 'reset' && btn.dataset.key) {
+    const key = btn.dataset.key;
+    const name = btn.dataset.name || key;
+    openWarningModal({
+      title: 'Reset JSON Progress?',
+      message: `Are you sure you want to reset completed, correct, and incorrect stats for "${name}"?`,
+      confirmText: 'Reset Stats',
+      onConfirm: () => {
+        resetDatasetProgress(key);
+      }
+    });
+  }
+});
