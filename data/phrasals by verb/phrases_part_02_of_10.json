@@ -1,0 +1,2162 @@
+[
+  {
+    "phrase": "I take the subway to work every morning."
+  },
+  {
+    "phrase": "I don't take the subway to work every morning."
+  },
+  {
+    "phrase": "Do I take notes during every lecture?"
+  },
+  {
+    "phrase": "She takes the subway to work every morning."
+  },
+  {
+    "phrase": "She doesn't take the subway to work every morning."
+  },
+  {
+    "phrase": "Does she take notes during every lecture?"
+  },
+  {
+    "phrase": "I am taking a short break from the screen right now."
+  },
+  {
+    "phrase": "I am not taking a short break from the screen right now."
+  },
+  {
+    "phrase": "Am I taking care of her neighbor's dog this week?"
+  },
+  {
+    "phrase": "She is taking a short break from the screen right now."
+  },
+  {
+    "phrase": "She isn't taking a short break from the screen right now."
+  },
+  {
+    "phrase": "Is she taking care of her neighbor's dog this week?"
+  },
+  {
+    "phrase": "I have taken several online courses on cloud architecture."
+  },
+  {
+    "phrase": "I haven't taken several online courses on cloud architecture."
+  },
+  {
+    "phrase": "Have I taken the final exam yet?"
+  },
+  {
+    "phrase": "She has taken several online courses on cloud architecture."
+  },
+  {
+    "phrase": "She hasn't taken several online courses on cloud architecture."
+  },
+  {
+    "phrase": "Has she taken the final exam yet?"
+  },
+  {
+    "phrase": "I have been taking piano lessons for nearly six months."
+  },
+  {
+    "phrase": "I haven't been taking piano lessons for nearly six months."
+  },
+  {
+    "phrase": "Have I been taking extra shifts at the hospital lately?"
+  },
+  {
+    "phrase": "She has been taking piano lessons for nearly six months."
+  },
+  {
+    "phrase": "She hasn't been taking piano lessons for nearly six months."
+  },
+  {
+    "phrase": "Has she been taking extra shifts at the hospital lately?"
+  },
+  {
+    "phrase": "I took a taxi to the airport yesterday afternoon."
+  },
+  {
+    "phrase": "I didn't take a taxi to the airport yesterday afternoon."
+  },
+  {
+    "phrase": "Did I take the umbrella before leaving the house?"
+  },
+  {
+    "phrase": "She took a taxi to the airport yesterday afternoon."
+  },
+  {
+    "phrase": "She didn't take a taxi to the airport yesterday afternoon."
+  },
+  {
+    "phrase": "Did she take the umbrella before leaving the house?"
+  },
+  {
+    "phrase": "I was taking a shower when the delivery arrived."
+  },
+  {
+    "phrase": "I wasn't taking a shower when the delivery arrived."
+  },
+  {
+    "phrase": "Was I taking photos of the sunset at the beach?"
+  },
+  {
+    "phrase": "She was taking a shower when the delivery arrived."
+  },
+  {
+    "phrase": "She wasn't taking a shower when the delivery arrived."
+  },
+  {
+    "phrase": "Was she taking photos of the sunset at the beach?"
+  },
+  {
+    "phrase": "I had taken all the necessary precautions before the storm."
+  },
+  {
+    "phrase": "I hadn't taken all the necessary precautions before the storm."
+  },
+  {
+    "phrase": "Had I taken her medicine before going to bed?"
+  },
+  {
+    "phrase": "She had taken all the necessary precautions before the storm."
+  },
+  {
+    "phrase": "She hadn't taken all the necessary precautions before the storm."
+  },
+  {
+    "phrase": "Had she taken her medicine before going to bed?"
+  },
+  {
+    "phrase": "I had been taking a different route to avoid the construction."
+  },
+  {
+    "phrase": "I hadn't been taking a different route to avoid the construction."
+  },
+  {
+    "phrase": "Had I been taking driving lessons for months before passing the test?"
+  },
+  {
+    "phrase": "She had been taking a different route to avoid the construction."
+  },
+  {
+    "phrase": "She hadn't been taking a different route to avoid the construction."
+  },
+  {
+    "phrase": "Had she been taking driving lessons for months before passing the test?"
+  },
+  {
+    "phrase": "I will take responsibility for the entire deployment."
+  },
+  {
+    "phrase": "I won't take responsibility for the entire deployment."
+  },
+  {
+    "phrase": "Will I take the earlier flight tomorrow morning?"
+  },
+  {
+    "phrase": "She will take responsibility for the entire deployment."
+  },
+  {
+    "phrase": "She won't take responsibility for the entire deployment."
+  },
+  {
+    "phrase": "Will she take the earlier flight tomorrow morning?"
+  },
+  {
+    "phrase": "I will be taking the certification exam next Friday morning."
+  },
+  {
+    "phrase": "I won't be taking the certification exam next Friday morning."
+  },
+  {
+    "phrase": "Will I be taking part in the annual marathon next month?"
+  },
+  {
+    "phrase": "She will be taking the certification exam next Friday morning."
+  },
+  {
+    "phrase": "She won't be taking the certification exam next Friday morning."
+  },
+  {
+    "phrase": "Will she be taking part in the annual marathon next month?"
+  },
+  {
+    "phrase": "I will have taken over two hundred photos by the end of the trip."
+  },
+  {
+    "phrase": "I won't have taken over two hundred photos by the end of the trip."
+  },
+  {
+    "phrase": "Will I have taken all the required steps by tomorrow afternoon?"
+  },
+  {
+    "phrase": "She will have taken over two hundred photos by the end of the trip."
+  },
+  {
+    "phrase": "She won't have taken over two hundred photos by the end of the trip."
+  },
+  {
+    "phrase": "Will she have taken all the required steps by tomorrow afternoon?"
+  },
+  {
+    "phrase": "I will have been taking this medication for two weeks by Sunday."
+  },
+  {
+    "phrase": "I won't have been taking this medication for two weeks by Sunday."
+  },
+  {
+    "phrase": "Will I have been taking care of the family business for ten years soon?"
+  },
+  {
+    "phrase": "She will have been taking this medication for two weeks by Sunday."
+  },
+  {
+    "phrase": "She won't have been taking this medication for two weeks by Sunday."
+  },
+  {
+    "phrase": "Will she have been taking care of the family business for ten years soon?"
+  },
+  {
+    "phrase": "I see the point you are trying to make."
+  },
+  {
+    "phrase": "I don't see the point you are trying to make."
+  },
+  {
+    "phrase": "Do I see his clients every Tuesday morning?"
+  },
+  {
+    "phrase": "He sees the point you are trying to make."
+  },
+  {
+    "phrase": "He doesn't see the point you are trying to make."
+  },
+  {
+    "phrase": "Does he see his clients every Tuesday morning?"
+  },
+  {
+    "phrase": "I am seeing a specialist about my back pain next week."
+  },
+  {
+    "phrase": "I am not seeing a specialist about my back pain next week."
+  },
+  {
+    "phrase": "Am I seeing anyone from his old university these days?"
+  },
+  {
+    "phrase": "He is seeing a specialist about my back pain next week."
+  },
+  {
+    "phrase": "He isn't seeing a specialist about my back pain next week."
+  },
+  {
+    "phrase": "Is he seeing anyone from his old university these days?"
+  },
+  {
+    "phrase": "I have seen that documentary three times already."
+  },
+  {
+    "phrase": "I haven't seen that documentary three times already."
+  },
+  {
+    "phrase": "Have I seen the updated project roadmap yet?"
+  },
+  {
+    "phrase": "He has seen that documentary three times already."
+  },
+  {
+    "phrase": "He hasn't seen that documentary three times already."
+  },
+  {
+    "phrase": "Has he seen the updated project roadmap yet?"
+  },
+  {
+    "phrase": "I have been seeing a lot of improvement in my pronunciation."
+  },
+  {
+    "phrase": "I haven't been seeing a lot of improvement in my pronunciation."
+  },
+  {
+    "phrase": "Have I been seeing a physical therapist for his knee injury?"
+  },
+  {
+    "phrase": "He has been seeing a lot of improvement in my pronunciation."
+  },
+  {
+    "phrase": "He hasn't been seeing a lot of improvement in my pronunciation."
+  },
+  {
+    "phrase": "Has he been seeing a physical therapist for his knee injury?"
+  },
+  {
+    "phrase": "I saw an old friend at the train station yesterday."
+  },
+  {
+    "phrase": "I didn't see an old friend at the train station yesterday."
+  },
+  {
+    "phrase": "Did I see the error message on the screen?"
+  },
+  {
+    "phrase": "He saw an old friend at the train station yesterday."
+  },
+  {
+    "phrase": "He didn't see an old friend at the train station yesterday."
+  },
+  {
+    "phrase": "Did he see the error message on the screen?"
+  },
+  {
+    "phrase": "I was seeing someone off at the gate when you called."
+  },
+  {
+    "phrase": "I wasn't seeing someone off at the gate when you called."
+  },
+  {
+    "phrase": "Was I seeing clients all afternoon before closing the office?"
+  },
+  {
+    "phrase": "He was seeing someone off at the gate when you called."
+  },
+  {
+    "phrase": "He wasn't seeing someone off at the gate when you called."
+  },
+  {
+    "phrase": "Was he seeing clients all afternoon before closing the office?"
+  },
+  {
+    "phrase": "I had seen the warning signs long before the system crashed."
+  },
+  {
+    "phrase": "I hadn't seen the warning signs long before the system crashed."
+  },
+  {
+    "phrase": "Had I seen that movie before it won the award?"
+  },
+  {
+    "phrase": "He had seen the warning signs long before the system crashed."
+  },
+  {
+    "phrase": "He hadn't seen the warning signs long before the system crashed."
+  },
+  {
+    "phrase": "Had he seen that movie before it won the award?"
+  },
+  {
+    "phrase": "I had been seeing better results after adjusting the configuration."
+  },
+  {
+    "phrase": "I hadn't been seeing better results after adjusting the configuration."
+  },
+  {
+    "phrase": "Had I been seeing a counselor for months before making the move?"
+  },
+  {
+    "phrase": "He had been seeing better results after adjusting the configuration."
+  },
+  {
+    "phrase": "He hadn't been seeing better results after adjusting the configuration."
+  },
+  {
+    "phrase": "Had he been seeing a counselor for months before making the move?"
+  },
+  {
+    "phrase": "I will see what we can do to speed up the process."
+  },
+  {
+    "phrase": "I won't see what we can do to speed up the process."
+  },
+  {
+    "phrase": "Will I see the doctor on Thursday afternoon?"
+  },
+  {
+    "phrase": "He will see what we can do to speed up the process."
+  },
+  {
+    "phrase": "He won't see what we can do to speed up the process."
+  },
+  {
+    "phrase": "Will he see the doctor on Thursday afternoon?"
+  },
+  {
+    "phrase": "I will be seeing the whole team at the annual summit next week."
+  },
+  {
+    "phrase": "I won't be seeing the whole team at the annual summit next week."
+  },
+  {
+    "phrase": "Will I be seeing patients at the downtown clinic all morning?"
+  },
+  {
+    "phrase": "He will be seeing the whole team at the annual summit next week."
+  },
+  {
+    "phrase": "He won't be seeing the whole team at the annual summit next week."
+  },
+  {
+    "phrase": "Will he be seeing patients at the downtown clinic all morning?"
+  },
+  {
+    "phrase": "I will have seen every landmark in the city by the end of the tour."
+  },
+  {
+    "phrase": "I won't have seen every landmark in the city by the end of the tour."
+  },
+  {
+    "phrase": "Will I have seen enough evidence to make a final ruling?"
+  },
+  {
+    "phrase": "He will have seen every landmark in the city by the end of the tour."
+  },
+  {
+    "phrase": "He won't have seen every landmark in the city by the end of the tour."
+  },
+  {
+    "phrase": "Will he have seen enough evidence to make a final ruling?"
+  },
+  {
+    "phrase": "I will have been seeing each other regularly for five years next autumn."
+  },
+  {
+    "phrase": "I won't have been seeing each other regularly for five years next autumn."
+  },
+  {
+    "phrase": "Will I have been seeing a nutritionist for six months by next week?"
+  },
+  {
+    "phrase": "He will have been seeing each other regularly for five years next autumn."
+  },
+  {
+    "phrase": "He won't have been seeing each other regularly for five years next autumn."
+  },
+  {
+    "phrase": "Will he have been seeing a nutritionist for six months by next week?"
+  },
+  {
+    "phrase": "I come from a small town in the mountains."
+  },
+  {
+    "phrase": "I don't come from a small town in the mountains."
+  },
+  {
+    "phrase": "Do I come home for dinner every Friday?"
+  },
+  {
+    "phrase": "She comes from a small town in the mountains."
+  },
+  {
+    "phrase": "She doesn't come from a small town in the mountains."
+  },
+  {
+    "phrase": "Does she come home for dinner every Friday?"
+  },
+  {
+    "phrase": "I am coming back to the office right after lunch."
+  },
+  {
+    "phrase": "I am not coming back to the office right after lunch."
+  },
+  {
+    "phrase": "Am I coming with us to the concert tonight?"
+  },
+  {
+    "phrase": "She is coming back to the office right after lunch."
+  },
+  {
+    "phrase": "She isn't coming back to the office right after lunch."
+  },
+  {
+    "phrase": "Is she coming with us to the concert tonight?"
+  },
+  {
+    "phrase": "I have come to the conclusion that we need more testing."
+  },
+  {
+    "phrase": "I haven't come to the conclusion that we need more testing."
+  },
+  {
+    "phrase": "Have I come up with a solution for the bug yet?"
+  },
+  {
+    "phrase": "She has come to the conclusion that we need more testing."
+  },
+  {
+    "phrase": "She hasn't come to the conclusion that we need more testing."
+  },
+  {
+    "phrase": "Has she come up with a solution for the bug yet?"
+  },
+  {
+    "phrase": "I have been coming to this café every morning since last spring."
+  },
+  {
+    "phrase": "I haven't been coming to this café every morning since last spring."
+  },
+  {
+    "phrase": "Have I been coming by the studio frequently to check the progress?"
+  },
+  {
+    "phrase": "She has been coming to this café every morning since last spring."
+  },
+  {
+    "phrase": "She hasn't been coming to this café every morning since last spring."
+  },
+  {
+    "phrase": "Has she been coming by the studio frequently to check the progress?"
+  },
+  {
+    "phrase": "I came across an interesting article on machine learning."
+  },
+  {
+    "phrase": "I didn't come across an interesting article on machine learning."
+  },
+  {
+    "phrase": "Did I come to the meeting prepared with all the data?"
+  },
+  {
+    "phrase": "She came across an interesting article on machine learning."
+  },
+  {
+    "phrase": "She didn't come across an interesting article on machine learning."
+  },
+  {
+    "phrase": "Did she come to the meeting prepared with all the data?"
+  },
+  {
+    "phrase": "I was coming down the stairs when the phone started ringing."
+  },
+  {
+    "phrase": "I wasn't coming down the stairs when the phone started ringing."
+  },
+  {
+    "phrase": "Was I coming home from work when the rain began?"
+  },
+  {
+    "phrase": "She was coming down the stairs when the phone started ringing."
+  },
+  {
+    "phrase": "She wasn't coming down the stairs when the phone started ringing."
+  },
+  {
+    "phrase": "Was she coming home from work when the rain began?"
+  },
+  {
+    "phrase": "I had come a long way since starting the project."
+  },
+  {
+    "phrase": "I hadn't come a long way since starting the project."
+  },
+  {
+    "phrase": "Had I come to realize the importance of good documentation?"
+  },
+  {
+    "phrase": "She had come a long way since starting the project."
+  },
+  {
+    "phrase": "She hadn't come a long way since starting the project."
+  },
+  {
+    "phrase": "Had she come to realize the importance of good documentation?"
+  },
+  {
+    "phrase": "I had been coming here for years before the neighborhood changed."
+  },
+  {
+    "phrase": "I hadn't been coming here for years before the neighborhood changed."
+  },
+  {
+    "phrase": "Had I been coming to the library every evening before finals?"
+  },
+  {
+    "phrase": "She had been coming here for years before the neighborhood changed."
+  },
+  {
+    "phrase": "She hadn't been coming here for years before the neighborhood changed."
+  },
+  {
+    "phrase": "Had she been coming to the library every evening before finals?"
+  },
+  {
+    "phrase": "I will come straight to the point during the presentation."
+  },
+  {
+    "phrase": "I won't come straight to the point during the presentation."
+  },
+  {
+    "phrase": "Will I come back from her business trip on Monday?"
+  },
+  {
+    "phrase": "She will come straight to the point during the presentation."
+  },
+  {
+    "phrase": "She won't come straight to the point during the presentation."
+  },
+  {
+    "phrase": "Will she come back from her business trip on Monday?"
+  },
+  {
+    "phrase": "I will be coming through the main entrance at nine o'clock."
+  },
+  {
+    "phrase": "I won't be coming through the main entrance at nine o'clock."
+  },
+  {
+    "phrase": "Will I be coming to visit her parents during the holidays?"
+  },
+  {
+    "phrase": "She will be coming through the main entrance at nine o'clock."
+  },
+  {
+    "phrase": "She won't be coming through the main entrance at nine o'clock."
+  },
+  {
+    "phrase": "Will she be coming to visit her parents during the holidays?"
+  },
+  {
+    "phrase": "I will have come to a final decision by tomorrow evening."
+  },
+  {
+    "phrase": "I won't have come to a final decision by tomorrow evening."
+  },
+  {
+    "phrase": "Will I have come home before the guests arrive?"
+  },
+  {
+    "phrase": "She will have come to a final decision by tomorrow evening."
+  },
+  {
+    "phrase": "She won't have come to a final decision by tomorrow evening."
+  },
+  {
+    "phrase": "Will she have come home before the guests arrive?"
+  },
+  {
+    "phrase": "I will have been coming to this gym for three years next month."
+  },
+  {
+    "phrase": "I won't have been coming to this gym for three years next month."
+  },
+  {
+    "phrase": "Will I have been coming to our weekly study group for a year soon?"
+  },
+  {
+    "phrase": "She will have been coming to this gym for three years next month."
+  },
+  {
+    "phrase": "She won't have been coming to this gym for three years next month."
+  },
+  {
+    "phrase": "Will she have been coming to our weekly study group for a year soon?"
+  },
+  {
+    "phrase": "I want to improve my English fluency every day."
+  },
+  {
+    "phrase": "I don't want to improve my English fluency every day."
+  },
+  {
+    "phrase": "Do I want a cup of black coffee after lunch?"
+  },
+  {
+    "phrase": "He wants to improve my English fluency every day."
+  },
+  {
+    "phrase": "He doesn't want to improve my English fluency every day."
+  },
+  {
+    "phrase": "Does he want a cup of black coffee after lunch?"
+  },
+  {
+    "phrase": "I am wanting to finish this module before the weekend."
+  },
+  {
+    "phrase": "I am not wanting to finish this module before the weekend."
+  },
+  {
+    "phrase": "Am I wanting to switch to a different department?"
+  },
+  {
+    "phrase": "He is wanting to finish this module before the weekend."
+  },
+  {
+    "phrase": "He isn't wanting to finish this module before the weekend."
+  },
+  {
+    "phrase": "Is he wanting to switch to a different department?"
+  },
+  {
+    "phrase": "I have wanted to visit London for as long as I can remember."
+  },
+  {
+    "phrase": "I haven't wanted to visit London for as long as I can remember."
+  },
+  {
+    "phrase": "Have I wanted to learn a second programming language?"
+  },
+  {
+    "phrase": "He has wanted to visit London for as long as I can remember."
+  },
+  {
+    "phrase": "He hasn't wanted to visit London for as long as I can remember."
+  },
+  {
+    "phrase": "Has he wanted to learn a second programming language?"
+  },
+  {
+    "phrase": "I have been wanting to upgrade my workstation for several months."
+  },
+  {
+    "phrase": "I haven't been wanting to upgrade my workstation for several months."
+  },
+  {
+    "phrase": "Have I been wanting to start his own software company lately?"
+  },
+  {
+    "phrase": "He has been wanting to upgrade my workstation for several months."
+  },
+  {
+    "phrase": "He hasn't been wanting to upgrade my workstation for several months."
+  },
+  {
+    "phrase": "Has he been wanting to start his own software company lately?"
+  },
+  {
+    "phrase": "I wanted to ask a quick question after the session."
+  },
+  {
+    "phrase": "I didn't want to ask a quick question after the session."
+  },
+  {
+    "phrase": "Did I want to join the team for dinner last night?"
+  },
+  {
+    "phrase": "He wanted to ask a quick question after the session."
+  },
+  {
+    "phrase": "He didn't want to ask a quick question after the session."
+  },
+  {
+    "phrase": "Did he want to join the team for dinner last night?"
+  },
+  {
+    "phrase": "I was wanting to call you earlier, but my battery died."
+  },
+  {
+    "phrase": "I wasn't wanting to call you earlier, but my battery died."
+  },
+  {
+    "phrase": "Was I wanting to leave early before the traffic got worse?"
+  },
+  {
+    "phrase": "He was wanting to call you earlier, but my battery died."
+  },
+  {
+    "phrase": "He wasn't wanting to call you earlier, but my battery died."
+  },
+  {
+    "phrase": "Was he wanting to leave early before the traffic got worse?"
+  },
+  {
+    "phrase": "I had wanted to apologize before the misunderstanding grew."
+  },
+  {
+    "phrase": "I hadn't wanted to apologize before the misunderstanding grew."
+  },
+  {
+    "phrase": "Had I wanted to study engineering since high school?"
+  },
+  {
+    "phrase": "He had wanted to apologize before the misunderstanding grew."
+  },
+  {
+    "phrase": "He hadn't wanted to apologize before the misunderstanding grew."
+  },
+  {
+    "phrase": "Had he wanted to study engineering since high school?"
+  },
+  {
+    "phrase": "I had been wanting to adopt a dog long before moving into a house."
+  },
+  {
+    "phrase": "I hadn't been wanting to adopt a dog long before moving into a house."
+  },
+  {
+    "phrase": "Had I been wanting to travel abroad for years before saving enough?"
+  },
+  {
+    "phrase": "He had been wanting to adopt a dog long before moving into a house."
+  },
+  {
+    "phrase": "He hadn't been wanting to adopt a dog long before moving into a house."
+  },
+  {
+    "phrase": "Had he been wanting to travel abroad for years before saving enough?"
+  },
+  {
+    "phrase": "I will want to review the contract carefully before signing."
+  },
+  {
+    "phrase": "I won't want to review the contract carefully before signing."
+  },
+  {
+    "phrase": "Will I want a detailed summary of the audit?"
+  },
+  {
+    "phrase": "He will want to review the contract carefully before signing."
+  },
+  {
+    "phrase": "He won't want to review the contract carefully before signing."
+  },
+  {
+    "phrase": "Will he want a detailed summary of the audit?"
+  },
+  {
+    "phrase": "I will be wanting to rest quietly after such a long flight."
+  },
+  {
+    "phrase": "I won't be wanting to rest quietly after such a long flight."
+  },
+  {
+    "phrase": "Will I be wanting to hear all the details about the conference?"
+  },
+  {
+    "phrase": "He will be wanting to rest quietly after such a long flight."
+  },
+  {
+    "phrase": "He won't be wanting to rest quietly after such a long flight."
+  },
+  {
+    "phrase": "Will he be wanting to hear all the details about the conference?"
+  },
+  {
+    "phrase": "I will have wanted to see concrete results by the end of the quarter."
+  },
+  {
+    "phrase": "I won't have wanted to see concrete results by the end of the quarter."
+  },
+  {
+    "phrase": "Will I have wanted to settle into his new role before taking leave?"
+  },
+  {
+    "phrase": "He will have wanted to see concrete results by the end of the quarter."
+  },
+  {
+    "phrase": "He won't have wanted to see concrete results by the end of the quarter."
+  },
+  {
+    "phrase": "Will he have wanted to settle into his new role before taking leave?"
+  },
+  {
+    "phrase": "I will have been wanting to master this skill for years before getting the chance."
+  },
+  {
+    "phrase": "I won't have been wanting to master this skill for years before getting the chance."
+  },
+  {
+    "phrase": "Will I have been wanting to launch this product for a decade soon?"
+  },
+  {
+    "phrase": "He will have been wanting to master this skill for years before getting the chance."
+  },
+  {
+    "phrase": "He won't have been wanting to master this skill for years before getting the chance."
+  },
+  {
+    "phrase": "Will he have been wanting to launch this product for a decade soon?"
+  },
+  {
+    "phrase": "I look forward to collaborating with your team."
+  },
+  {
+    "phrase": "I don't look forward to collaborating with your team."
+  },
+  {
+    "phrase": "Do I look great in that dark blue jacket?"
+  },
+  {
+    "phrase": "She looks forward to collaborating with your team."
+  },
+  {
+    "phrase": "She doesn't look forward to collaborating with your team."
+  },
+  {
+    "phrase": "Does she look great in that dark blue jacket?"
+  },
+  {
+    "phrase": "I am looking for a reliable solution to automate backups."
+  },
+  {
+    "phrase": "I am not looking for a reliable solution to automate backups."
+  },
+  {
+    "phrase": "Am I looking into the server logs right now?"
+  },
+  {
+    "phrase": "She is looking for a reliable solution to automate backups."
+  },
+  {
+    "phrase": "She isn't looking for a reliable solution to automate backups."
+  },
+  {
+    "phrase": "Is she looking into the server logs right now?"
+  },
+  {
+    "phrase": "I have looked through all the documentation you sent me."
+  },
+  {
+    "phrase": "I haven't looked through all the documentation you sent me."
+  },
+  {
+    "phrase": "Have I looked at the revised budget proposal yet?"
+  },
+  {
+    "phrase": "She has looked through all the documentation you sent me."
+  },
+  {
+    "phrase": "She hasn't looked through all the documentation you sent me."
+  },
+  {
+    "phrase": "Has she looked at the revised budget proposal yet?"
+  },
+  {
+    "phrase": "I have been looking for a new apartment near the park all month."
+  },
+  {
+    "phrase": "I haven't been looking for a new apartment near the park all month."
+  },
+  {
+    "phrase": "Have I been looking after her younger brother while their parents travel?"
+  },
+  {
+    "phrase": "She has been looking for a new apartment near the park all month."
+  },
+  {
+    "phrase": "She hasn't been looking for a new apartment near the park all month."
+  },
+  {
+    "phrase": "Has she been looking after her younger brother while their parents travel?"
+  },
+  {
+    "phrase": "I looked everywhere for my keys before finding them."
+  },
+  {
+    "phrase": "I didn't look everywhere for my keys before finding them."
+  },
+  {
+    "phrase": "Did I look surprised when she heard the news?"
+  },
+  {
+    "phrase": "She looked everywhere for my keys before finding them."
+  },
+  {
+    "phrase": "She didn't look everywhere for my keys before finding them."
+  },
+  {
+    "phrase": "Did she look surprised when she heard the news?"
+  },
+  {
+    "phrase": "I was looking out the window when the train pulled in."
+  },
+  {
+    "phrase": "I wasn't looking out the window when the train pulled in."
+  },
+  {
+    "phrase": "Was I looking for a quiet place to study yesterday afternoon?"
+  },
+  {
+    "phrase": "She was looking out the window when the train pulled in."
+  },
+  {
+    "phrase": "She wasn't looking out the window when the train pulled in."
+  },
+  {
+    "phrase": "Was she looking for a quiet place to study yesterday afternoon?"
+  },
+  {
+    "phrase": "I had looked at the forecast before planning the outdoor event."
+  },
+  {
+    "phrase": "I hadn't looked at the forecast before planning the outdoor event."
+  },
+  {
+    "phrase": "Had I looked over the contract before her lawyer arrived?"
+  },
+  {
+    "phrase": "She had looked at the forecast before planning the outdoor event."
+  },
+  {
+    "phrase": "She hadn't looked at the forecast before planning the outdoor event."
+  },
+  {
+    "phrase": "Had she looked over the contract before her lawyer arrived?"
+  },
+  {
+    "phrase": "I had been looking forward to that vacation for months."
+  },
+  {
+    "phrase": "I hadn't been looking forward to that vacation for months."
+  },
+  {
+    "phrase": "Had I been looking for a remote position before receiving the offer?"
+  },
+  {
+    "phrase": "She had been looking forward to that vacation for months."
+  },
+  {
+    "phrase": "She hadn't been looking forward to that vacation for months."
+  },
+  {
+    "phrase": "Had she been looking for a remote position before receiving the offer?"
+  },
+  {
+    "phrase": "I will look into that issue first thing tomorrow morning."
+  },
+  {
+    "phrase": "I won't look into that issue first thing tomorrow morning."
+  },
+  {
+    "phrase": "Will I look after the plants while we are away?"
+  },
+  {
+    "phrase": "She will look into that issue first thing tomorrow morning."
+  },
+  {
+    "phrase": "She won't look into that issue first thing tomorrow morning."
+  },
+  {
+    "phrase": "Will she look after the plants while we are away?"
+  },
+  {
+    "phrase": "I will be looking for a good restaurant near the theater tonight."
+  },
+  {
+    "phrase": "I won't be looking for a good restaurant near the theater tonight."
+  },
+  {
+    "phrase": "Will I be looking through the resumes all tomorrow afternoon?"
+  },
+  {
+    "phrase": "She will be looking for a good restaurant near the theater tonight."
+  },
+  {
+    "phrase": "She won't be looking for a good restaurant near the theater tonight."
+  },
+  {
+    "phrase": "Will she be looking through the resumes all tomorrow afternoon?"
+  },
+  {
+    "phrase": "I will have looked at every single option by the end of the week."
+  },
+  {
+    "phrase": "I won't have looked at every single option by the end of the week."
+  },
+  {
+    "phrase": "Will I have looked over the final draft before sending it?"
+  },
+  {
+    "phrase": "She will have looked at every single option by the end of the week."
+  },
+  {
+    "phrase": "She won't have looked at every single option by the end of the week."
+  },
+  {
+    "phrase": "Will she have looked over the final draft before sending it?"
+  },
+  {
+    "phrase": "I will have been looking for an answer to this problem for hours by noon."
+  },
+  {
+    "phrase": "I won't have been looking for an answer to this problem for hours by noon."
+  },
+  {
+    "phrase": "Will I have been looking after that clinic for twenty years next June?"
+  },
+  {
+    "phrase": "She will have been looking for an answer to this problem for hours by noon."
+  },
+  {
+    "phrase": "She won't have been looking for an answer to this problem for hours by noon."
+  },
+  {
+    "phrase": "Will she have been looking after that clinic for twenty years next June?"
+  },
+  {
+    "phrase": "I use spaced repetition to memorize new vocabulary."
+  },
+  {
+    "phrase": "I don't use spaced repetition to memorize new vocabulary."
+  },
+  {
+    "phrase": "Do I use Linux Mint for his daily development work?"
+  },
+  {
+    "phrase": "He uses spaced repetition to memorize new vocabulary."
+  },
+  {
+    "phrase": "He doesn't use spaced repetition to memorize new vocabulary."
+  },
+  {
+    "phrase": "Does he use Linux Mint for his daily development work?"
+  },
+  {
+    "phrase": "I am using a different framework for this microservice."
+  },
+  {
+    "phrase": "I am not using a different framework for this microservice."
+  },
+  {
+    "phrase": "Am I using the conference room for a client call?"
+  },
+  {
+    "phrase": "He is using a different framework for this microservice."
+  },
+  {
+    "phrase": "He isn't using a different framework for this microservice."
+  },
+  {
+    "phrase": "Is he using the conference room for a client call?"
+  },
+  {
+    "phrase": "I have used Docker Compose to deploy several web applications."
+  },
+  {
+    "phrase": "I haven't used Docker Compose to deploy several web applications."
+  },
+  {
+    "phrase": "Have I used this software tool in previous projects?"
+  },
+  {
+    "phrase": "He has used Docker Compose to deploy several web applications."
+  },
+  {
+    "phrase": "He hasn't used Docker Compose to deploy several web applications."
+  },
+  {
+    "phrase": "Has he used this software tool in previous projects?"
+  },
+  {
+    "phrase": "I have been using the same keyboard for over five years."
+  },
+  {
+    "phrase": "I haven't been using the same keyboard for over five years."
+  },
+  {
+    "phrase": "Have I been using public transportation since selling his car?"
+  },
+  {
+    "phrase": "He has been using the same keyboard for over five years."
+  },
+  {
+    "phrase": "He hasn't been using the same keyboard for over five years."
+  },
+  {
+    "phrase": "Has he been using public transportation since selling his car?"
+  },
+  {
+    "phrase": "I used a template to speed up the report layout."
+  },
+  {
+    "phrase": "I didn't use a template to speed up the report layout."
+  },
+  {
+    "phrase": "Did I use the spare key to open the back door?"
+  },
+  {
+    "phrase": "He used a template to speed up the report layout."
+  },
+  {
+    "phrase": "He didn't use a template to speed up the report layout."
+  },
+  {
+    "phrase": "Did he use the spare key to open the back door?"
+  },
+  {
+    "phrase": "I was using the treadmill when the power suddenly went out."
+  },
+  {
+    "phrase": "I wasn't using the treadmill when the power suddenly went out."
+  },
+  {
+    "phrase": "Was I using my laptop while his was being repaired?"
+  },
+  {
+    "phrase": "He was using the treadmill when the power suddenly went out."
+  },
+  {
+    "phrase": "He wasn't using the treadmill when the power suddenly went out."
+  },
+  {
+    "phrase": "Was he using my laptop while his was being repaired?"
+  },
+  {
+    "phrase": "I had used all the available storage before adding another drive."
+  },
+  {
+    "phrase": "I hadn't used all the available storage before adding another drive."
+  },
+  {
+    "phrase": "Had I used that database engine before switching to SQL Server?"
+  },
+  {
+    "phrase": "He had used all the available storage before adding another drive."
+  },
+  {
+    "phrase": "He hadn't used all the available storage before adding another drive."
+  },
+  {
+    "phrase": "Had he used that database engine before switching to SQL Server?"
+  },
+  {
+    "phrase": "I had been using an outdated version of the library for months."
+  },
+  {
+    "phrase": "I hadn't been using an outdated version of the library for months."
+  },
+  {
+    "phrase": "Had I been using solar power for years before upgrading the panels?"
+  },
+  {
+    "phrase": "He had been using an outdated version of the library for months."
+  },
+  {
+    "phrase": "He hadn't been using an outdated version of the library for months."
+  },
+  {
+    "phrase": "Had he been using solar power for years before upgrading the panels?"
+  },
+  {
+    "phrase": "I will use a more efficient algorithm in the next release."
+  },
+  {
+    "phrase": "I won't use a more efficient algorithm in the next release."
+  },
+  {
+    "phrase": "Will I use the company car for the regional trip?"
+  },
+  {
+    "phrase": "He will use a more efficient algorithm in the next release."
+  },
+  {
+    "phrase": "He won't use a more efficient algorithm in the next release."
+  },
+  {
+    "phrase": "Will he use the company car for the regional trip?"
+  },
+  {
+    "phrase": "I will be using the main auditorium for the workshop tomorrow."
+  },
+  {
+    "phrase": "I won't be using the main auditorium for the workshop tomorrow."
+  },
+  {
+    "phrase": "Will I be using the new analytics dashboard starting next week?"
+  },
+  {
+    "phrase": "He will be using the main auditorium for the workshop tomorrow."
+  },
+  {
+    "phrase": "He won't be using the main auditorium for the workshop tomorrow."
+  },
+  {
+    "phrase": "Will he be using the new analytics dashboard starting next week?"
+  },
+  {
+    "phrase": "I will have used up all my vacation days by the end of December."
+  },
+  {
+    "phrase": "I won't have used up all my vacation days by the end of December."
+  },
+  {
+    "phrase": "Will I have used every resource in the library before finals?"
+  },
+  {
+    "phrase": "He will have used up all my vacation days by the end of December."
+  },
+  {
+    "phrase": "He won't have used up all my vacation days by the end of December."
+  },
+  {
+    "phrase": "Will he have used every resource in the library before finals?"
+  },
+  {
+    "phrase": "I will have been using this text editor for a decade by next year."
+  },
+  {
+    "phrase": "I won't have been using this text editor for a decade by next year."
+  },
+  {
+    "phrase": "Will I have been using this accounting system for fifteen years soon?"
+  },
+  {
+    "phrase": "He will have been using this text editor for a decade by next year."
+  },
+  {
+    "phrase": "He won't have been using this text editor for a decade by next year."
+  },
+  {
+    "phrase": "Will he have been using this accounting system for fifteen years soon?"
+  },
+  {
+    "phrase": "I find it helpful to write down daily goals."
+  },
+  {
+    "phrase": "I don't find it helpful to write down daily goals."
+  },
+  {
+    "phrase": "Do I find time to read every evening before sleep?"
+  },
+  {
+    "phrase": "She finds it helpful to write down daily goals."
+  },
+  {
+    "phrase": "She doesn't find it helpful to write down daily goals."
+  },
+  {
+    "phrase": "Does she find time to read every evening before sleep?"
+  },
+  {
+    "phrase": "I am finding it easier to understand native speakers lately."
+  },
+  {
+    "phrase": "I am not finding it easier to understand native speakers lately."
+  },
+  {
+    "phrase": "Am I finding her way around the new campus?"
+  },
+  {
+    "phrase": "She is finding it easier to understand native speakers lately."
+  },
+  {
+    "phrase": "She isn't finding it easier to understand native speakers lately."
+  },
+  {
+    "phrase": "Is she finding her way around the new campus?"
+  },
+  {
+    "phrase": "I have found a clean way to structure the API endpoints."
+  },
+  {
+    "phrase": "I haven't found a clean way to structure the API endpoints."
+  },
+  {
+    "phrase": "Have I found the missing invoice from last month?"
+  },
+  {
+    "phrase": "She has found a clean way to structure the API endpoints."
+  },
+  {
+    "phrase": "She hasn't found a clean way to structure the API endpoints."
+  },
+  {
+    "phrase": "Has she found the missing invoice from last month?"
+  },
+  {
+    "phrase": "I have been finding more time for exercise since working from home."
+  },
+  {
+    "phrase": "I haven't been finding more time for exercise since working from home."
+  },
+  {
+    "phrase": "Have I been finding great deals on flights for her summer trip?"
+  },
+  {
+    "phrase": "She has been finding more time for exercise since working from home."
+  },
+  {
+    "phrase": "She hasn't been finding more time for exercise since working from home."
+  },
+  {
+    "phrase": "Has she been finding great deals on flights for her summer trip?"
+  },
+  {
+    "phrase": "I found a quiet corner in the library to focus."
+  },
+  {
+    "phrase": "I didn't find a quiet corner in the library to focus."
+  },
+  {
+    "phrase": "Did I find the answer to the riddle right away?"
+  },
+  {
+    "phrase": "She found a quiet corner in the library to focus."
+  },
+  {
+    "phrase": "She didn't find a quiet corner in the library to focus."
+  },
+  {
+    "phrase": "Did she find the answer to the riddle right away?"
+  },
+  {
+    "phrase": "I was finding it difficult to concentrate with all the noise."
+  },
+  {
+    "phrase": "I wasn't finding it difficult to concentrate with all the noise."
+  },
+  {
+    "phrase": "Was I finding her footing in the new role during the first month?"
+  },
+  {
+    "phrase": "She was finding it difficult to concentrate with all the noise."
+  },
+  {
+    "phrase": "She wasn't finding it difficult to concentrate with all the noise."
+  },
+  {
+    "phrase": "Was she finding her footing in the new role during the first month?"
+  },
+  {
+    "phrase": "I had found a replacement part before the machine broke down."
+  },
+  {
+    "phrase": "I hadn't found a replacement part before the machine broke down."
+  },
+  {
+    "phrase": "Had I found the right address before her phone died?"
+  },
+  {
+    "phrase": "She had found a replacement part before the machine broke down."
+  },
+  {
+    "phrase": "She hadn't found a replacement part before the machine broke down."
+  },
+  {
+    "phrase": "Had she found the right address before her phone died?"
+  },
+  {
+    "phrase": "I had been finding the daily commute exhausting before moving closer."
+  },
+  {
+    "phrase": "I hadn't been finding the daily commute exhausting before moving closer."
+  },
+  {
+    "phrase": "Had I been finding new ways to streamline the workflow all quarter?"
+  },
+  {
+    "phrase": "She had been finding the daily commute exhausting before moving closer."
+  },
+  {
+    "phrase": "She hadn't been finding the daily commute exhausting before moving closer."
+  },
+  {
+    "phrase": "Had she been finding new ways to streamline the workflow all quarter?"
+  },
+  {
+    "phrase": "I will find a solution that works for everyone involved."
+  },
+  {
+    "phrase": "I won't find a solution that works for everyone involved."
+  },
+  {
+    "phrase": "Will I find her passport before the flight tomorrow?"
+  },
+  {
+    "phrase": "She will find a solution that works for everyone involved."
+  },
+  {
+    "phrase": "She won't find a solution that works for everyone involved."
+  },
+  {
+    "phrase": "Will she find her passport before the flight tomorrow?"
+  },
+  {
+    "phrase": "I will be finding out the results of the test tomorrow morning."
+  },
+  {
+    "phrase": "I won't be finding out the results of the test tomorrow morning."
+  },
+  {
+    "phrase": "Will I be finding it much easier to manage once the team grows?"
+  },
+  {
+    "phrase": "She will be finding out the results of the test tomorrow morning."
+  },
+  {
+    "phrase": "She won't be finding out the results of the test tomorrow morning."
+  },
+  {
+    "phrase": "Will she be finding it much easier to manage once the team grows?"
+  },
+  {
+    "phrase": "I will have found a suitable venue for the event by next Friday."
+  },
+  {
+    "phrase": "I won't have found a suitable venue for the event by next Friday."
+  },
+  {
+    "phrase": "Will I have found all the errors in the spreadsheet before noon?"
+  },
+  {
+    "phrase": "She will have found a suitable venue for the event by next Friday."
+  },
+  {
+    "phrase": "She won't have found a suitable venue for the event by next Friday."
+  },
+  {
+    "phrase": "Will she have found all the errors in the spreadsheet before noon?"
+  },
+  {
+    "phrase": "I will have been finding this routine rewarding for years by the time I retire."
+  },
+  {
+    "phrase": "I won't have been finding this routine rewarding for years by the time I retire."
+  },
+  {
+    "phrase": "Will I have been finding peace and quiet in the countryside for a decade soon?"
+  },
+  {
+    "phrase": "She will have been finding this routine rewarding for years by the time I retire."
+  },
+  {
+    "phrase": "She won't have been finding this routine rewarding for years by the time I retire."
+  },
+  {
+    "phrase": "Will she have been finding peace and quiet in the countryside for a decade soon?"
+  },
+  {
+    "phrase": "I give clear feedback during code reviews."
+  },
+  {
+    "phrase": "I don't give clear feedback during code reviews."
+  },
+  {
+    "phrase": "Do I give a weekly seminar on cybersecurity?"
+  },
+  {
+    "phrase": "He gives clear feedback during code reviews."
+  },
+  {
+    "phrase": "He doesn't give clear feedback during code reviews."
+  },
+  {
+    "phrase": "Does he give a weekly seminar on cybersecurity?"
+  },
+  {
+    "phrase": "I am giving a short presentation on clean architecture today."
+  },
+  {
+    "phrase": "I am not giving a short presentation on clean architecture today."
+  },
+  {
+    "phrase": "Am I giving his old books to the local library?"
+  },
+  {
+    "phrase": "He is giving a short presentation on clean architecture today."
+  },
+  {
+    "phrase": "He isn't giving a short presentation on clean architecture today."
+  },
+  {
+    "phrase": "Is he giving his old books to the local library?"
+  },
+  {
+    "phrase": "I have given a lot of thought to my next career step."
+  },
+  {
+    "phrase": "I haven't given a lot of thought to my next career step."
+  },
+  {
+    "phrase": "Have I given you a call back about the schedule?"
+  },
+  {
+    "phrase": "He has given a lot of thought to my next career step."
+  },
+  {
+    "phrase": "He hasn't given a lot of thought to my next career step."
+  },
+  {
+    "phrase": "Has he given you a call back about the schedule?"
+  },
+  {
+    "phrase": "I have been giving guitar lessons to beginners on weekends."
+  },
+  {
+    "phrase": "I haven't been giving guitar lessons to beginners on weekends."
+  },
+  {
+    "phrase": "Have I been giving extra support to the junior developers lately?"
+  },
+  {
+    "phrase": "He has been giving guitar lessons to beginners on weekends."
+  },
+  {
+    "phrase": "He hasn't been giving guitar lessons to beginners on weekends."
+  },
+  {
+    "phrase": "Has he been giving extra support to the junior developers lately?"
+  },
+  {
+    "phrase": "I gave the receptionist my contact information."
+  },
+  {
+    "phrase": "I didn't give the receptionist my contact information."
+  },
+  {
+    "phrase": "Did I give a compelling speech at the graduation ceremony?"
+  },
+  {
+    "phrase": "He gave the receptionist my contact information."
+  },
+  {
+    "phrase": "He didn't give the receptionist my contact information."
+  },
+  {
+    "phrase": "Did he give a compelling speech at the graduation ceremony?"
+  },
+  {
+    "phrase": "I was giving instructions to the team when you arrived."
+  },
+  {
+    "phrase": "I wasn't giving instructions to the team when you arrived."
+  },
+  {
+    "phrase": "Was I giving blood at the clinic yesterday morning?"
+  },
+  {
+    "phrase": "He was giving instructions to the team when you arrived."
+  },
+  {
+    "phrase": "He wasn't giving instructions to the team when you arrived."
+  },
+  {
+    "phrase": "Was he giving blood at the clinic yesterday morning?"
+  },
+  {
+    "phrase": "I had given everyone enough notice before changing the date."
+  },
+  {
+    "phrase": "I hadn't given everyone enough notice before changing the date."
+  },
+  {
+    "phrase": "Had I given his word that the package would arrive on time?"
+  },
+  {
+    "phrase": "He had given everyone enough notice before changing the date."
+  },
+  {
+    "phrase": "He hadn't given everyone enough notice before changing the date."
+  },
+  {
+    "phrase": "Had he given his word that the package would arrive on time?"
+  },
+  {
+    "phrase": "I had been giving the same advice for years before anyone listened."
+  },
+  {
+    "phrase": "I hadn't been giving the same advice for years before anyone listened."
+  },
+  {
+    "phrase": "Had I been giving workshops across the country before writing his book?"
+  },
+  {
+    "phrase": "He had been giving the same advice for years before anyone listened."
+  },
+  {
+    "phrase": "He hadn't been giving the same advice for years before anyone listened."
+  },
+  {
+    "phrase": "Had he been giving workshops across the country before writing his book?"
+  },
+  {
+    "phrase": "I will give you an update as soon as the build finishes."
+  },
+  {
+    "phrase": "I won't give you an update as soon as the build finishes."
+  },
+  {
+    "phrase": "Will I give his approval once he reviews the figures?"
+  },
+  {
+    "phrase": "He will give you an update as soon as the build finishes."
+  },
+  {
+    "phrase": "He won't give you an update as soon as the build finishes."
+  },
+  {
+    "phrase": "Will he give his approval once he reviews the figures?"
+  },
+  {
+    "phrase": "I will be giving a talk at the developer meetup next Thursday."
+  },
+  {
+    "phrase": "I won't be giving a talk at the developer meetup next Thursday."
+  },
+  {
+    "phrase": "Will I be giving interviews to the local press all afternoon?"
+  },
+  {
+    "phrase": "He will be giving a talk at the developer meetup next Thursday."
+  },
+  {
+    "phrase": "He won't be giving a talk at the developer meetup next Thursday."
+  },
+  {
+    "phrase": "Will he be giving interviews to the local press all afternoon?"
+  },
+  {
+    "phrase": "I will have given away most of my winter clothes by Saturday."
+  },
+  {
+    "phrase": "I won't have given away most of my winter clothes by Saturday."
+  },
+  {
+    "phrase": "Will I have given the final verdict before the deadline expires?"
+  },
+  {
+    "phrase": "He will have given away most of my winter clothes by Saturday."
+  },
+  {
+    "phrase": "He won't have given away most of my winter clothes by Saturday."
+  },
+  {
+    "phrase": "Will he have given the final verdict before the deadline expires?"
+  },
+  {
+    "phrase": "I will have been giving blood regularly for ten years by next October."
+  },
+  {
+    "phrase": "I won't have been giving blood regularly for ten years by next October."
+  },
+  {
+    "phrase": "Will I have been giving lectures at that university for thirty years soon?"
+  },
+  {
+    "phrase": "He will have been giving blood regularly for ten years by next October."
+  },
+  {
+    "phrase": "He won't have been giving blood regularly for ten years by next October."
+  },
+  {
+    "phrase": "Will he have been giving lectures at that university for thirty years soon?"
+  },
+  {
+    "phrase": "I tell the truth even when it is inconvenient."
+  },
+  {
+    "phrase": "I don't tell the truth even when it is inconvenient."
+  },
+  {
+    "phrase": "Do I tell funny stories whenever we gather for dinner?"
+  },
+  {
+    "phrase": "She tells the truth even when it is inconvenient."
+  },
+  {
+    "phrase": "She doesn't tell the truth even when it is inconvenient."
+  },
+  {
+    "phrase": "Does she tell funny stories whenever we gather for dinner?"
+  },
+  {
+    "phrase": "I am telling you right now so you can plan ahead."
+  },
+  {
+    "phrase": "I am not telling you right now so you can plan ahead."
+  },
+  {
+    "phrase": "Am I telling the truth about what happened yesterday?"
+  },
+  {
+    "phrase": "She is telling you right now so you can plan ahead."
+  },
+  {
+    "phrase": "She isn't telling you right now so you can plan ahead."
+  },
+  {
+    "phrase": "Is she telling the truth about what happened yesterday?"
+  },
+  {
+    "phrase": "I have told the manager about the server latency issue."
+  },
+  {
+    "phrase": "I haven't told the manager about the server latency issue."
+  },
+  {
+    "phrase": "Have I told anyone about her plans to move abroad?"
+  },
+  {
+    "phrase": "She has told the manager about the server latency issue."
+  },
+  {
+    "phrase": "She hasn't told the manager about the server latency issue."
+  },
+  {
+    "phrase": "Has she told anyone about her plans to move abroad?"
+  },
+  {
+    "phrase": "I have been telling my colleagues to back up their files regularly."
+  },
+  {
+    "phrase": "I haven't been telling my colleagues to back up their files regularly."
+  },
+  {
+    "phrase": "Have I been telling that same joke at every family reunion?"
+  },
+  {
+    "phrase": "She has been telling my colleagues to back up their files regularly."
+  },
+  {
+    "phrase": "She hasn't been telling my colleagues to back up their files regularly."
+  },
+  {
+    "phrase": "Has she been telling that same joke at every family reunion?"
+  },
+  {
+    "phrase": "I told him to double-check the configuration file."
+  },
+  {
+    "phrase": "I didn't tell him to double-check the configuration file."
+  },
+  {
+    "phrase": "Did I tell you where she left the spare keys?"
+  },
+  {
+    "phrase": "She told him to double-check the configuration file."
+  },
+  {
+    "phrase": "She didn't tell him to double-check the configuration file."
+  },
+  {
+    "phrase": "Did she tell you where she left the spare keys?"
+  },
+  {
+    "phrase": "I was telling a story when the lights suddenly went out."
+  },
+  {
+    "phrase": "I wasn't telling a story when the lights suddenly went out."
+  },
+  {
+    "phrase": "Was I telling the receptionist her name when I walked in?"
+  },
+  {
+    "phrase": "She was telling a story when the lights suddenly went out."
+  },
+  {
+    "phrase": "She wasn't telling a story when the lights suddenly went out."
+  },
+  {
+    "phrase": "Was she telling the receptionist her name when I walked in?"
+  },
+  {
+    "phrase": "I had told everyone about the schedule change beforehand."
+  },
+  {
+    "phrase": "I hadn't told everyone about the schedule change beforehand."
+  },
+  {
+    "phrase": "Had I told him the whole story before he left?"
+  },
+  {
+    "phrase": "She had told everyone about the schedule change beforehand."
+  },
+  {
+    "phrase": "She hadn't told everyone about the schedule change beforehand."
+  },
+  {
+    "phrase": "Had she told him the whole story before he left?"
+  },
+  {
+    "phrase": "I had been telling them for months that the deadline was too tight."
+  },
+  {
+    "phrase": "I hadn't been telling them for months that the deadline was too tight."
+  },
+  {
+    "phrase": "Had I been telling her friends about the trip for weeks before leaving?"
+  },
+  {
+    "phrase": "She had been telling them for months that the deadline was too tight."
+  },
+  {
+    "phrase": "She hadn't been telling them for months that the deadline was too tight."
+  },
+  {
+    "phrase": "Had she been telling her friends about the trip for weeks before leaving?"
+  },
+  {
+    "phrase": "I will tell you everything I know after the meeting."
+  },
+  {
+    "phrase": "I won't tell you everything I know after the meeting."
+  },
+  {
+    "phrase": "Will I tell her parents about the promotion tonight?"
+  },
+  {
+    "phrase": "She will tell you everything I know after the meeting."
+  },
+  {
+    "phrase": "She won't tell you everything I know after the meeting."
+  },
+  {
+    "phrase": "Will she tell her parents about the promotion tonight?"
+  },
+  {
+    "phrase": "I will be telling the board about our quarterly results tomorrow."
+  },
+  {
+    "phrase": "I won't be telling the board about our quarterly results tomorrow."
+  },
+  {
+    "phrase": "Will I be telling the audience about her latest research on Friday?"
+  },
+  {
+    "phrase": "She will be telling the board about our quarterly results tomorrow."
+  },
+  {
+    "phrase": "She won't be telling the board about our quarterly results tomorrow."
+  },
+  {
+    "phrase": "Will she be telling the audience about her latest research on Friday?"
+  },
+  {
+    "phrase": "I will have told at least twenty people about the event by tonight."
+  },
+  {
+    "phrase": "I won't have told at least twenty people about the event by tonight."
+  },
+  {
+    "phrase": "Will I have told the whole team before the announcement goes live?"
+  },
+  {
+    "phrase": "She will have told at least twenty people about the event by tonight."
+  },
+  {
+    "phrase": "She won't have told at least twenty people about the event by tonight."
+  },
+  {
+    "phrase": "Will she have told the whole team before the announcement goes live?"
+  },
+  {
+    "phrase": "I will have been telling this story for decades by the time I am eighty."
+  },
+  {
+    "phrase": "I won't have been telling this story for decades by the time I am eighty."
+  },
+  {
+    "phrase": "Will I have been telling students the same core principles for twenty years soon?"
+  },
+  {
+    "phrase": "She will have been telling this story for decades by the time I am eighty."
+  },
+  {
+    "phrase": "She won't have been telling this story for decades by the time I am eighty."
+  },
+  {
+    "phrase": "Will she have been telling students the same core principles for twenty years soon?"
+  },
+  {
+    "phrase": "I work on backend services using .NET and SQL Server."
+  },
+  {
+    "phrase": "I don't work on backend services using .NET and SQL Server."
+  },
+  {
+    "phrase": "Do I work remotely from his home office on Fridays?"
+  },
+  {
+    "phrase": "He works on backend services using .NET and SQL Server."
+  },
+  {
+    "phrase": "He doesn't work on backend services using .NET and SQL Server."
+  },
+  {
+    "phrase": "Does he work remotely from his home office on Fridays?"
+  },
+  {
+    "phrase": "I am working on a new feature for the web application."
+  },
+  {
+    "phrase": "I am not working on a new feature for the web application."
+  },
+  {
+    "phrase": "Am I working late tonight to finish the migration?"
+  },
+  {
+    "phrase": "He is working on a new feature for the web application."
+  },
+  {
+    "phrase": "He isn't working on a new feature for the web application."
+  },
+  {
+    "phrase": "Is he working late tonight to finish the migration?"
+  },
+  {
+    "phrase": "I have worked with several international software teams."
+  },
+  {
+    "phrase": "I haven't worked with several international software teams."
+  },
+  {
+    "phrase": "Have I worked on cloud infrastructure projects before?"
+  },
+  {
+    "phrase": "He has worked with several international software teams."
+  },
+  {
+    "phrase": "He hasn't worked with several international software teams."
+  },
+  {
+    "phrase": "Has he worked on cloud infrastructure projects before?"
+  },
+  {
+    "phrase": "I have been working on this authentication module since Monday."
+  },
+  {
+    "phrase": "I haven't been working on this authentication module since Monday."
+  },
+  {
+    "phrase": "Have I been working overtime all month to meet the launch date?"
+  },
+  {
+    "phrase": "He has been working on this authentication module since Monday."
+  },
+  {
+    "phrase": "He hasn't been working on this authentication module since Monday."
+  },
+  {
+    "phrase": "Has he been working overtime all month to meet the launch date?"
+  },
+  {
+    "phrase": "I worked closely with the QA team to resolve the bug."
+  },
+  {
+    "phrase": "I didn't work closely with the QA team to resolve the bug."
+  },
+  {
+    "phrase": "Did I work at a bank before becoming a consultant?"
+  },
+  {
+    "phrase": "He worked closely with the QA team to resolve the bug."
+  },
+  {
+    "phrase": "He didn't work closely with the QA team to resolve the bug."
+  },
+  {
+    "phrase": "Did he work at a bank before becoming a consultant?"
+  },
+  {
+    "phrase": "I was working on the database schema when the call came in."
+  },
+  {
+    "phrase": "I wasn't working on the database schema when the call came in."
+  },
+  {
+    "phrase": "Was I working in the garden when it started to drizzle?"
+  },
+  {
+    "phrase": "He was working on the database schema when the call came in."
+  },
+  {
+    "phrase": "He wasn't working on the database schema when the call came in."
+  },
+  {
+    "phrase": "Was he working in the garden when it started to drizzle?"
+  },
+  {
+    "phrase": "I had worked for three different startups before joining this firm."
+  },
+  {
+    "phrase": "I hadn't worked for three different startups before joining this firm."
+  },
+  {
+    "phrase": "Had I worked through the entire weekend to fix the outage?"
+  },
+  {
+    "phrase": "He had worked for three different startups before joining this firm."
+  },
+  {
+    "phrase": "He hadn't worked for three different startups before joining this firm."
+  },
+  {
+    "phrase": "Had he worked through the entire weekend to fix the outage?"
+  },
+  {
+    "phrase": "I had been working on the prototype for six months before testing it."
+  },
+  {
+    "phrase": "I hadn't been working on the prototype for six months before testing it."
+  },
+  {
+    "phrase": "Had I been working at that hospital for ten years before relocating?"
+  },
+  {
+    "phrase": "He had been working on the prototype for six months before testing it."
+  },
+  {
+    "phrase": "He hadn't been working on the prototype for six months before testing it."
+  },
+  {
+    "phrase": "Had he been working at that hospital for ten years before relocating?"
+  },
+  {
+    "phrase": "I will work from the downtown coworking space tomorrow."
+  },
+  {
+    "phrase": "I won't work from the downtown coworking space tomorrow."
+  },
+  {
+    "phrase": "Will I work with the design team on the new interface?"
+  },
+  {
+    "phrase": "He will work from the downtown coworking space tomorrow."
+  },
+  {
+    "phrase": "He won't work from the downtown coworking space tomorrow."
+  },
+  {
+    "phrase": "Will he work with the design team on the new interface?"
+  },
+  {
+    "phrase": "I will be working on the final deployment at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be working on the final deployment at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be working during the holiday weekend to cover the shift?"
+  },
+  {
+    "phrase": "He will be working on the final deployment at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be working on the final deployment at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be working during the holiday weekend to cover the shift?"
+  },
+  {
+    "phrase": "I will have worked at this company for five years by next April."
+  },
+  {
+    "phrase": "I won't have worked at this company for five years by next April."
+  },
+  {
+    "phrase": "Will I have worked with every department by the end of his rotation?"
+  },
+  {
+    "phrase": "He will have worked at this company for five years by next April."
+  },
+  {
+    "phrase": "He won't have worked at this company for five years by next April."
+  },
+  {
+    "phrase": "Will he have worked with every department by the end of his rotation?"
+  },
+  {
+    "phrase": "I will have been working on AI integrations for two full years by December."
+  },
+  {
+    "phrase": "I won't have been working on AI integrations for two full years by December."
+  },
+  {
+    "phrase": "Will I have been working as a systems architect for fifteen years soon?"
+  },
+  {
+    "phrase": "He will have been working on AI integrations for two full years by December."
+  },
+  {
+    "phrase": "He won't have been working on AI integrations for two full years by December."
+  },
+  {
+    "phrase": "Will he have been working as a systems architect for fifteen years soon?"
+  }
+]

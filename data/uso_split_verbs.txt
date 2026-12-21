@@ -1,6 +1,6 @@
 
 
-python split_verbs.py all_100_verbs_12_tenses_without_answers.json -n 2
+python3 split_verbs.py all_100_verbs_12_tenses_without_answers.json -n 2
 ------------------
 
 Unir todos los JSON de splits/ en merged_verbs.json

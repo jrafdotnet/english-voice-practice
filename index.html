@@ -42,6 +42,16 @@
         </button>
         <button
           type="button"
+          id="tab-btn-writing"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-writing"
+        >
+          ✍️ Writing
+        </button>
+        <button
+          type="button"
           id="tab-btn-creator"
           class="tab-btn"
           role="tab"
@@ -182,7 +192,102 @@
     </main>
 
     <!-- ==========================================
-         PESTAÑA 2: CREADOR DE JSON CON IA (GEMINI)
+         PESTAÑA 2: WRITING PRACTICE (MAX 500 WORDS)
+         ========================================== -->
+    <section id="tab-writing" class="tab-panel hidden" role="tabpanel">
+      <div class="writing-form">
+        <div class="writing-top-controls">
+          <div class="form-field">
+            <label for="writing-difficulty-select">🎯 Difficulty Level</label>
+            <select id="writing-difficulty-select">
+              <option value="easy">Easy (A1 - A2)</option>
+              <option value="medium" selected>Medium (B1)</option>
+              <option value="hard">Hard (B2)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>&nbsp;</label>
+            <button type="button" id="random-topic-btn" class="secondary-btn writing-random-btn">
+              🎲 Random Topic (A1-B2)
+            </button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="writing-topic-input">📌 Topic</label>
+          <input
+            type="text"
+            id="writing-topic-input"
+            placeholder="Write a topic or click Random Topic (A1-B2)..."
+            maxlength="180"
+          >
+        </div>
+
+        <div class="form-field">
+          <div class="word-counter-row">
+            <label for="writing-paragraph-input" style="margin: 0;">📝 Paragraph (max 500 words)</label>
+            <span id="writing-word-count" class="word-count-badge">0 / 500 words</span>
+          </div>
+          <textarea
+            id="writing-paragraph-input"
+            rows="6"
+            placeholder="Write your English paragraph here (maximum 500 words)..."
+          ></textarea>
+        </div>
+
+        <button type="button" id="evaluate-writing-btn" class="primary-action-btn">
+          ✨ Get Gemini Feedback &amp; Save
+        </button>
+
+        <p id="writing-status" class="status"></p>
+
+        <!-- Resultado actual de Gemini -->
+        <div id="writing-feedback-box" class="writing-feedback-box hidden">
+          <div class="writing-feedback-header">
+            <span class="writing-feedback-title">🤖 Gemini Feedback</span>
+            <span id="writing-feedback-badge" class="badge">Medium</span>
+          </div>
+          <div class="writing-structured-preview">
+            <p><strong>tema:</strong> <span id="res-writing-tema"></span></p>
+            <p><strong>parrafo:</strong> <span id="res-writing-parrafo"></span></p>
+            <p><strong>feedback:</strong> <span id="res-writing-feedback"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Historial de escritura guardado en LocalStorage -->
+      <div class="saved-manager">
+        <div class="saved-header">
+          <h3>📚 Saved Writing Practice</h3>
+          <span id="writing-total-badge" class="badge">0</span>
+        </div>
+
+        <div class="writing-filter-row">
+          <input
+            type="search"
+            id="search-writing-input"
+            class="search-input"
+            style="margin-bottom: 0;"
+            placeholder="🔍 Search by topic, paragraph, or feedback..."
+          >
+          <select id="filter-writing-difficulty" aria-label="Filter by difficulty">
+            <option value="all">All Levels</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <div id="saved-writing-list" class="saved-list" style="margin-top: 10px;">
+          <p class="empty-msg">No writing entries saved yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PESTAÑA 3: CREADOR DE JSON CON IA (GEMINI)
          ========================================== -->
     <section id="tab-creator" class="tab-panel hidden" role="tabpanel">
       <div class="creator-form">
@@ -267,7 +372,7 @@
     </section>
 
     <!-- ==========================================
-         PESTAÑA 3: ESTADÍSTICAS POR JSON
+         PESTAÑA 4: ESTADÍSTICAS POR JSON
          ========================================== -->
     <section id="tab-stats" class="tab-panel hidden" role="tabpanel">
       <div class="stats-header">
@@ -307,6 +412,40 @@
         <div class="warning-modal-actions">
           <button type="button" id="cancel-warning-btn" class="small-btn secondary-btn">Cancel</button>
           <button type="button" id="confirm-warning-btn" class="small-btn danger-btn">Yes, Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de consulta detallada para Writing Practice -->
+    <div
+      id="writing-detail-modal"
+      class="warning-modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="writing-detail-title"
+    >
+      <div class="warning-modal-card detail-modal-card">
+        <div class="detail-modal-header">
+          <span id="writing-detail-level" class="badge">MEDIUM</span>
+          <span id="writing-detail-date" class="saved-item-meta"></span>
+        </div>
+        <h3 id="writing-detail-title" class="warning-modal-title">Writing Details</h3>
+        <div class="writing-detail-body">
+          <div class="detail-block">
+            <span class="detail-label">tema:</span>
+            <p id="detail-tema-text" class="detail-content"></p>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">parrafo:</span>
+            <p id="detail-parrafo-text" class="detail-content"></p>
+          </div>
+          <div class="detail-block detail-block-feedback">
+            <span class="detail-label">feedback:</span>
+            <p id="detail-feedback-text" class="detail-content"></p>
+          </div>
+        </div>
+        <div class="warning-modal-actions">
+          <button type="button" id="close-writing-detail-btn" class="small-btn">Close</button>
         </div>
       </div>
     </div>

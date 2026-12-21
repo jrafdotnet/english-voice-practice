@@ -10,26 +10,36 @@ const STORAGE_SPEED_KEY = 'english_voice_speech_rate';
 const STORAGE_VOICE_KEY = 'english_voice_selected_name';
 const STORAGE_SAVED_JSONS_KEY = 'english_voice_saved_datasets_v1';
 const STORAGE_PROGRESS_KEY = 'english_voice_progress_v1';
+const STORAGE_WRITING_KEY = 'english_voice_writing_entries_v1';
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const MAX_WRITING_WORDS = 500;
 
 // ==========================================
 // 1. NAVEGACIÓN DE PESTAÑAS
 // ==========================================
 const tabBtnPractice = document.getElementById('tab-btn-practice');
+const tabBtnWriting = document.getElementById('tab-btn-writing');
 const tabBtnCreator = document.getElementById('tab-btn-creator');
 const tabBtnStats = document.getElementById('tab-btn-stats');
+
 const tabPractice = document.getElementById('tab-practice');
+const tabWriting = document.getElementById('tab-writing');
 const tabCreator = document.getElementById('tab-creator');
 const tabStats = document.getElementById('tab-stats');
 
 function switchTab(target) {
   const isPractice = target === 'practice';
+  const isWriting = target === 'writing';
   const isCreator = target === 'creator';
   const isStats = target === 'stats';
 
   tabBtnPractice.classList.toggle('active', isPractice);
   tabBtnPractice.setAttribute('aria-selected', String(isPractice));
   tabPractice.classList.toggle('hidden', !isPractice);
+
+  tabBtnWriting.classList.toggle('active', isWriting);
+  tabBtnWriting.setAttribute('aria-selected', String(isWriting));
+  tabWriting.classList.toggle('hidden', !isWriting);
 
   tabBtnCreator.classList.toggle('active', isCreator);
   tabBtnCreator.setAttribute('aria-selected', String(isCreator));
@@ -39,7 +49,9 @@ function switchTab(target) {
   tabBtnStats.setAttribute('aria-selected', String(isStats));
   tabStats.classList.toggle('hidden', !isStats);
 
-  if (isCreator) {
+  if (isWriting) {
+    renderSavedWritingList();
+  } else if (isCreator) {
     renderSavedDatasetsList();
   } else if (isStats) {
     renderStatsList();
@@ -50,6 +62,7 @@ function switchTab(target) {
 }
 
 tabBtnPractice.addEventListener('click', () => switchTab('practice'));
+tabBtnWriting.addEventListener('click', () => switchTab('writing'));
 tabBtnCreator.addEventListener('click', () => switchTab('creator'));
 tabBtnStats.addEventListener('click', () => switchTab('stats'));
 
@@ -369,8 +382,13 @@ warningModal.addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !warningModal.classList.contains('hidden')) {
-    closeWarningModal();
+  if (e.key === 'Escape') {
+    if (!warningModal.classList.contains('hidden')) {
+      closeWarningModal();
+    }
+    if (writingDetailModal && !writingDetailModal.classList.contains('hidden')) {
+      closeWritingDetailModal();
+    }
   }
 });
 
@@ -720,7 +738,7 @@ function normalizeEnglish(text) {
   };
 
   for (const [shortForm, fullForm] of Object.entries(contractions)) {
-    const regex = new RegExp(`\\b${shortForm}\\b`, 'g');
+    const regex = new RegExp(`\b${shortForm}\b`, 'g');
     clean = clean.replace(regex, fullForm);
   }
 
@@ -1031,7 +1049,332 @@ if (recognition) {
 }
 
 // ==========================================
-// 8. PESTAÑA 2: CREADOR DE JSON CON GEMINI
+// 8. PESTAÑA WRITING PRACTICE (MAX 500 PALABRAS)
+// ==========================================
+const writingDifficultySelect = document.getElementById('writing-difficulty-select');
+const randomTopicBtn = document.getElementById('random-topic-btn');
+const writingTopicInput = document.getElementById('writing-topic-input');
+const writingParagraphInput = document.getElementById('writing-paragraph-input');
+const writingWordCountEl = document.getElementById('writing-word-count');
+const evaluateWritingBtn = document.getElementById('evaluate-writing-btn');
+const writingStatusEl = document.getElementById('writing-status');
+
+const writingFeedbackBox = document.getElementById('writing-feedback-box');
+const writingFeedbackBadge = document.getElementById('writing-feedback-badge');
+const resWritingTema = document.getElementById('res-writing-tema');
+const resWritingParrafo = document.getElementById('res-writing-parrafo');
+const resWritingFeedback = document.getElementById('res-writing-feedback');
+
+const writingTotalBadge = document.getElementById('writing-total-badge');
+const searchWritingInput = document.getElementById('search-writing-input');
+const filterWritingDifficulty = document.getElementById('filter-writing-difficulty');
+const savedWritingListEl = document.getElementById('saved-writing-list');
+
+const writingDetailModal = document.getElementById('writing-detail-modal');
+const writingDetailLevel = document.getElementById('writing-detail-level');
+const writingDetailDate = document.getElementById('writing-detail-date');
+const writingDetailTitle = document.getElementById('writing-detail-title');
+const detailTemaText = document.getElementById('detail-tema-text');
+const detailParrafoText = document.getElementById('detail-parrafo-text');
+const detailFeedbackText = document.getElementById('detail-feedback-text');
+const closeWritingDetailBtn = document.getElementById('close-writing-detail-btn');
+
+const RANDOM_TOPICS_A1_B2 = [
+  // A1 - A2 (Easy)
+  '[A1] My daily morning routine from waking up to breakfast',
+  '[A1] Describing my family members and what they do',
+  '[A1] My favorite food and how I prepare it',
+  '[A1] What I usually do on weekends at home',
+  '[A1] Describing my bedroom and favorite objects',
+  '[A2] A memorable trip I took with friends or family',
+  '[A2] My plans for next weekend and why I am excited',
+  '[A2] Comparing life in a small town versus a big city',
+  '[A2] A hobby that helps me relax after work or study',
+  '[A2] Describing a movie or TV series I recently watched',
+  // B1 (Medium)
+  '[B1] How learning English can improve my career opportunities',
+  '[B1] Advantages and disadvantages of working from home',
+  '[B1] A challenging problem I solved recently and what I learned',
+  '[B1] How technology has changed the way people communicate',
+  '[B1] Why maintaining a healthy work-life balance is important',
+  '[B1] Describe a skill you would like to master in the next two years',
+  // B2 (Hard)
+  '[B2] The impact of artificial intelligence on modern software engineering',
+  '[B2] Should universities focus more on practical skills than theoretical knowledge?',
+  '[B2] How social media influences public opinion and daily habits',
+  '[B2] Environmental responsibility: individual actions versus government policies',
+  '[B2] Cultural differences you might face when traveling or living abroad',
+  '[B2] Is lifelong learning essential in today’s fast-changing job market?'
+];
+
+function getSavedWritingEntries() {
+  try {
+    const raw = localStorage.getItem(STORAGE_WRITING_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function setSavedWritingEntries(list) {
+  localStorage.setItem(STORAGE_WRITING_KEY, JSON.stringify(list));
+}
+
+function countWords(text) {
+  const trimmed = (text || '').trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).length;
+}
+
+function enforceMaxWords() {
+  const raw = writingParagraphInput.value;
+  const words = raw.trim() ? raw.trim().split(/\s+/) : [];
+  if (words.length > MAX_WRITING_WORDS) {
+    const truncated = words.slice(0, MAX_WRITING_WORDS).join(' ');
+    writingParagraphInput.value = truncated;
+  }
+  const currentCount = countWords(writingParagraphInput.value);
+  writingWordCountEl.textContent = `${currentCount} / ${MAX_WRITING_WORDS} words`;
+  writingWordCountEl.classList.toggle('limit-reached', currentCount >= MAX_WRITING_WORDS);
+}
+
+writingParagraphInput.addEventListener('input', enforceMaxWords);
+
+randomTopicBtn.addEventListener('click', () => {
+  const diff = writingDifficultySelect.value;
+  let pool = RANDOM_TOPICS_A1_B2;
+  if (diff === 'easy') {
+    pool = RANDOM_TOPICS_A1_B2.filter((t) => t.startsWith('[A1]') || t.startsWith('[A2]'));
+  } else if (diff === 'medium') {
+    pool = RANDOM_TOPICS_A1_B2.filter((t) => t.startsWith('[B1]') || t.startsWith('[A2]'));
+  } else if (diff === 'hard') {
+    pool = RANDOM_TOPICS_A1_B2.filter((t) => t.startsWith('[B2]') || t.startsWith('[B1]'));
+  }
+  const currentTopic = writingTopicInput.value.trim();
+  const candidates = pool.filter((t) => t !== currentTopic);
+  const chosenPool = candidates.length > 0 ? candidates : pool;
+  const randomTopic = chosenPool[Math.floor(Math.random() * chosenPool.length)];
+  writingTopicInput.value = randomTopic;
+  writingStatusEl.textContent = '🎲 Random topic generated (A1–B2). Write your paragraph below!';
+});
+
+async function evaluateWritingWithGemini(difficulty, topic, paragraph) {
+  const apiKey = localStorage.getItem(STORAGE_API_KEY);
+  if (!apiKey) {
+    throw new Error('Save your Gemini API key above first.');
+  }
+
+  const difficultyRubric = {
+    easy: 'Difficulty: EASY (CEFR A1-A2). Be encouraging, focus on basic sentence structure, verb tenses, and essential vocabulary. Provide simple corrections and a clear corrected version.',
+    medium: 'Difficulty: MEDIUM (CEFR B1). Evaluate grammar accuracy, connectors, verb tense consistency, and natural phrasing. Point out errors and show an improved B1 version.',
+    hard: 'Difficulty: HARD (CEFR B2). Evaluate strictly for B2 precision, coherence, advanced vocabulary, collocations, and nuance. Highlight subtle grammar/style issues and provide a polished B2 version.'
+  };
+
+  const prompt = [
+    'You are an expert English writing coach.',
+    difficultyRubric[difficulty] || difficultyRubric.medium,
+    `Topic (tema): "${topic}"`,
+    `Student Paragraph (parrafo): "${paragraph}"`,
+    'Analyze the student paragraph carefully and provide constructive, actionable feedback in clear English (including: 1. Overall assessment & score out of 10, 2. Grammar & vocabulary corrections, 3. Improved version).',
+    'Respond ONLY with valid JSON using this exact schema: {"feedback": "..."}'
+  ].join('\n');
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.3,
+        responseMimeType: 'application/json'
+      }
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+  const parsed = JSON.parse(rawText);
+  const feedbackText = typeof parsed.feedback === 'string' && parsed.feedback.trim()
+    ? parsed.feedback.trim()
+    : 'Good effort! Review verb tenses and sentence connectors for smoother flow.';
+
+  return feedbackText;
+}
+
+evaluateWritingBtn.addEventListener('click', async () => {
+  const difficulty = writingDifficultySelect.value;
+  const tema = writingTopicInput.value.trim();
+  const parrafo = writingParagraphInput.value.trim();
+  const wordCount = countWords(parrafo);
+
+  if (!tema) {
+    writingStatusEl.textContent = '⚠️ Enter a topic or click Random Topic first.';
+    return;
+  }
+  if (!parrafo) {
+    writingStatusEl.textContent = '⚠️ Write a paragraph before requesting feedback.';
+    return;
+  }
+  if (wordCount > MAX_WRITING_WORDS) {
+    writingStatusEl.textContent = `⚠️ Maximum allowed is ${MAX_WRITING_WORDS} words (current: ${wordCount}).`;
+    return;
+  }
+
+  evaluateWritingBtn.disabled = true;
+  writingStatusEl.textContent = '⏳ Evaluating your writing with Gemini...';
+
+  try {
+    const feedback = await evaluateWritingWithGemini(difficulty, tema, parrafo);
+
+    const newRecord = {
+      id: `wr_${Date.now()}`,
+      difficulty,
+      wordCount,
+      createdAt: new Date().toISOString(),
+      tema,
+      parrafo,
+      feedback
+    };
+
+    const list = getSavedWritingEntries();
+    list.unshift(newRecord);
+    setSavedWritingEntries(list);
+
+    writingFeedbackBadge.textContent = difficulty.toUpperCase();
+    resWritingTema.textContent = tema;
+    resWritingParrafo.textContent = parrafo;
+    resWritingFeedback.textContent = feedback;
+    writingFeedbackBox.classList.remove('hidden');
+
+    renderSavedWritingList();
+    writingStatusEl.textContent = '✅ Feedback received and saved in localStorage!';
+  } catch (err) {
+    writingStatusEl.textContent = `❌ Evaluation failed: ${err.message}`;
+  } finally {
+    evaluateWritingBtn.disabled = false;
+  }
+});
+
+function openWritingDetailModal(entry) {
+  if (!entry) return;
+  writingDetailLevel.textContent = (entry.difficulty || 'medium').toUpperCase();
+  writingDetailDate.textContent = entry.createdAt
+    ? `${new Date(entry.createdAt).toLocaleString()} • ${entry.wordCount || countWords(entry.parrafo)} words`
+    : '';
+  writingDetailTitle.textContent = entry.tema || 'Writing Practice';
+  detailTemaText.textContent = entry.tema || '';
+  detailParrafoText.textContent = entry.parrafo || '';
+  detailFeedbackText.textContent = entry.feedback || '';
+  writingDetailModal.classList.remove('hidden');
+}
+
+function closeWritingDetailModal() {
+  writingDetailModal.classList.add('hidden');
+}
+
+closeWritingDetailBtn.addEventListener('click', closeWritingDetailModal);
+writingDetailModal.addEventListener('click', (e) => {
+  if (e.target === writingDetailModal) {
+    closeWritingDetailModal();
+  }
+});
+
+function renderSavedWritingList() {
+  const all = getSavedWritingEntries();
+  writingTotalBadge.textContent = String(all.length);
+
+  const query = (searchWritingInput.value || '').toLowerCase().trim();
+  const levelFilter = filterWritingDifficulty.value || 'all';
+
+  const filtered = all.filter((entry) => {
+    const matchesLevel = levelFilter === 'all' || entry.difficulty === levelFilter;
+    if (!matchesLevel) return false;
+    if (!query) return true;
+    return (
+      (entry.tema || '').toLowerCase().includes(query) ||
+      (entry.parrafo || '').toLowerCase().includes(query) ||
+      (entry.feedback || '').toLowerCase().includes(query)
+    );
+  });
+
+  if (filtered.length === 0) {
+    savedWritingListEl.innerHTML = `<p class="empty-msg">${
+      all.length === 0 ? 'No writing entries saved yet.' : 'No writing entries match your filter.'
+    }</p>`;
+    return;
+  }
+
+  savedWritingListEl.innerHTML = '';
+
+  filtered.forEach((entry) => {
+    const card = document.createElement('div');
+    card.className = 'saved-item-card';
+    const dateStr = entry.createdAt ? new Date(entry.createdAt).toLocaleDateString() : '';
+    const diff = entry.difficulty || 'medium';
+    const wCount = entry.wordCount || countWords(entry.parrafo);
+
+    card.innerHTML = `
+      <div class="saved-item-top">
+        <div>
+          <div class="saved-item-title">${escapeHtml(entry.tema)}</div>
+          <div class="saved-item-meta">
+            <span class="difficulty-badge ${escapeHtml(diff)}">${escapeHtml(diff)}</span>
+            • ${wCount} words • ${dateStr}
+          </div>
+        </div>
+      </div>
+      <div class="writing-card-snippet">${escapeHtml(entry.parrafo)}</div>
+      <div class="writing-card-actions">
+        <button type="button" class="small-btn" data-writing-action="view" data-id="${escapeHtml(entry.id)}">👁️ Consultar</button>
+        <button type="button" class="small-btn danger-btn" data-writing-action="delete" data-id="${escapeHtml(entry.id)}">🗑️ Eliminar</button>
+      </div>
+    `;
+
+    savedWritingListEl.appendChild(card);
+  });
+}
+
+searchWritingInput.addEventListener('input', renderSavedWritingList);
+filterWritingDifficulty.addEventListener('change', renderSavedWritingList);
+
+savedWritingListEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-writing-action]');
+  if (!btn) return;
+
+  const action = btn.dataset.writingAction;
+  const id = btn.dataset.id;
+  const list = getSavedWritingEntries();
+  const target = list.find((item) => item.id === id);
+  if (!target) return;
+
+  if (action === 'view') {
+    openWritingDetailModal(target);
+  } else if (action === 'delete') {
+    openWarningModal({
+      title: 'Eliminar práctica de escritura?',
+      message: `Estás a punto de eliminar el párrafo sobre "${target.tema}" y su feedback de Gemini. Esta acción no se puede deshacer.`,
+      confirmText: 'Sí, Eliminar',
+      onConfirm: () => {
+        const updated = getSavedWritingEntries().filter((item) => item.id !== id);
+        setSavedWritingEntries(updated);
+        renderSavedWritingList();
+        writingStatusEl.textContent = '🗑️ Registro de escritura eliminado.';
+      }
+    });
+  }
+});
+
+renderSavedWritingList();
+
+// ==========================================
+// 9. PESTAÑA 3: CREADOR DE JSON CON GEMINI
 // ==========================================
 const jsonTypeSelect = document.getElementById('json-type-select');
 const jsonNameInput = document.getElementById('json-name-input');
@@ -1054,7 +1397,7 @@ function buildSchemaInstructions(jsonType) {
     case 'qa_closed':
       return [
         'Return a JSON array of objects with exact keys "question" (string) and "answers" (array of 2 to 4 natural valid English answer strings).',
-        'Example: [{"question": "Conjugate: Verb: be | Simple Present | 3rd Person Negative (with a complement)", "answers": ["he is not ready", "he isn\'t ready", "she is not here"]}]'
+        'Example: [{"question": "Conjugate: Verb: be | Simple Present | 3rd Person Negative (with a complement)", "answers": ["he is not ready", "he isn't ready", "she is not here"]}]'
       ].join('\n');
 
     case 'phrases':
@@ -1072,7 +1415,7 @@ function buildSchemaInstructions(jsonType) {
     case 'image_vocab':
       return [
         'Return a JSON array of objects with exact keys "svg" (a clean, simple, self-contained <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">...</svg> illustration representing the vocabulary word) and "answer" (the exact English word or short noun phrase).',
-        'Example: [{"svg": "<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 120 120\'><circle cx=\'60\' cy=\'60\' r=\'40\' fill=\'#ef4444\'/></svg>", "answer": "red circle"}]'
+        'Example: [{"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='40' fill='#ef4444'/></svg>", "answer": "red circle"}]'
       ].join('\n');
 
     default:
@@ -1231,7 +1574,7 @@ exportCurrentJsonBtn.addEventListener('click', () => {
 });
 
 // ==========================================
-// 9. LISTAR, BUSCAR, EXPORTAR Y CARGAR GUARDADOS
+// 10. LISTAR, BUSCAR, EXPORTAR Y CARGAR GUARDADOS
 // ==========================================
 function renderSavedDatasetsList() {
   const all = getSavedDatasets();
@@ -1336,7 +1679,7 @@ function activateServerDatasetForPractice(url) {
 renderSavedDatasetsList();
 
 // ==========================================
-// 10. PESTAÑA 3: ESTADÍSTICAS POR JSON
+// 11. PESTAÑA 4: ESTADÍSTICAS POR JSON
 // ==========================================
 const searchStatsInput = document.getElementById('search-stats-input');
 const statsJsonListEl = document.getElementById('stats-json-list');

@@ -226,7 +226,7 @@
     <header class="hero">
       <h1>🎧 English Voice Practice — Guía &amp; Esquemas JSON</h1>
       <p>
-        Aplicación web progresiva (PWA) para entrenar <strong>listening</strong> y <strong>speaking</strong> en inglés mediante síntesis de voz (TTS), reconocimiento de voz (STT) y evaluación con Gemini AI.
+        Aplicación web progresiva (PWA) para entrenar <strong>listening</strong>, <strong>speaking</strong> y <strong>writing</strong> en inglés mediante síntesis de voz (TTS), reconocimiento de voz (STT) y evaluación con Gemini AI.
       </p>
       <div class="hero-actions">
         <button type="button" id="download-skill-btn" class="btn btn-download">
@@ -255,6 +255,10 @@
           <span>Califica de 0 a 5 estrellas: localmente por coincidencia ordenada de palabras (LCS) o usando <strong>Gemini AI</strong> para preguntas abiertas.</span>
         </div>
         <div class="feature-box">
+          <strong>✍️ Práctica de Writing (Máx. 500 palabras)</strong>
+          <span>Pestaña dedicada con 3 niveles (<em>Easy</em>, <em>Medium</em>, <em>Hard</em>), generador aleatorio de temas (A1–B2), retroalimentación con Gemini AI, consulta detallada y eliminación con confirmación.</span>
+        </div>
+        <div class="feature-box">
           <strong>📂 3 Fuentes de Datos JSON</strong>
           <span>Carga datasets predefinidos del servidor, archivos locales <code>.json</code> o sets guardados en <code>localStorage</code>.</span>
         </div>
@@ -263,8 +267,8 @@
           <span>Pestaña dedicada para generar nuevos ejercicios con Gemini, previsualizarlos, guardarlos en el navegador o exportarlos a archivo.</span>
         </div>
         <div class="feature-box">
-          <strong>📱 Diseño Mobile-First &amp; PWA</strong>
-          <span>Barra inferior fija (<em>Repeat</em>, <em>Speak</em>, <em>Next Item</em>) optimizada para practicar desde el celular.</span>
+          <strong>📊 Estadísticas &amp; PWA Mobile-First</strong>
+          <span>Seguimiento de aciertos por JSON y barra inferior fija (<em>Repeat</em>, <em>Speak</em>, <em>Next Item</em>) optimizada para practicar desde el celular.</span>
         </div>
       </div>
     </section>
@@ -273,10 +277,10 @@
     <section class="card">
       <h2>🚀 Flujo Rápido de Práctica</h2>
       <ol class="flow-steps">
-        <li><strong>Configura la voz y velocidad</strong> en la parte superior (y guarda tu <em>Gemini API Key</em> si usarás preguntas abiertas o el creador IA).</li>
-        <li><strong>Elige la fuente del JSON</strong>: <em>Server</em>, <em>Saved</em> (localStorage) o <em>File</em> (archivo local).</li>
-        <li><strong>Pulsa "Next Item"</strong>: los ítems se barajan aleatoriamente; escucha el audio sin mirar el texto oculto.</li>
-        <li><strong>Pulsa "Speak" y responde en inglés</strong>: recibe tu transcripción, calificación en estrellas y retroalimentación hablada.</li>
+        <li><strong>Configura la voz y velocidad</strong> en la parte superior (y guarda tu <em>Gemini API Key</em> si usarás preguntas abiertas, el creador IA o la pestaña de <em>Writing</em>).</li>
+        <li><strong>Listening &amp; Speaking</strong>: Elige la fuente del JSON (<em>Server</em>, <em>Saved</em> o <em>File</em>), pulsa <em>Next Item</em>, escucha el audio oculto y responde con <em>Speak</em>.</li>
+        <li><strong>Writing Practice (A1–B2)</strong>: Selecciona dificultad (<em>Easy</em>, <em>Medium</em> o <em>Hard</em>), escribe un tema o usa <em>Random Topic (A1-B2)</em>, redacta tu párrafo (máximo 500 palabras) y solicita feedback a Gemini.</li>
+        <li><strong>Consulta y gestión en localStorage</strong>: Revisa en cualquier momento tus párrafos guardados con su estructura <code>tema</code>, <code>parrafo</code> y <code>feedback</code>, o elimínalos con ventana de advertencia.</li>
       </ol>
     </section>
 
@@ -284,7 +288,7 @@
     <section class="card">
       <h2>📄 Estructuras JSON Soportadas</h2>
       <p class="schema-desc">
-        Todo archivo debe ser un <strong>array JSON</strong> (<code>[...]</code>) en su raíz. La aplicación detecta automáticamente el tipo de ejercicio según las claves de cada objeto:
+        Todo archivo de ejercicios debe ser un <strong>array JSON</strong> (<code>[...]</code>) en su raíz. Adicionalmente, la pestaña <strong>Writing</strong> almacena el historial de escritura en <code>localStorage</code> bajo la clave <code>english_voice_writing_entries_v1</code>:
       </p>
 
       <!-- Ejemplo 1: Q&A Cerrado -->
@@ -366,6 +370,29 @@
   }
 ]</pre>
       </div>
+
+      <!-- Ejemplo 5: Estructura Writing Practice en localStorage -->
+      <div class="schema-block">
+        <div class="schema-header">
+          <h3>5. Historial de Writing Practice (localStorage)</h3>
+          <div>
+            <span class="tag">tema + parrafo + feedback</span>
+            <button type="button" class="mini-btn" onclick="copyCode('code-writing')">Copiar</button>
+          </div>
+        </div>
+        <p class="schema-desc">Estructura JSON guardada automáticamente en <code>english_voice_writing_entries_v1</code> con dificultad (<code>easy</code>, <code>medium</code>, <code>hard</code>) y límite de 500 palabras.</p>
+        <pre id="code-writing">[
+  {
+    "id": "wr_1735000000000",
+    "difficulty": "medium",
+    "wordCount": 42,
+    "createdAt": "2026-12-21T16:40:00.000Z",
+    "tema": "[B1] How learning English can improve my career opportunities",
+    "parrafo": "Learning English opens many doors in the technology industry because most documentation and international teams communicate in English.",
+    "feedback": "Score: 9/10. Clear and well-structured sentence. Tip: You can say 'opens up many doors' for a slightly more natural phrasing."
+  }
+]</pre>
+      </div>
     </section>
 
     <!-- Botón regresar al final -->
@@ -377,7 +404,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const SKILL_MARKDOWN_CONTENT = "---\nname: english-voice-practice-json-creator\ndescription: Genera datasets JSON v\u00e1lidos y optimizados para la aplicaci\u00f3n English Voice Practice (listening & speaking) en cualquiera de sus 4 estructuras soportadas: Q&A cerrado, Frases, Preguntas abiertas (evaluadas por IA) y Vocabulario con im\u00e1genes SVG/Base64.\n---\n\n# Skill: Generador de Datasets JSON para English Voice Practice\n\nUsa esta skill cuando el usuario solicite crear ejercicios, listas de vocabulario, preguntas o frases en formato JSON compatibles con la aplicaci\u00f3n **English Voice Practice**.\n\n## 1. Reglas Generales de Salida\n1. El archivo debe ser un **array JSON v\u00e1lido** (`[ ... ]`) no vac\u00edo.\n2. No envuelvas el contenido en objetos contenedores (como `{\"items\": [...]}`); la ra\u00edz debe ser directamente el array `[...]`.\n3. Todas las cadenas de texto en ingl\u00e9s deben ser naturales, gramaticalmente correctas y calibradas al nivel solicitado (CEFR A1\u2013B2, por defecto A1\u2013B2 progresivo si no se especifica).\n4. Si generas un archivo descargable, usa extensi\u00f3n `.json` con codificaci\u00f3n UTF-8.\n\n---\n\n## 2. Estructuras JSON Soportadas (4 Formatos)\n\nLa aplicaci\u00f3n normaliza cada objeto del array inspeccionando sus propiedades en el siguiente orden de prioridad: `image` \u2192 `phrase` \u2192 `question`. Elige **un solo formato consistente** por archivo seg\u00fan la intenci\u00f3n del usuario.\n\n### Formato A: Q&A Cerrado (`qa_closed`)\nIdeal para conjugaciones verbales, traducciones dirigidas, gram\u00e1tica o preguntas con respuestas esperadas concretas. La app eval\u00faa mediante coincidencia ordenada de palabras (LCS) y expansi\u00f3n autom\u00e1tica de contracciones.\n\n* **Claves exactas:**\n  * `\"question\"` *(string, obligatorio)*: Enunciado que el sistema leer\u00e1 en voz alta (TTS) y mostrar\u00e1 al revelar.\n  * `\"answers\"` *(array de strings, obligatorio)*: Entre 2 y 4 variaciones v\u00e1lidas y naturales en ingl\u00e9s. Incluye formas con y sin contracci\u00f3n si aplica (aunque la app normaliza contracciones comunes, incluir variantes mejora la cobertura).\n\n```json\n[\n  {\n    \"question\": \"Conjugate: Verb: be | Simple Present | 3rd Person Negative (with a complement)\",\n    \"answers\": [\n      \"he is not ready\",\n      \"he isn't ready\",\n      \"she is not here\"\n    ]\n  },\n  {\n    \"question\": \"How do you ask politely for the bill in a restaurant?\",\n    \"answers\": [\n      \"Could I have the bill, please?\",\n      \"Can I get the check, please?\",\n      \"May I have the bill, please?\"\n    ]\n  }\n]\n```\n\n### Formato B: Frases para Repetici\u00f3n (`phrases`)\nIdeal para shadowing, pronunciaci\u00f3n, fluidez, phrasal verbs en contexto y expresiones cotidianas.\n\n* **Claves exactas:**\n  * `\"phrase\"` *(string, obligatorio)*: Oraci\u00f3n o expresi\u00f3n completa en ingl\u00e9s que el usuario escuchar\u00e1 y deber\u00e1 repetir exactamente.\n\n```json\n[\n  {\n    \"phrase\": \"I am looking forward to hearing from you soon.\"\n  },\n  {\n    \"phrase\": \"We ran out of coffee, so I need to go to the store.\"\n  },\n  {\n    \"phrase\": \"Could you speak a little more slowly, please?\"\n  }\n]\n```\n\n### Formato C: Preguntas Abiertas con Evaluaci\u00f3n IA (`qa_open`)\nIdeal para pr\u00e1ctica conversacional libre. Al no incluir `answers`, la aplicaci\u00f3n env\u00eda la pregunta y la transcripci\u00f3n del usuario a Gemini para calificar relevancia, orden y naturalidad (0 a 5 estrellas).\n\n* **Claves exactas:**\n  * `\"question\"` *(string, obligatorio)*: Pregunta abierta conversacional en ingl\u00e9s. **No** incluyas `\"answer\"` ni `\"answers\"`.\n\n```json\n[\n  {\n    \"question\": \"What do you usually do on weekends to relax?\"\n  },\n  {\n    \"question\": \"Tell me about a challenging project you worked on recently.\"\n  },\n  {\n    \"question\": \"If you could visit any country next year, where would you go and why?\"\n  }\n]\n```\n\n### Formato D: Vocabulario Visual (`image_vocab`)\nIdeal para asociaci\u00f3n visual directa sin audio inicial. Muestra una imagen y oculta la palabra esperada hasta que el usuario responde o pulsa *Show*.\n\n* **Claves exactas:**\n  * `\"image\"` *(string, obligatorio)*: Data URI en Base64 (`data:image/svg+xml;base64,...` o `data:image/png;base64,...`) o cadena Base64 PNG pura.\n  * `\"answer\"` *(string, obligatorio)* o `\"answers\"` *(array de strings)*: Palabra o frase corta en ingl\u00e9s que describe la imagen.\n\n* **Instrucci\u00f3n para generar im\u00e1genes vectoriales limpias:**\n  1. Dise\u00f1a un `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">...</svg>` autocontenido, con formas geom\u00e9tricas claras y alto contraste.\n  2. Codifica el SVG en Base64 UTF-8 y antep\u00f3n el prefijo `data:image/svg+xml;base64,`.\n\n```json\n[\n  {\n    \"image\": \"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0MCIgZmlsbD0iI2VmNDQ0NCIvPjwvc3ZnPg==\",\n    \"answer\": \"red circle\"\n  }\n]\n```\n\n---\n\n## 3. Lista de Verificaci\u00f3n antes de Entregar\n- [ ] \u00bfLa ra\u00edz del JSON es un array `[...]` sin claves envolventes?\n- [ ] \u00bfTodos los objetos usan exclusivamente las claves del formato elegido (`question` + `answers`, `phrase`, `question`, o `image` + `answer`)?\n- [ ] \u00bfNo hay cadenas vac\u00edas (`\"\"`) ni valores `null`?\n- [ ] En `image_vocab`, \u00bfel campo `\"image\"` contiene un Data URI Base64 v\u00e1lido (`data:image/...;base64,...`) y no una URL externa rota ni c\u00f3digo `<svg>` crudo sin codificar?\n";
+    const SKILL_MARKDOWN_CONTENT = "---\nname: english-voice-practice-json-creator\ndescription: Genera datasets JSON válidos y optimizados para la aplicación English Voice Practice (listening & speaking) en cualquiera de sus 4 estructuras soportadas: Q&A cerrado, Frases, Preguntas abiertas (evaluadas por IA) y Vocabulario con imágenes SVG/Base64.\n---\n\n# Skill: Generador de Datasets JSON para English Voice Practice\n\nUsa esta skill cuando el usuario solicite crear ejercicios, listas de vocabulario, preguntas o frases en formato JSON compatibles con la aplicación **English Voice Practice**.\n\n## 1. Reglas Generales de Salida\n1. El archivo debe ser un **array JSON válido** (`[ ... ]`) no vacío.\n2. No envuelvas el contenido en objetos contenedores (como `{\"items\": [...]}`); la raíz debe ser directamente el array `[...]`.\n3. Todas las cadenas de texto en inglés deben ser naturales, gramaticalmente correctas y calibradas al nivel solicitado (CEFR A1–B2, por defecto A1–B2 progresivo si no se especifica).\n4. Si generas un archivo descargable, usa extensión `.json` con codificación UTF-8.\n\n---\n\n## 2. Estructuras JSON Soportadas (4 Formatos)\n\nLa aplicación normaliza cada objeto del array inspeccionando sus propiedades en el siguiente orden de prioridad: `image` → `phrase` → `question`. Elige **un solo formato consistente** por archivo según la intención del usuario.\n\n### Formato A: Q&A Cerrado (`qa_closed`)\nIdeal para conjugaciones verbales, traducciones dirigidas, gramática o preguntas con respuestas esperadas concretas. La app evalúa mediante coincidencia ordenada de palabras (LCS) y expansión automática de contracciones.\n\n* **Claves exactas:**\n  * `\"question\"` *(string, obligatorio)*: Enunciado que el sistema leerá en voz alta (TTS) y mostrará al revelar.\n  * `\"answers\"` *(array de strings, obligatorio)*: Entre 2 y 4 variaciones válidas y naturales en inglés. Incluye formas con y sin contracción si aplica (aunque la app normaliza contracciones comunes, incluir variantes mejora la cobertura).\n\n```json\n[\n  {\n    \"question\": \"Conjugate: Verb: be | Simple Present | 3rd Person Negative (with a complement)\",\n    \"answers\": [\n      \"he is not ready\",\n      \"he isn't ready\",\n      \"she is not here\"\n    ]\n  },\n  {\n    \"question\": \"How do you ask politely for the bill in a restaurant?\",\n    \"answers\": [\n      \"Could I have the bill, please?\",\n      \"Can I get the check, please?\",\n      \"May I have the bill, please?\"\n    ]\n  }\n]\n```\n\n### Formato B: Frases para Repetición (`phrases`)\nIdeal para shadowing, pronunciación, fluidez, phrasal verbs en contexto y expresiones cotidianas.\n\n* **Claves exactas:**\n  * `\"phrase\"` *(string, obligatorio)*: Oración o expresión completa en inglés que el usuario escuchará y deberá repetir exactamente.\n\n```json\n[\n  {\n    \"phrase\": \"I am looking forward to hearing from you soon.\"\n  },\n  {\n    \"phrase\": \"We ran out of coffee, so I need to go to the store.\"\n  },\n  {\n    \"phrase\": \"Could you speak a little more slowly, please?\"\n  }\n]\n```\n\n### Formato C: Preguntas Abiertas con Evaluación IA (`qa_open`)\nIdeal para práctica conversacional libre. Al no incluir `answers`, la aplicación envía la pregunta y la transcripción del usuario a Gemini para calificar relevancia, orden y naturalidad (0 a 5 estrellas).\n\n* **Claves exactas:**\n  * `\"question\"` *(string, obligatorio)*: Pregunta abierta conversacional en inglés. **No** incluyas `\"answer\"` ni `\"answers\"`.\n\n```json\n[\n  {\n    \"question\": \"What do you usually do on weekends to relax?\"\n  },\n  {\n    \"question\": \"Tell me about a challenging project you worked on recently.\"\n  },\n  {\n    \"question\": \"If you could visit any country next year, where would you go and why?\"\n  }\n]\n```\n\n### Formato D: Vocabulario Visual (`image_vocab`)\nIdeal para asociación visual directa sin audio inicial. Muestra una imagen y oculta la palabra esperada hasta que el usuario responde o pulsa *Show*.\n\n* **Claves exactas:**\n  * `\"image\"` *(string, obligatorio)*: Data URI en Base64 (`data:image/svg+xml;base64,...` o `data:image/png;base64,...`) o cadena Base64 PNG pura.\n  * `\"answer\"` *(string, obligatorio)* o `\"answers\"` *(array de strings)*: Palabra o frase corta en inglés que describe la imagen.\n\n* **Instrucción para generar imágenes vectoriales limpias:**\n  1. Diseña un `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">...</svg>` autocontenido, con formas geométricas claras y alto contraste.\n  2. Codifica el SVG en Base64 UTF-8 y antepón el prefijo `data:image/svg+xml;base64,`.\n\n```json\n[\n  {\n    \"image\": \"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0MCIgZmlsbD0iI2VmNDQ0NCIvPjwvc3ZnPg==\",\n    \"answer\": \"red circle\"\n  }\n]\n```\n\n---\n\n## 3. Lista de Verificación antes de Entregar\n- [ ] ¿La raíz del JSON es un array `[...]` sin claves envolventes?\n- [ ] ¿Todos los objetos usan exclusivamente las claves del formato elegido (`question` + `answers`, `phrase`, `question`, o `image` + `answer`)?\n- [ ] ¿No hay cadenas vacías (`\"\"`) ni valores `null`?\n- [ ] En `image_vocab`, ¿el campo `\"image\"` contiene un Data URI Base64 válido (`data:image/...;base64,...`) y no una URL externa rota ni código `<svg>` crudo sin codificar?\n";
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
