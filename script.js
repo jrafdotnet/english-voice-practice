@@ -1394,10 +1394,10 @@ const savedTotalBadge = document.getElementById('saved-total-badge');
 
 function buildSchemaInstructions(jsonType) {
   switch (jsonType) {
-    case 'qa_closed':
+   case 'qa_closed':
       return [
         'Return a JSON array of objects with exact keys "question" (string) and "answers" (array of 2 to 4 natural valid English answer strings).',
-        'Example: [{"question": "Conjugate: Verb: be | Simple Present | 3rd Person Negative (with a complement)", "answers": ["he is not ready", "he isn't ready", "she is not here"]}]'
+        'Example: [{"question": "Conjugate: Verb: be | Simple Present | 3rd Person Negative (with a complement)", "answers": ["he is not ready", "he isn\'t ready", "she is not here"]}]'
       ].join('\n');
 
     case 'phrases':
@@ -1414,8 +1414,8 @@ function buildSchemaInstructions(jsonType) {
 
     case 'image_vocab':
       return [
-        'Return a JSON array of objects with exact keys "svg" (a clean, simple, self-contained <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">...</svg> illustration representing the vocabulary word) and "answer" (the exact English word or short noun phrase).',
-        'Example: [{"svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='40' fill='#ef4444'/></svg>", "answer": "red circle"}]'
+        'Example: [{"svg": "<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 120 120\'><circle cx=\'60\' cy=\'60\' r=\'40\' fill=\'#ef4444\'/></svg>", "answer": "red circle"}]'
+
       ].join('\n');
 
     default:
