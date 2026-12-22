@@ -1,0 +1,2162 @@
+[
+  {
+    "phrase": "I buy fresh groceries every day."
+  },
+  {
+    "phrase": "I don't buy fresh groceries every day."
+  },
+  {
+    "phrase": "Do I buy fresh groceries every day?"
+  },
+  {
+    "phrase": "She buys fresh groceries every day."
+  },
+  {
+    "phrase": "She doesn't buy fresh groceries every day."
+  },
+  {
+    "phrase": "Does she buy fresh groceries every day?"
+  },
+  {
+    "phrase": "I am buying fresh groceries right now."
+  },
+  {
+    "phrase": "I am not buying fresh groceries right now."
+  },
+  {
+    "phrase": "Am I buying fresh groceries right now?"
+  },
+  {
+    "phrase": "She is buying fresh groceries right now."
+  },
+  {
+    "phrase": "She isn't buying fresh groceries right now."
+  },
+  {
+    "phrase": "Is she buying fresh groceries right now?"
+  },
+  {
+    "phrase": "I have bought fresh groceries recently."
+  },
+  {
+    "phrase": "I haven't bought fresh groceries recently."
+  },
+  {
+    "phrase": "Have I bought fresh groceries recently?"
+  },
+  {
+    "phrase": "She has bought fresh groceries recently."
+  },
+  {
+    "phrase": "She hasn't bought fresh groceries recently."
+  },
+  {
+    "phrase": "Has she bought fresh groceries recently?"
+  },
+  {
+    "phrase": "I have been buying fresh groceries for two hours."
+  },
+  {
+    "phrase": "I haven't been buying fresh groceries for two hours."
+  },
+  {
+    "phrase": "Have I been buying fresh groceries for two hours?"
+  },
+  {
+    "phrase": "She has been buying fresh groceries for two hours."
+  },
+  {
+    "phrase": "She hasn't been buying fresh groceries for two hours."
+  },
+  {
+    "phrase": "Has she been buying fresh groceries for two hours?"
+  },
+  {
+    "phrase": "I bought fresh groceries yesterday."
+  },
+  {
+    "phrase": "I didn't buy fresh groceries yesterday."
+  },
+  {
+    "phrase": "Did I buy fresh groceries yesterday?"
+  },
+  {
+    "phrase": "She bought fresh groceries yesterday."
+  },
+  {
+    "phrase": "She didn't buy fresh groceries yesterday."
+  },
+  {
+    "phrase": "Did she buy fresh groceries yesterday?"
+  },
+  {
+    "phrase": "I was buying fresh groceries at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't buying fresh groceries at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I buying fresh groceries at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was buying fresh groceries at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't buying fresh groceries at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she buying fresh groceries at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had bought fresh groceries before the meeting started."
+  },
+  {
+    "phrase": "I hadn't bought fresh groceries before the meeting started."
+  },
+  {
+    "phrase": "Had I bought fresh groceries before the meeting started?"
+  },
+  {
+    "phrase": "She had bought fresh groceries before the meeting started."
+  },
+  {
+    "phrase": "She hadn't bought fresh groceries before the meeting started."
+  },
+  {
+    "phrase": "Had she bought fresh groceries before the meeting started?"
+  },
+  {
+    "phrase": "I had been buying fresh groceries for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been buying fresh groceries for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been buying fresh groceries for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been buying fresh groceries for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been buying fresh groceries for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been buying fresh groceries for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will buy fresh groceries tomorrow."
+  },
+  {
+    "phrase": "I won't buy fresh groceries tomorrow."
+  },
+  {
+    "phrase": "Will I buy fresh groceries tomorrow?"
+  },
+  {
+    "phrase": "She will buy fresh groceries tomorrow."
+  },
+  {
+    "phrase": "She won't buy fresh groceries tomorrow."
+  },
+  {
+    "phrase": "Will she buy fresh groceries tomorrow?"
+  },
+  {
+    "phrase": "I will be buying fresh groceries at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be buying fresh groceries at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be buying fresh groceries at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be buying fresh groceries at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be buying fresh groceries at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be buying fresh groceries at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have bought fresh groceries by next Friday."
+  },
+  {
+    "phrase": "I won't have bought fresh groceries by next Friday."
+  },
+  {
+    "phrase": "Will I have bought fresh groceries by next Friday?"
+  },
+  {
+    "phrase": "She will have bought fresh groceries by next Friday."
+  },
+  {
+    "phrase": "She won't have bought fresh groceries by next Friday."
+  },
+  {
+    "phrase": "Will she have bought fresh groceries by next Friday?"
+  },
+  {
+    "phrase": "I will have been buying fresh groceries for three years by next month."
+  },
+  {
+    "phrase": "I won't have been buying fresh groceries for three years by next month."
+  },
+  {
+    "phrase": "Will I have been buying fresh groceries for three years by next month?"
+  },
+  {
+    "phrase": "She will have been buying fresh groceries for three years by next month."
+  },
+  {
+    "phrase": "She won't have been buying fresh groceries for three years by next month."
+  },
+  {
+    "phrase": "Will she have been buying fresh groceries for three years by next month?"
+  },
+  {
+    "phrase": "I wait for the bus every day."
+  },
+  {
+    "phrase": "I don't wait for the bus every day."
+  },
+  {
+    "phrase": "Do I wait for the bus every day?"
+  },
+  {
+    "phrase": "He waits for the bus every day."
+  },
+  {
+    "phrase": "He doesn't wait for the bus every day."
+  },
+  {
+    "phrase": "Does he wait for the bus every day?"
+  },
+  {
+    "phrase": "I am waiting for the bus right now."
+  },
+  {
+    "phrase": "I am not waiting for the bus right now."
+  },
+  {
+    "phrase": "Am I waiting for the bus right now?"
+  },
+  {
+    "phrase": "He is waiting for the bus right now."
+  },
+  {
+    "phrase": "He isn't waiting for the bus right now."
+  },
+  {
+    "phrase": "Is he waiting for the bus right now?"
+  },
+  {
+    "phrase": "I have waited for the bus recently."
+  },
+  {
+    "phrase": "I haven't waited for the bus recently."
+  },
+  {
+    "phrase": "Have I waited for the bus recently?"
+  },
+  {
+    "phrase": "He has waited for the bus recently."
+  },
+  {
+    "phrase": "He hasn't waited for the bus recently."
+  },
+  {
+    "phrase": "Has he waited for the bus recently?"
+  },
+  {
+    "phrase": "I have been waiting for the bus for two hours."
+  },
+  {
+    "phrase": "I haven't been waiting for the bus for two hours."
+  },
+  {
+    "phrase": "Have I been waiting for the bus for two hours?"
+  },
+  {
+    "phrase": "He has been waiting for the bus for two hours."
+  },
+  {
+    "phrase": "He hasn't been waiting for the bus for two hours."
+  },
+  {
+    "phrase": "Has he been waiting for the bus for two hours?"
+  },
+  {
+    "phrase": "I waited for the bus yesterday."
+  },
+  {
+    "phrase": "I didn't wait for the bus yesterday."
+  },
+  {
+    "phrase": "Did I wait for the bus yesterday?"
+  },
+  {
+    "phrase": "He waited for the bus yesterday."
+  },
+  {
+    "phrase": "He didn't wait for the bus yesterday."
+  },
+  {
+    "phrase": "Did he wait for the bus yesterday?"
+  },
+  {
+    "phrase": "I was waiting for the bus at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't waiting for the bus at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I waiting for the bus at 8 PM yesterday?"
+  },
+  {
+    "phrase": "He was waiting for the bus at 8 PM yesterday."
+  },
+  {
+    "phrase": "He wasn't waiting for the bus at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was he waiting for the bus at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had waited for the bus before the meeting started."
+  },
+  {
+    "phrase": "I hadn't waited for the bus before the meeting started."
+  },
+  {
+    "phrase": "Had I waited for the bus before the meeting started?"
+  },
+  {
+    "phrase": "He had waited for the bus before the meeting started."
+  },
+  {
+    "phrase": "He hadn't waited for the bus before the meeting started."
+  },
+  {
+    "phrase": "Had he waited for the bus before the meeting started?"
+  },
+  {
+    "phrase": "I had been waiting for the bus for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been waiting for the bus for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been waiting for the bus for an hour before you arrived?"
+  },
+  {
+    "phrase": "He had been waiting for the bus for an hour before you arrived."
+  },
+  {
+    "phrase": "He hadn't been waiting for the bus for an hour before you arrived."
+  },
+  {
+    "phrase": "Had he been waiting for the bus for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will wait for the bus tomorrow."
+  },
+  {
+    "phrase": "I won't wait for the bus tomorrow."
+  },
+  {
+    "phrase": "Will I wait for the bus tomorrow?"
+  },
+  {
+    "phrase": "He will wait for the bus tomorrow."
+  },
+  {
+    "phrase": "He won't wait for the bus tomorrow."
+  },
+  {
+    "phrase": "Will he wait for the bus tomorrow?"
+  },
+  {
+    "phrase": "I will be waiting for the bus at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be waiting for the bus at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be waiting for the bus at this time tomorrow?"
+  },
+  {
+    "phrase": "He will be waiting for the bus at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be waiting for the bus at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be waiting for the bus at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have waited for the bus by next Friday."
+  },
+  {
+    "phrase": "I won't have waited for the bus by next Friday."
+  },
+  {
+    "phrase": "Will I have waited for the bus by next Friday?"
+  },
+  {
+    "phrase": "He will have waited for the bus by next Friday."
+  },
+  {
+    "phrase": "He won't have waited for the bus by next Friday."
+  },
+  {
+    "phrase": "Will he have waited for the bus by next Friday?"
+  },
+  {
+    "phrase": "I will have been waiting for the bus for three years by next month."
+  },
+  {
+    "phrase": "I won't have been waiting for the bus for three years by next month."
+  },
+  {
+    "phrase": "Will I have been waiting for the bus for three years by next month?"
+  },
+  {
+    "phrase": "He will have been waiting for the bus for three years by next month."
+  },
+  {
+    "phrase": "He won't have been waiting for the bus for three years by next month."
+  },
+  {
+    "phrase": "Will he have been waiting for the bus for three years by next month?"
+  },
+  {
+    "phrase": "I serve dinner to the guests every day."
+  },
+  {
+    "phrase": "I don't serve dinner to the guests every day."
+  },
+  {
+    "phrase": "Do I serve dinner to the guests every day?"
+  },
+  {
+    "phrase": "She serves dinner to the guests every day."
+  },
+  {
+    "phrase": "She doesn't serve dinner to the guests every day."
+  },
+  {
+    "phrase": "Does she serve dinner to the guests every day?"
+  },
+  {
+    "phrase": "I am serving dinner to the guests right now."
+  },
+  {
+    "phrase": "I am not serving dinner to the guests right now."
+  },
+  {
+    "phrase": "Am I serving dinner to the guests right now?"
+  },
+  {
+    "phrase": "She is serving dinner to the guests right now."
+  },
+  {
+    "phrase": "She isn't serving dinner to the guests right now."
+  },
+  {
+    "phrase": "Is she serving dinner to the guests right now?"
+  },
+  {
+    "phrase": "I have served dinner to the guests recently."
+  },
+  {
+    "phrase": "I haven't served dinner to the guests recently."
+  },
+  {
+    "phrase": "Have I served dinner to the guests recently?"
+  },
+  {
+    "phrase": "She has served dinner to the guests recently."
+  },
+  {
+    "phrase": "She hasn't served dinner to the guests recently."
+  },
+  {
+    "phrase": "Has she served dinner to the guests recently?"
+  },
+  {
+    "phrase": "I have been serving dinner to the guests for two hours."
+  },
+  {
+    "phrase": "I haven't been serving dinner to the guests for two hours."
+  },
+  {
+    "phrase": "Have I been serving dinner to the guests for two hours?"
+  },
+  {
+    "phrase": "She has been serving dinner to the guests for two hours."
+  },
+  {
+    "phrase": "She hasn't been serving dinner to the guests for two hours."
+  },
+  {
+    "phrase": "Has she been serving dinner to the guests for two hours?"
+  },
+  {
+    "phrase": "I served dinner to the guests yesterday."
+  },
+  {
+    "phrase": "I didn't serve dinner to the guests yesterday."
+  },
+  {
+    "phrase": "Did I serve dinner to the guests yesterday?"
+  },
+  {
+    "phrase": "She served dinner to the guests yesterday."
+  },
+  {
+    "phrase": "She didn't serve dinner to the guests yesterday."
+  },
+  {
+    "phrase": "Did she serve dinner to the guests yesterday?"
+  },
+  {
+    "phrase": "I was serving dinner to the guests at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't serving dinner to the guests at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I serving dinner to the guests at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was serving dinner to the guests at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't serving dinner to the guests at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she serving dinner to the guests at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had served dinner to the guests before the meeting started."
+  },
+  {
+    "phrase": "I hadn't served dinner to the guests before the meeting started."
+  },
+  {
+    "phrase": "Had I served dinner to the guests before the meeting started?"
+  },
+  {
+    "phrase": "She had served dinner to the guests before the meeting started."
+  },
+  {
+    "phrase": "She hadn't served dinner to the guests before the meeting started."
+  },
+  {
+    "phrase": "Had she served dinner to the guests before the meeting started?"
+  },
+  {
+    "phrase": "I had been serving dinner to the guests for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been serving dinner to the guests for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been serving dinner to the guests for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been serving dinner to the guests for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been serving dinner to the guests for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been serving dinner to the guests for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will serve dinner to the guests tomorrow."
+  },
+  {
+    "phrase": "I won't serve dinner to the guests tomorrow."
+  },
+  {
+    "phrase": "Will I serve dinner to the guests tomorrow?"
+  },
+  {
+    "phrase": "She will serve dinner to the guests tomorrow."
+  },
+  {
+    "phrase": "She won't serve dinner to the guests tomorrow."
+  },
+  {
+    "phrase": "Will she serve dinner to the guests tomorrow?"
+  },
+  {
+    "phrase": "I will be serving dinner to the guests at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be serving dinner to the guests at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be serving dinner to the guests at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be serving dinner to the guests at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be serving dinner to the guests at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be serving dinner to the guests at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have served dinner to the guests by next Friday."
+  },
+  {
+    "phrase": "I won't have served dinner to the guests by next Friday."
+  },
+  {
+    "phrase": "Will I have served dinner to the guests by next Friday?"
+  },
+  {
+    "phrase": "She will have served dinner to the guests by next Friday."
+  },
+  {
+    "phrase": "She won't have served dinner to the guests by next Friday."
+  },
+  {
+    "phrase": "Will she have served dinner to the guests by next Friday?"
+  },
+  {
+    "phrase": "I will have been serving dinner to the guests for three years by next month."
+  },
+  {
+    "phrase": "I won't have been serving dinner to the guests for three years by next month."
+  },
+  {
+    "phrase": "Will I have been serving dinner to the guests for three years by next month?"
+  },
+  {
+    "phrase": "She will have been serving dinner to the guests for three years by next month."
+  },
+  {
+    "phrase": "She won't have been serving dinner to the guests for three years by next month."
+  },
+  {
+    "phrase": "Will she have been serving dinner to the guests for three years by next month?"
+  },
+  {
+    "phrase": "I die of old age every day."
+  },
+  {
+    "phrase": "I don't die of old age every day."
+  },
+  {
+    "phrase": "Do I die of old age every day?"
+  },
+  {
+    "phrase": "It dies of old age every day."
+  },
+  {
+    "phrase": "It doesn't die of old age every day."
+  },
+  {
+    "phrase": "Does it die of old age every day?"
+  },
+  {
+    "phrase": "I am dying of old age right now."
+  },
+  {
+    "phrase": "I am not dying of old age right now."
+  },
+  {
+    "phrase": "Am I dying of old age right now?"
+  },
+  {
+    "phrase": "It is dying of old age right now."
+  },
+  {
+    "phrase": "It isn't dying of old age right now."
+  },
+  {
+    "phrase": "Is it dying of old age right now?"
+  },
+  {
+    "phrase": "I have died of old age recently."
+  },
+  {
+    "phrase": "I haven't died of old age recently."
+  },
+  {
+    "phrase": "Have I died of old age recently?"
+  },
+  {
+    "phrase": "It has died of old age recently."
+  },
+  {
+    "phrase": "It hasn't died of old age recently."
+  },
+  {
+    "phrase": "Has it died of old age recently?"
+  },
+  {
+    "phrase": "I have been dying of old age for two hours."
+  },
+  {
+    "phrase": "I haven't been dying of old age for two hours."
+  },
+  {
+    "phrase": "Have I been dying of old age for two hours?"
+  },
+  {
+    "phrase": "It has been dying of old age for two hours."
+  },
+  {
+    "phrase": "It hasn't been dying of old age for two hours."
+  },
+  {
+    "phrase": "Has it been dying of old age for two hours?"
+  },
+  {
+    "phrase": "I died of old age yesterday."
+  },
+  {
+    "phrase": "I didn't die of old age yesterday."
+  },
+  {
+    "phrase": "Did I die of old age yesterday?"
+  },
+  {
+    "phrase": "It died of old age yesterday."
+  },
+  {
+    "phrase": "It didn't die of old age yesterday."
+  },
+  {
+    "phrase": "Did it die of old age yesterday?"
+  },
+  {
+    "phrase": "I was dying of old age at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't dying of old age at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I dying of old age at 8 PM yesterday?"
+  },
+  {
+    "phrase": "It was dying of old age at 8 PM yesterday."
+  },
+  {
+    "phrase": "It wasn't dying of old age at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was it dying of old age at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had died of old age before the meeting started."
+  },
+  {
+    "phrase": "I hadn't died of old age before the meeting started."
+  },
+  {
+    "phrase": "Had I died of old age before the meeting started?"
+  },
+  {
+    "phrase": "It had died of old age before the meeting started."
+  },
+  {
+    "phrase": "It hadn't died of old age before the meeting started."
+  },
+  {
+    "phrase": "Had it died of old age before the meeting started?"
+  },
+  {
+    "phrase": "I had been dying of old age for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been dying of old age for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been dying of old age for an hour before you arrived?"
+  },
+  {
+    "phrase": "It had been dying of old age for an hour before you arrived."
+  },
+  {
+    "phrase": "It hadn't been dying of old age for an hour before you arrived."
+  },
+  {
+    "phrase": "Had it been dying of old age for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will die of old age tomorrow."
+  },
+  {
+    "phrase": "I won't die of old age tomorrow."
+  },
+  {
+    "phrase": "Will I die of old age tomorrow?"
+  },
+  {
+    "phrase": "It will die of old age tomorrow."
+  },
+  {
+    "phrase": "It won't die of old age tomorrow."
+  },
+  {
+    "phrase": "Will it die of old age tomorrow?"
+  },
+  {
+    "phrase": "I will be dying of old age at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be dying of old age at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be dying of old age at this time tomorrow?"
+  },
+  {
+    "phrase": "It will be dying of old age at this time tomorrow."
+  },
+  {
+    "phrase": "It won't be dying of old age at this time tomorrow."
+  },
+  {
+    "phrase": "Will it be dying of old age at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have died of old age by next Friday."
+  },
+  {
+    "phrase": "I won't have died of old age by next Friday."
+  },
+  {
+    "phrase": "Will I have died of old age by next Friday?"
+  },
+  {
+    "phrase": "It will have died of old age by next Friday."
+  },
+  {
+    "phrase": "It won't have died of old age by next Friday."
+  },
+  {
+    "phrase": "Will it have died of old age by next Friday?"
+  },
+  {
+    "phrase": "I will have been dying of old age for three years by next month."
+  },
+  {
+    "phrase": "I won't have been dying of old age for three years by next month."
+  },
+  {
+    "phrase": "Will I have been dying of old age for three years by next month?"
+  },
+  {
+    "phrase": "It will have been dying of old age for three years by next month."
+  },
+  {
+    "phrase": "It won't have been dying of old age for three years by next month."
+  },
+  {
+    "phrase": "Will it have been dying of old age for three years by next month?"
+  },
+  {
+    "phrase": "I send the weekly report every day."
+  },
+  {
+    "phrase": "I don't send the weekly report every day."
+  },
+  {
+    "phrase": "Do I send the weekly report every day?"
+  },
+  {
+    "phrase": "He sends the weekly report every day."
+  },
+  {
+    "phrase": "He doesn't send the weekly report every day."
+  },
+  {
+    "phrase": "Does he send the weekly report every day?"
+  },
+  {
+    "phrase": "I am sending the weekly report right now."
+  },
+  {
+    "phrase": "I am not sending the weekly report right now."
+  },
+  {
+    "phrase": "Am I sending the weekly report right now?"
+  },
+  {
+    "phrase": "He is sending the weekly report right now."
+  },
+  {
+    "phrase": "He isn't sending the weekly report right now."
+  },
+  {
+    "phrase": "Is he sending the weekly report right now?"
+  },
+  {
+    "phrase": "I have sent the weekly report recently."
+  },
+  {
+    "phrase": "I haven't sent the weekly report recently."
+  },
+  {
+    "phrase": "Have I sent the weekly report recently?"
+  },
+  {
+    "phrase": "He has sent the weekly report recently."
+  },
+  {
+    "phrase": "He hasn't sent the weekly report recently."
+  },
+  {
+    "phrase": "Has he sent the weekly report recently?"
+  },
+  {
+    "phrase": "I have been sending the weekly report for two hours."
+  },
+  {
+    "phrase": "I haven't been sending the weekly report for two hours."
+  },
+  {
+    "phrase": "Have I been sending the weekly report for two hours?"
+  },
+  {
+    "phrase": "He has been sending the weekly report for two hours."
+  },
+  {
+    "phrase": "He hasn't been sending the weekly report for two hours."
+  },
+  {
+    "phrase": "Has he been sending the weekly report for two hours?"
+  },
+  {
+    "phrase": "I sent the weekly report yesterday."
+  },
+  {
+    "phrase": "I didn't send the weekly report yesterday."
+  },
+  {
+    "phrase": "Did I send the weekly report yesterday?"
+  },
+  {
+    "phrase": "He sent the weekly report yesterday."
+  },
+  {
+    "phrase": "He didn't send the weekly report yesterday."
+  },
+  {
+    "phrase": "Did he send the weekly report yesterday?"
+  },
+  {
+    "phrase": "I was sending the weekly report at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't sending the weekly report at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I sending the weekly report at 8 PM yesterday?"
+  },
+  {
+    "phrase": "He was sending the weekly report at 8 PM yesterday."
+  },
+  {
+    "phrase": "He wasn't sending the weekly report at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was he sending the weekly report at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had sent the weekly report before the meeting started."
+  },
+  {
+    "phrase": "I hadn't sent the weekly report before the meeting started."
+  },
+  {
+    "phrase": "Had I sent the weekly report before the meeting started?"
+  },
+  {
+    "phrase": "He had sent the weekly report before the meeting started."
+  },
+  {
+    "phrase": "He hadn't sent the weekly report before the meeting started."
+  },
+  {
+    "phrase": "Had he sent the weekly report before the meeting started?"
+  },
+  {
+    "phrase": "I had been sending the weekly report for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been sending the weekly report for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been sending the weekly report for an hour before you arrived?"
+  },
+  {
+    "phrase": "He had been sending the weekly report for an hour before you arrived."
+  },
+  {
+    "phrase": "He hadn't been sending the weekly report for an hour before you arrived."
+  },
+  {
+    "phrase": "Had he been sending the weekly report for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will send the weekly report tomorrow."
+  },
+  {
+    "phrase": "I won't send the weekly report tomorrow."
+  },
+  {
+    "phrase": "Will I send the weekly report tomorrow?"
+  },
+  {
+    "phrase": "He will send the weekly report tomorrow."
+  },
+  {
+    "phrase": "He won't send the weekly report tomorrow."
+  },
+  {
+    "phrase": "Will he send the weekly report tomorrow?"
+  },
+  {
+    "phrase": "I will be sending the weekly report at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be sending the weekly report at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be sending the weekly report at this time tomorrow?"
+  },
+  {
+    "phrase": "He will be sending the weekly report at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be sending the weekly report at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be sending the weekly report at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have sent the weekly report by next Friday."
+  },
+  {
+    "phrase": "I won't have sent the weekly report by next Friday."
+  },
+  {
+    "phrase": "Will I have sent the weekly report by next Friday?"
+  },
+  {
+    "phrase": "He will have sent the weekly report by next Friday."
+  },
+  {
+    "phrase": "He won't have sent the weekly report by next Friday."
+  },
+  {
+    "phrase": "Will he have sent the weekly report by next Friday?"
+  },
+  {
+    "phrase": "I will have been sending the weekly report for three years by next month."
+  },
+  {
+    "phrase": "I won't have been sending the weekly report for three years by next month."
+  },
+  {
+    "phrase": "Will I have been sending the weekly report for three years by next month?"
+  },
+  {
+    "phrase": "He will have been sending the weekly report for three years by next month."
+  },
+  {
+    "phrase": "He won't have been sending the weekly report for three years by next month."
+  },
+  {
+    "phrase": "Will he have been sending the weekly report for three years by next month?"
+  },
+  {
+    "phrase": "I expect positive results every day."
+  },
+  {
+    "phrase": "I don't expect positive results every day."
+  },
+  {
+    "phrase": "Do I expect positive results every day?"
+  },
+  {
+    "phrase": "She expects positive results every day."
+  },
+  {
+    "phrase": "She doesn't expect positive results every day."
+  },
+  {
+    "phrase": "Does she expect positive results every day?"
+  },
+  {
+    "phrase": "I am expecting positive results right now."
+  },
+  {
+    "phrase": "I am not expecting positive results right now."
+  },
+  {
+    "phrase": "Am I expecting positive results right now?"
+  },
+  {
+    "phrase": "She is expecting positive results right now."
+  },
+  {
+    "phrase": "She isn't expecting positive results right now."
+  },
+  {
+    "phrase": "Is she expecting positive results right now?"
+  },
+  {
+    "phrase": "I have expected positive results recently."
+  },
+  {
+    "phrase": "I haven't expected positive results recently."
+  },
+  {
+    "phrase": "Have I expected positive results recently?"
+  },
+  {
+    "phrase": "She has expected positive results recently."
+  },
+  {
+    "phrase": "She hasn't expected positive results recently."
+  },
+  {
+    "phrase": "Has she expected positive results recently?"
+  },
+  {
+    "phrase": "I have been expecting positive results for two hours."
+  },
+  {
+    "phrase": "I haven't been expecting positive results for two hours."
+  },
+  {
+    "phrase": "Have I been expecting positive results for two hours?"
+  },
+  {
+    "phrase": "She has been expecting positive results for two hours."
+  },
+  {
+    "phrase": "She hasn't been expecting positive results for two hours."
+  },
+  {
+    "phrase": "Has she been expecting positive results for two hours?"
+  },
+  {
+    "phrase": "I expected positive results yesterday."
+  },
+  {
+    "phrase": "I didn't expect positive results yesterday."
+  },
+  {
+    "phrase": "Did I expect positive results yesterday?"
+  },
+  {
+    "phrase": "She expected positive results yesterday."
+  },
+  {
+    "phrase": "She didn't expect positive results yesterday."
+  },
+  {
+    "phrase": "Did she expect positive results yesterday?"
+  },
+  {
+    "phrase": "I was expecting positive results at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't expecting positive results at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I expecting positive results at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was expecting positive results at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't expecting positive results at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she expecting positive results at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had expected positive results before the meeting started."
+  },
+  {
+    "phrase": "I hadn't expected positive results before the meeting started."
+  },
+  {
+    "phrase": "Had I expected positive results before the meeting started?"
+  },
+  {
+    "phrase": "She had expected positive results before the meeting started."
+  },
+  {
+    "phrase": "She hadn't expected positive results before the meeting started."
+  },
+  {
+    "phrase": "Had she expected positive results before the meeting started?"
+  },
+  {
+    "phrase": "I had been expecting positive results for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been expecting positive results for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been expecting positive results for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been expecting positive results for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been expecting positive results for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been expecting positive results for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will expect positive results tomorrow."
+  },
+  {
+    "phrase": "I won't expect positive results tomorrow."
+  },
+  {
+    "phrase": "Will I expect positive results tomorrow?"
+  },
+  {
+    "phrase": "She will expect positive results tomorrow."
+  },
+  {
+    "phrase": "She won't expect positive results tomorrow."
+  },
+  {
+    "phrase": "Will she expect positive results tomorrow?"
+  },
+  {
+    "phrase": "I will be expecting positive results at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be expecting positive results at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be expecting positive results at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be expecting positive results at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be expecting positive results at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be expecting positive results at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have expected positive results by next Friday."
+  },
+  {
+    "phrase": "I won't have expected positive results by next Friday."
+  },
+  {
+    "phrase": "Will I have expected positive results by next Friday?"
+  },
+  {
+    "phrase": "She will have expected positive results by next Friday."
+  },
+  {
+    "phrase": "She won't have expected positive results by next Friday."
+  },
+  {
+    "phrase": "Will she have expected positive results by next Friday?"
+  },
+  {
+    "phrase": "I will have been expecting positive results for three years by next month."
+  },
+  {
+    "phrase": "I won't have been expecting positive results for three years by next month."
+  },
+  {
+    "phrase": "Will I have been expecting positive results for three years by next month?"
+  },
+  {
+    "phrase": "She will have been expecting positive results for three years by next month."
+  },
+  {
+    "phrase": "She won't have been expecting positive results for three years by next month."
+  },
+  {
+    "phrase": "Will she have been expecting positive results for three years by next month?"
+  },
+  {
+    "phrase": "I build modern houses every day."
+  },
+  {
+    "phrase": "I don't build modern houses every day."
+  },
+  {
+    "phrase": "Do I build modern houses every day?"
+  },
+  {
+    "phrase": "He builds modern houses every day."
+  },
+  {
+    "phrase": "He doesn't build modern houses every day."
+  },
+  {
+    "phrase": "Does he build modern houses every day?"
+  },
+  {
+    "phrase": "I am building modern houses right now."
+  },
+  {
+    "phrase": "I am not building modern houses right now."
+  },
+  {
+    "phrase": "Am I building modern houses right now?"
+  },
+  {
+    "phrase": "He is building modern houses right now."
+  },
+  {
+    "phrase": "He isn't building modern houses right now."
+  },
+  {
+    "phrase": "Is he building modern houses right now?"
+  },
+  {
+    "phrase": "I have built modern houses recently."
+  },
+  {
+    "phrase": "I haven't built modern houses recently."
+  },
+  {
+    "phrase": "Have I built modern houses recently?"
+  },
+  {
+    "phrase": "He has built modern houses recently."
+  },
+  {
+    "phrase": "He hasn't built modern houses recently."
+  },
+  {
+    "phrase": "Has he built modern houses recently?"
+  },
+  {
+    "phrase": "I have been building modern houses for two hours."
+  },
+  {
+    "phrase": "I haven't been building modern houses for two hours."
+  },
+  {
+    "phrase": "Have I been building modern houses for two hours?"
+  },
+  {
+    "phrase": "He has been building modern houses for two hours."
+  },
+  {
+    "phrase": "He hasn't been building modern houses for two hours."
+  },
+  {
+    "phrase": "Has he been building modern houses for two hours?"
+  },
+  {
+    "phrase": "I built modern houses yesterday."
+  },
+  {
+    "phrase": "I didn't build modern houses yesterday."
+  },
+  {
+    "phrase": "Did I build modern houses yesterday?"
+  },
+  {
+    "phrase": "He built modern houses yesterday."
+  },
+  {
+    "phrase": "He didn't build modern houses yesterday."
+  },
+  {
+    "phrase": "Did he build modern houses yesterday?"
+  },
+  {
+    "phrase": "I was building modern houses at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't building modern houses at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I building modern houses at 8 PM yesterday?"
+  },
+  {
+    "phrase": "He was building modern houses at 8 PM yesterday."
+  },
+  {
+    "phrase": "He wasn't building modern houses at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was he building modern houses at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had built modern houses before the meeting started."
+  },
+  {
+    "phrase": "I hadn't built modern houses before the meeting started."
+  },
+  {
+    "phrase": "Had I built modern houses before the meeting started?"
+  },
+  {
+    "phrase": "He had built modern houses before the meeting started."
+  },
+  {
+    "phrase": "He hadn't built modern houses before the meeting started."
+  },
+  {
+    "phrase": "Had he built modern houses before the meeting started?"
+  },
+  {
+    "phrase": "I had been building modern houses for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been building modern houses for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been building modern houses for an hour before you arrived?"
+  },
+  {
+    "phrase": "He had been building modern houses for an hour before you arrived."
+  },
+  {
+    "phrase": "He hadn't been building modern houses for an hour before you arrived."
+  },
+  {
+    "phrase": "Had he been building modern houses for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will build modern houses tomorrow."
+  },
+  {
+    "phrase": "I won't build modern houses tomorrow."
+  },
+  {
+    "phrase": "Will I build modern houses tomorrow?"
+  },
+  {
+    "phrase": "He will build modern houses tomorrow."
+  },
+  {
+    "phrase": "He won't build modern houses tomorrow."
+  },
+  {
+    "phrase": "Will he build modern houses tomorrow?"
+  },
+  {
+    "phrase": "I will be building modern houses at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be building modern houses at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be building modern houses at this time tomorrow?"
+  },
+  {
+    "phrase": "He will be building modern houses at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be building modern houses at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be building modern houses at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have built modern houses by next Friday."
+  },
+  {
+    "phrase": "I won't have built modern houses by next Friday."
+  },
+  {
+    "phrase": "Will I have built modern houses by next Friday?"
+  },
+  {
+    "phrase": "He will have built modern houses by next Friday."
+  },
+  {
+    "phrase": "He won't have built modern houses by next Friday."
+  },
+  {
+    "phrase": "Will he have built modern houses by next Friday?"
+  },
+  {
+    "phrase": "I will have been building modern houses for three years by next month."
+  },
+  {
+    "phrase": "I won't have been building modern houses for three years by next month."
+  },
+  {
+    "phrase": "Will I have been building modern houses for three years by next month?"
+  },
+  {
+    "phrase": "He will have been building modern houses for three years by next month."
+  },
+  {
+    "phrase": "He won't have been building modern houses for three years by next month."
+  },
+  {
+    "phrase": "Will he have been building modern houses for three years by next month?"
+  },
+  {
+    "phrase": "I stay at a hotel every day."
+  },
+  {
+    "phrase": "I don't stay at a hotel every day."
+  },
+  {
+    "phrase": "Do I stay at a hotel every day?"
+  },
+  {
+    "phrase": "She stays at a hotel every day."
+  },
+  {
+    "phrase": "She doesn't stay at a hotel every day."
+  },
+  {
+    "phrase": "Does she stay at a hotel every day?"
+  },
+  {
+    "phrase": "I am staying at a hotel right now."
+  },
+  {
+    "phrase": "I am not staying at a hotel right now."
+  },
+  {
+    "phrase": "Am I staying at a hotel right now?"
+  },
+  {
+    "phrase": "She is staying at a hotel right now."
+  },
+  {
+    "phrase": "She isn't staying at a hotel right now."
+  },
+  {
+    "phrase": "Is she staying at a hotel right now?"
+  },
+  {
+    "phrase": "I have stayed at a hotel recently."
+  },
+  {
+    "phrase": "I haven't stayed at a hotel recently."
+  },
+  {
+    "phrase": "Have I stayed at a hotel recently?"
+  },
+  {
+    "phrase": "She has stayed at a hotel recently."
+  },
+  {
+    "phrase": "She hasn't stayed at a hotel recently."
+  },
+  {
+    "phrase": "Has she stayed at a hotel recently?"
+  },
+  {
+    "phrase": "I have been staying at a hotel for two hours."
+  },
+  {
+    "phrase": "I haven't been staying at a hotel for two hours."
+  },
+  {
+    "phrase": "Have I been staying at a hotel for two hours?"
+  },
+  {
+    "phrase": "She has been staying at a hotel for two hours."
+  },
+  {
+    "phrase": "She hasn't been staying at a hotel for two hours."
+  },
+  {
+    "phrase": "Has she been staying at a hotel for two hours?"
+  },
+  {
+    "phrase": "I stayed at a hotel yesterday."
+  },
+  {
+    "phrase": "I didn't stay at a hotel yesterday."
+  },
+  {
+    "phrase": "Did I stay at a hotel yesterday?"
+  },
+  {
+    "phrase": "She stayed at a hotel yesterday."
+  },
+  {
+    "phrase": "She didn't stay at a hotel yesterday."
+  },
+  {
+    "phrase": "Did she stay at a hotel yesterday?"
+  },
+  {
+    "phrase": "I was staying at a hotel at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't staying at a hotel at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I staying at a hotel at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was staying at a hotel at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't staying at a hotel at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she staying at a hotel at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had stayed at a hotel before the meeting started."
+  },
+  {
+    "phrase": "I hadn't stayed at a hotel before the meeting started."
+  },
+  {
+    "phrase": "Had I stayed at a hotel before the meeting started?"
+  },
+  {
+    "phrase": "She had stayed at a hotel before the meeting started."
+  },
+  {
+    "phrase": "She hadn't stayed at a hotel before the meeting started."
+  },
+  {
+    "phrase": "Had she stayed at a hotel before the meeting started?"
+  },
+  {
+    "phrase": "I had been staying at a hotel for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been staying at a hotel for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been staying at a hotel for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been staying at a hotel for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been staying at a hotel for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been staying at a hotel for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will stay at a hotel tomorrow."
+  },
+  {
+    "phrase": "I won't stay at a hotel tomorrow."
+  },
+  {
+    "phrase": "Will I stay at a hotel tomorrow?"
+  },
+  {
+    "phrase": "She will stay at a hotel tomorrow."
+  },
+  {
+    "phrase": "She won't stay at a hotel tomorrow."
+  },
+  {
+    "phrase": "Will she stay at a hotel tomorrow?"
+  },
+  {
+    "phrase": "I will be staying at a hotel at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be staying at a hotel at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be staying at a hotel at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be staying at a hotel at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be staying at a hotel at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be staying at a hotel at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have stayed at a hotel by next Friday."
+  },
+  {
+    "phrase": "I won't have stayed at a hotel by next Friday."
+  },
+  {
+    "phrase": "Will I have stayed at a hotel by next Friday?"
+  },
+  {
+    "phrase": "She will have stayed at a hotel by next Friday."
+  },
+  {
+    "phrase": "She won't have stayed at a hotel by next Friday."
+  },
+  {
+    "phrase": "Will she have stayed at a hotel by next Friday?"
+  },
+  {
+    "phrase": "I will have been staying at a hotel for three years by next month."
+  },
+  {
+    "phrase": "I won't have been staying at a hotel for three years by next month."
+  },
+  {
+    "phrase": "Will I have been staying at a hotel for three years by next month?"
+  },
+  {
+    "phrase": "She will have been staying at a hotel for three years by next month."
+  },
+  {
+    "phrase": "She won't have been staying at a hotel for three years by next month."
+  },
+  {
+    "phrase": "Will she have been staying at a hotel for three years by next month?"
+  },
+  {
+    "phrase": "I fall on the wet floor every day."
+  },
+  {
+    "phrase": "I don't fall on the wet floor every day."
+  },
+  {
+    "phrase": "Do I fall on the wet floor every day?"
+  },
+  {
+    "phrase": "He falls on the wet floor every day."
+  },
+  {
+    "phrase": "He doesn't fall on the wet floor every day."
+  },
+  {
+    "phrase": "Does he fall on the wet floor every day?"
+  },
+  {
+    "phrase": "I am falling on the wet floor right now."
+  },
+  {
+    "phrase": "I am not falling on the wet floor right now."
+  },
+  {
+    "phrase": "Am I falling on the wet floor right now?"
+  },
+  {
+    "phrase": "He is falling on the wet floor right now."
+  },
+  {
+    "phrase": "He isn't falling on the wet floor right now."
+  },
+  {
+    "phrase": "Is he falling on the wet floor right now?"
+  },
+  {
+    "phrase": "I have fallen on the wet floor recently."
+  },
+  {
+    "phrase": "I haven't fallen on the wet floor recently."
+  },
+  {
+    "phrase": "Have I fallen on the wet floor recently?"
+  },
+  {
+    "phrase": "He has fallen on the wet floor recently."
+  },
+  {
+    "phrase": "He hasn't fallen on the wet floor recently."
+  },
+  {
+    "phrase": "Has he fallen on the wet floor recently?"
+  },
+  {
+    "phrase": "I have been falling on the wet floor for two hours."
+  },
+  {
+    "phrase": "I haven't been falling on the wet floor for two hours."
+  },
+  {
+    "phrase": "Have I been falling on the wet floor for two hours?"
+  },
+  {
+    "phrase": "He has been falling on the wet floor for two hours."
+  },
+  {
+    "phrase": "He hasn't been falling on the wet floor for two hours."
+  },
+  {
+    "phrase": "Has he been falling on the wet floor for two hours?"
+  },
+  {
+    "phrase": "I fell on the wet floor yesterday."
+  },
+  {
+    "phrase": "I didn't fall on the wet floor yesterday."
+  },
+  {
+    "phrase": "Did I fall on the wet floor yesterday?"
+  },
+  {
+    "phrase": "He fell on the wet floor yesterday."
+  },
+  {
+    "phrase": "He didn't fall on the wet floor yesterday."
+  },
+  {
+    "phrase": "Did he fall on the wet floor yesterday?"
+  },
+  {
+    "phrase": "I was falling on the wet floor at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't falling on the wet floor at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I falling on the wet floor at 8 PM yesterday?"
+  },
+  {
+    "phrase": "He was falling on the wet floor at 8 PM yesterday."
+  },
+  {
+    "phrase": "He wasn't falling on the wet floor at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was he falling on the wet floor at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had fallen on the wet floor before the meeting started."
+  },
+  {
+    "phrase": "I hadn't fallen on the wet floor before the meeting started."
+  },
+  {
+    "phrase": "Had I fallen on the wet floor before the meeting started?"
+  },
+  {
+    "phrase": "He had fallen on the wet floor before the meeting started."
+  },
+  {
+    "phrase": "He hadn't fallen on the wet floor before the meeting started."
+  },
+  {
+    "phrase": "Had he fallen on the wet floor before the meeting started?"
+  },
+  {
+    "phrase": "I had been falling on the wet floor for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been falling on the wet floor for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been falling on the wet floor for an hour before you arrived?"
+  },
+  {
+    "phrase": "He had been falling on the wet floor for an hour before you arrived."
+  },
+  {
+    "phrase": "He hadn't been falling on the wet floor for an hour before you arrived."
+  },
+  {
+    "phrase": "Had he been falling on the wet floor for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will fall on the wet floor tomorrow."
+  },
+  {
+    "phrase": "I won't fall on the wet floor tomorrow."
+  },
+  {
+    "phrase": "Will I fall on the wet floor tomorrow?"
+  },
+  {
+    "phrase": "He will fall on the wet floor tomorrow."
+  },
+  {
+    "phrase": "He won't fall on the wet floor tomorrow."
+  },
+  {
+    "phrase": "Will he fall on the wet floor tomorrow?"
+  },
+  {
+    "phrase": "I will be falling on the wet floor at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be falling on the wet floor at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be falling on the wet floor at this time tomorrow?"
+  },
+  {
+    "phrase": "He will be falling on the wet floor at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be falling on the wet floor at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be falling on the wet floor at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have fallen on the wet floor by next Friday."
+  },
+  {
+    "phrase": "I won't have fallen on the wet floor by next Friday."
+  },
+  {
+    "phrase": "Will I have fallen on the wet floor by next Friday?"
+  },
+  {
+    "phrase": "He will have fallen on the wet floor by next Friday."
+  },
+  {
+    "phrase": "He won't have fallen on the wet floor by next Friday."
+  },
+  {
+    "phrase": "Will he have fallen on the wet floor by next Friday?"
+  },
+  {
+    "phrase": "I will have been falling on the wet floor for three years by next month."
+  },
+  {
+    "phrase": "I won't have been falling on the wet floor for three years by next month."
+  },
+  {
+    "phrase": "Will I have been falling on the wet floor for three years by next month?"
+  },
+  {
+    "phrase": "He will have been falling on the wet floor for three years by next month."
+  },
+  {
+    "phrase": "He won't have been falling on the wet floor for three years by next month."
+  },
+  {
+    "phrase": "Will he have been falling on the wet floor for three years by next month?"
+  },
+  {
+    "phrase": "I cut the paper carefully every day."
+  },
+  {
+    "phrase": "I don't cut the paper carefully every day."
+  },
+  {
+    "phrase": "Do I cut the paper carefully every day?"
+  },
+  {
+    "phrase": "She cuts the paper carefully every day."
+  },
+  {
+    "phrase": "She doesn't cut the paper carefully every day."
+  },
+  {
+    "phrase": "Does she cut the paper carefully every day?"
+  },
+  {
+    "phrase": "I am cutting the paper carefully right now."
+  },
+  {
+    "phrase": "I am not cutting the paper carefully right now."
+  },
+  {
+    "phrase": "Am I cutting the paper carefully right now?"
+  },
+  {
+    "phrase": "She is cutting the paper carefully right now."
+  },
+  {
+    "phrase": "She isn't cutting the paper carefully right now."
+  },
+  {
+    "phrase": "Is she cutting the paper carefully right now?"
+  },
+  {
+    "phrase": "I have cut the paper carefully recently."
+  },
+  {
+    "phrase": "I haven't cut the paper carefully recently."
+  },
+  {
+    "phrase": "Have I cut the paper carefully recently?"
+  },
+  {
+    "phrase": "She has cut the paper carefully recently."
+  },
+  {
+    "phrase": "She hasn't cut the paper carefully recently."
+  },
+  {
+    "phrase": "Has she cut the paper carefully recently?"
+  },
+  {
+    "phrase": "I have been cutting the paper carefully for two hours."
+  },
+  {
+    "phrase": "I haven't been cutting the paper carefully for two hours."
+  },
+  {
+    "phrase": "Have I been cutting the paper carefully for two hours?"
+  },
+  {
+    "phrase": "She has been cutting the paper carefully for two hours."
+  },
+  {
+    "phrase": "She hasn't been cutting the paper carefully for two hours."
+  },
+  {
+    "phrase": "Has she been cutting the paper carefully for two hours?"
+  },
+  {
+    "phrase": "I cut the paper carefully yesterday."
+  },
+  {
+    "phrase": "I didn't cut the paper carefully yesterday."
+  },
+  {
+    "phrase": "Did I cut the paper carefully yesterday?"
+  },
+  {
+    "phrase": "She cut the paper carefully yesterday."
+  },
+  {
+    "phrase": "She didn't cut the paper carefully yesterday."
+  },
+  {
+    "phrase": "Did she cut the paper carefully yesterday?"
+  },
+  {
+    "phrase": "I was cutting the paper carefully at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't cutting the paper carefully at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I cutting the paper carefully at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was cutting the paper carefully at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't cutting the paper carefully at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she cutting the paper carefully at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had cut the paper carefully before the meeting started."
+  },
+  {
+    "phrase": "I hadn't cut the paper carefully before the meeting started."
+  },
+  {
+    "phrase": "Had I cut the paper carefully before the meeting started?"
+  },
+  {
+    "phrase": "She had cut the paper carefully before the meeting started."
+  },
+  {
+    "phrase": "She hadn't cut the paper carefully before the meeting started."
+  },
+  {
+    "phrase": "Had she cut the paper carefully before the meeting started?"
+  },
+  {
+    "phrase": "I had been cutting the paper carefully for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been cutting the paper carefully for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been cutting the paper carefully for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been cutting the paper carefully for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been cutting the paper carefully for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been cutting the paper carefully for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will cut the paper carefully tomorrow."
+  },
+  {
+    "phrase": "I won't cut the paper carefully tomorrow."
+  },
+  {
+    "phrase": "Will I cut the paper carefully tomorrow?"
+  },
+  {
+    "phrase": "She will cut the paper carefully tomorrow."
+  },
+  {
+    "phrase": "She won't cut the paper carefully tomorrow."
+  },
+  {
+    "phrase": "Will she cut the paper carefully tomorrow?"
+  },
+  {
+    "phrase": "I will be cutting the paper carefully at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be cutting the paper carefully at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be cutting the paper carefully at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be cutting the paper carefully at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be cutting the paper carefully at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be cutting the paper carefully at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have cut the paper carefully by next Friday."
+  },
+  {
+    "phrase": "I won't have cut the paper carefully by next Friday."
+  },
+  {
+    "phrase": "Will I have cut the paper carefully by next Friday?"
+  },
+  {
+    "phrase": "She will have cut the paper carefully by next Friday."
+  },
+  {
+    "phrase": "She won't have cut the paper carefully by next Friday."
+  },
+  {
+    "phrase": "Will she have cut the paper carefully by next Friday?"
+  },
+  {
+    "phrase": "I will have been cutting the paper carefully for three years by next month."
+  },
+  {
+    "phrase": "I won't have been cutting the paper carefully for three years by next month."
+  },
+  {
+    "phrase": "Will I have been cutting the paper carefully for three years by next month?"
+  },
+  {
+    "phrase": "She will have been cutting the paper carefully for three years by next month."
+  },
+  {
+    "phrase": "She won't have been cutting the paper carefully for three years by next month."
+  },
+  {
+    "phrase": "Will she have been cutting the paper carefully for three years by next month?"
+  }
+]

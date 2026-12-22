@@ -1,0 +1,2162 @@
+[
+  {
+    "phrase": "I reach the final goal every day."
+  },
+  {
+    "phrase": "I don't reach the final goal every day."
+  },
+  {
+    "phrase": "Do I reach the final goal every day?"
+  },
+  {
+    "phrase": "He reaches the final goal every day."
+  },
+  {
+    "phrase": "He doesn't reach the final goal every day."
+  },
+  {
+    "phrase": "Does he reach the final goal every day?"
+  },
+  {
+    "phrase": "I am reaching the final goal right now."
+  },
+  {
+    "phrase": "I am not reaching the final goal right now."
+  },
+  {
+    "phrase": "Am I reaching the final goal right now?"
+  },
+  {
+    "phrase": "He is reaching the final goal right now."
+  },
+  {
+    "phrase": "He isn't reaching the final goal right now."
+  },
+  {
+    "phrase": "Is he reaching the final goal right now?"
+  },
+  {
+    "phrase": "I have reached the final goal recently."
+  },
+  {
+    "phrase": "I haven't reached the final goal recently."
+  },
+  {
+    "phrase": "Have I reached the final goal recently?"
+  },
+  {
+    "phrase": "He has reached the final goal recently."
+  },
+  {
+    "phrase": "He hasn't reached the final goal recently."
+  },
+  {
+    "phrase": "Has he reached the final goal recently?"
+  },
+  {
+    "phrase": "I have been reaching the final goal for two hours."
+  },
+  {
+    "phrase": "I haven't been reaching the final goal for two hours."
+  },
+  {
+    "phrase": "Have I been reaching the final goal for two hours?"
+  },
+  {
+    "phrase": "He has been reaching the final goal for two hours."
+  },
+  {
+    "phrase": "He hasn't been reaching the final goal for two hours."
+  },
+  {
+    "phrase": "Has he been reaching the final goal for two hours?"
+  },
+  {
+    "phrase": "I reached the final goal yesterday."
+  },
+  {
+    "phrase": "I didn't reach the final goal yesterday."
+  },
+  {
+    "phrase": "Did I reach the final goal yesterday?"
+  },
+  {
+    "phrase": "He reached the final goal yesterday."
+  },
+  {
+    "phrase": "He didn't reach the final goal yesterday."
+  },
+  {
+    "phrase": "Did he reach the final goal yesterday?"
+  },
+  {
+    "phrase": "I was reaching the final goal at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't reaching the final goal at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I reaching the final goal at 8 PM yesterday?"
+  },
+  {
+    "phrase": "He was reaching the final goal at 8 PM yesterday."
+  },
+  {
+    "phrase": "He wasn't reaching the final goal at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was he reaching the final goal at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had reached the final goal before the meeting started."
+  },
+  {
+    "phrase": "I hadn't reached the final goal before the meeting started."
+  },
+  {
+    "phrase": "Had I reached the final goal before the meeting started?"
+  },
+  {
+    "phrase": "He had reached the final goal before the meeting started."
+  },
+  {
+    "phrase": "He hadn't reached the final goal before the meeting started."
+  },
+  {
+    "phrase": "Had he reached the final goal before the meeting started?"
+  },
+  {
+    "phrase": "I had been reaching the final goal for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been reaching the final goal for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been reaching the final goal for an hour before you arrived?"
+  },
+  {
+    "phrase": "He had been reaching the final goal for an hour before you arrived."
+  },
+  {
+    "phrase": "He hadn't been reaching the final goal for an hour before you arrived."
+  },
+  {
+    "phrase": "Had he been reaching the final goal for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will reach the final goal tomorrow."
+  },
+  {
+    "phrase": "I won't reach the final goal tomorrow."
+  },
+  {
+    "phrase": "Will I reach the final goal tomorrow?"
+  },
+  {
+    "phrase": "He will reach the final goal tomorrow."
+  },
+  {
+    "phrase": "He won't reach the final goal tomorrow."
+  },
+  {
+    "phrase": "Will he reach the final goal tomorrow?"
+  },
+  {
+    "phrase": "I will be reaching the final goal at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be reaching the final goal at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be reaching the final goal at this time tomorrow?"
+  },
+  {
+    "phrase": "He will be reaching the final goal at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be reaching the final goal at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be reaching the final goal at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have reached the final goal by next Friday."
+  },
+  {
+    "phrase": "I won't have reached the final goal by next Friday."
+  },
+  {
+    "phrase": "Will I have reached the final goal by next Friday?"
+  },
+  {
+    "phrase": "He will have reached the final goal by next Friday."
+  },
+  {
+    "phrase": "He won't have reached the final goal by next Friday."
+  },
+  {
+    "phrase": "Will he have reached the final goal by next Friday?"
+  },
+  {
+    "phrase": "I will have been reaching the final goal for three years by next month."
+  },
+  {
+    "phrase": "I won't have been reaching the final goal for three years by next month."
+  },
+  {
+    "phrase": "Will I have been reaching the final goal for three years by next month?"
+  },
+  {
+    "phrase": "He will have been reaching the final goal for three years by next month."
+  },
+  {
+    "phrase": "He won't have been reaching the final goal for three years by next month."
+  },
+  {
+    "phrase": "Will he have been reaching the final goal for three years by next month?"
+  },
+  {
+    "phrase": "I kill harmful bacteria every day."
+  },
+  {
+    "phrase": "I don't kill harmful bacteria every day."
+  },
+  {
+    "phrase": "Do I kill harmful bacteria every day?"
+  },
+  {
+    "phrase": "It kills harmful bacteria every day."
+  },
+  {
+    "phrase": "It doesn't kill harmful bacteria every day."
+  },
+  {
+    "phrase": "Does it kill harmful bacteria every day?"
+  },
+  {
+    "phrase": "I am killing harmful bacteria right now."
+  },
+  {
+    "phrase": "I am not killing harmful bacteria right now."
+  },
+  {
+    "phrase": "Am I killing harmful bacteria right now?"
+  },
+  {
+    "phrase": "It is killing harmful bacteria right now."
+  },
+  {
+    "phrase": "It isn't killing harmful bacteria right now."
+  },
+  {
+    "phrase": "Is it killing harmful bacteria right now?"
+  },
+  {
+    "phrase": "I have killed harmful bacteria recently."
+  },
+  {
+    "phrase": "I haven't killed harmful bacteria recently."
+  },
+  {
+    "phrase": "Have I killed harmful bacteria recently?"
+  },
+  {
+    "phrase": "It has killed harmful bacteria recently."
+  },
+  {
+    "phrase": "It hasn't killed harmful bacteria recently."
+  },
+  {
+    "phrase": "Has it killed harmful bacteria recently?"
+  },
+  {
+    "phrase": "I have been killing harmful bacteria for two hours."
+  },
+  {
+    "phrase": "I haven't been killing harmful bacteria for two hours."
+  },
+  {
+    "phrase": "Have I been killing harmful bacteria for two hours?"
+  },
+  {
+    "phrase": "It has been killing harmful bacteria for two hours."
+  },
+  {
+    "phrase": "It hasn't been killing harmful bacteria for two hours."
+  },
+  {
+    "phrase": "Has it been killing harmful bacteria for two hours?"
+  },
+  {
+    "phrase": "I killed harmful bacteria yesterday."
+  },
+  {
+    "phrase": "I didn't kill harmful bacteria yesterday."
+  },
+  {
+    "phrase": "Did I kill harmful bacteria yesterday?"
+  },
+  {
+    "phrase": "It killed harmful bacteria yesterday."
+  },
+  {
+    "phrase": "It didn't kill harmful bacteria yesterday."
+  },
+  {
+    "phrase": "Did it kill harmful bacteria yesterday?"
+  },
+  {
+    "phrase": "I was killing harmful bacteria at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't killing harmful bacteria at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I killing harmful bacteria at 8 PM yesterday?"
+  },
+  {
+    "phrase": "It was killing harmful bacteria at 8 PM yesterday."
+  },
+  {
+    "phrase": "It wasn't killing harmful bacteria at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was it killing harmful bacteria at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had killed harmful bacteria before the meeting started."
+  },
+  {
+    "phrase": "I hadn't killed harmful bacteria before the meeting started."
+  },
+  {
+    "phrase": "Had I killed harmful bacteria before the meeting started?"
+  },
+  {
+    "phrase": "It had killed harmful bacteria before the meeting started."
+  },
+  {
+    "phrase": "It hadn't killed harmful bacteria before the meeting started."
+  },
+  {
+    "phrase": "Had it killed harmful bacteria before the meeting started?"
+  },
+  {
+    "phrase": "I had been killing harmful bacteria for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been killing harmful bacteria for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been killing harmful bacteria for an hour before you arrived?"
+  },
+  {
+    "phrase": "It had been killing harmful bacteria for an hour before you arrived."
+  },
+  {
+    "phrase": "It hadn't been killing harmful bacteria for an hour before you arrived."
+  },
+  {
+    "phrase": "Had it been killing harmful bacteria for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will kill harmful bacteria tomorrow."
+  },
+  {
+    "phrase": "I won't kill harmful bacteria tomorrow."
+  },
+  {
+    "phrase": "Will I kill harmful bacteria tomorrow?"
+  },
+  {
+    "phrase": "It will kill harmful bacteria tomorrow."
+  },
+  {
+    "phrase": "It won't kill harmful bacteria tomorrow."
+  },
+  {
+    "phrase": "Will it kill harmful bacteria tomorrow?"
+  },
+  {
+    "phrase": "I will be killing harmful bacteria at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be killing harmful bacteria at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be killing harmful bacteria at this time tomorrow?"
+  },
+  {
+    "phrase": "It will be killing harmful bacteria at this time tomorrow."
+  },
+  {
+    "phrase": "It won't be killing harmful bacteria at this time tomorrow."
+  },
+  {
+    "phrase": "Will it be killing harmful bacteria at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have killed harmful bacteria by next Friday."
+  },
+  {
+    "phrase": "I won't have killed harmful bacteria by next Friday."
+  },
+  {
+    "phrase": "Will I have killed harmful bacteria by next Friday?"
+  },
+  {
+    "phrase": "It will have killed harmful bacteria by next Friday."
+  },
+  {
+    "phrase": "It won't have killed harmful bacteria by next Friday."
+  },
+  {
+    "phrase": "Will it have killed harmful bacteria by next Friday?"
+  },
+  {
+    "phrase": "I will have been killing harmful bacteria for three years by next month."
+  },
+  {
+    "phrase": "I won't have been killing harmful bacteria for three years by next month."
+  },
+  {
+    "phrase": "Will I have been killing harmful bacteria for three years by next month?"
+  },
+  {
+    "phrase": "It will have been killing harmful bacteria for three years by next month."
+  },
+  {
+    "phrase": "It won't have been killing harmful bacteria for three years by next month."
+  },
+  {
+    "phrase": "Will it have been killing harmful bacteria for three years by next month?"
+  },
+  {
+    "phrase": "I remain calm under pressure every day."
+  },
+  {
+    "phrase": "I don't remain calm under pressure every day."
+  },
+  {
+    "phrase": "Do I remain calm under pressure every day?"
+  },
+  {
+    "phrase": "She remains calm under pressure every day."
+  },
+  {
+    "phrase": "She doesn't remain calm under pressure every day."
+  },
+  {
+    "phrase": "Does she remain calm under pressure every day?"
+  },
+  {
+    "phrase": "I am remaining calm under pressure right now."
+  },
+  {
+    "phrase": "I am not remaining calm under pressure right now."
+  },
+  {
+    "phrase": "Am I remaining calm under pressure right now?"
+  },
+  {
+    "phrase": "She is remaining calm under pressure right now."
+  },
+  {
+    "phrase": "She isn't remaining calm under pressure right now."
+  },
+  {
+    "phrase": "Is she remaining calm under pressure right now?"
+  },
+  {
+    "phrase": "I have remained calm under pressure recently."
+  },
+  {
+    "phrase": "I haven't remained calm under pressure recently."
+  },
+  {
+    "phrase": "Have I remained calm under pressure recently?"
+  },
+  {
+    "phrase": "She has remained calm under pressure recently."
+  },
+  {
+    "phrase": "She hasn't remained calm under pressure recently."
+  },
+  {
+    "phrase": "Has she remained calm under pressure recently?"
+  },
+  {
+    "phrase": "I have been remaining calm under pressure for two hours."
+  },
+  {
+    "phrase": "I haven't been remaining calm under pressure for two hours."
+  },
+  {
+    "phrase": "Have I been remaining calm under pressure for two hours?"
+  },
+  {
+    "phrase": "She has been remaining calm under pressure for two hours."
+  },
+  {
+    "phrase": "She hasn't been remaining calm under pressure for two hours."
+  },
+  {
+    "phrase": "Has she been remaining calm under pressure for two hours?"
+  },
+  {
+    "phrase": "I remained calm under pressure yesterday."
+  },
+  {
+    "phrase": "I didn't remain calm under pressure yesterday."
+  },
+  {
+    "phrase": "Did I remain calm under pressure yesterday?"
+  },
+  {
+    "phrase": "She remained calm under pressure yesterday."
+  },
+  {
+    "phrase": "She didn't remain calm under pressure yesterday."
+  },
+  {
+    "phrase": "Did she remain calm under pressure yesterday?"
+  },
+  {
+    "phrase": "I was remaining calm under pressure at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't remaining calm under pressure at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I remaining calm under pressure at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was remaining calm under pressure at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't remaining calm under pressure at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she remaining calm under pressure at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had remained calm under pressure before the meeting started."
+  },
+  {
+    "phrase": "I hadn't remained calm under pressure before the meeting started."
+  },
+  {
+    "phrase": "Had I remained calm under pressure before the meeting started?"
+  },
+  {
+    "phrase": "She had remained calm under pressure before the meeting started."
+  },
+  {
+    "phrase": "She hadn't remained calm under pressure before the meeting started."
+  },
+  {
+    "phrase": "Had she remained calm under pressure before the meeting started?"
+  },
+  {
+    "phrase": "I had been remaining calm under pressure for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been remaining calm under pressure for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been remaining calm under pressure for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been remaining calm under pressure for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been remaining calm under pressure for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been remaining calm under pressure for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will remain calm under pressure tomorrow."
+  },
+  {
+    "phrase": "I won't remain calm under pressure tomorrow."
+  },
+  {
+    "phrase": "Will I remain calm under pressure tomorrow?"
+  },
+  {
+    "phrase": "She will remain calm under pressure tomorrow."
+  },
+  {
+    "phrase": "She won't remain calm under pressure tomorrow."
+  },
+  {
+    "phrase": "Will she remain calm under pressure tomorrow?"
+  },
+  {
+    "phrase": "I will be remaining calm under pressure at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be remaining calm under pressure at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be remaining calm under pressure at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be remaining calm under pressure at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be remaining calm under pressure at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be remaining calm under pressure at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have remained calm under pressure by next Friday."
+  },
+  {
+    "phrase": "I won't have remained calm under pressure by next Friday."
+  },
+  {
+    "phrase": "Will I have remained calm under pressure by next Friday?"
+  },
+  {
+    "phrase": "She will have remained calm under pressure by next Friday."
+  },
+  {
+    "phrase": "She won't have remained calm under pressure by next Friday."
+  },
+  {
+    "phrase": "Will she have remained calm under pressure by next Friday?"
+  },
+  {
+    "phrase": "I will have been remaining calm under pressure for three years by next month."
+  },
+  {
+    "phrase": "I won't have been remaining calm under pressure for three years by next month."
+  },
+  {
+    "phrase": "Will I have been remaining calm under pressure for three years by next month?"
+  },
+  {
+    "phrase": "She will have been remaining calm under pressure for three years by next month."
+  },
+  {
+    "phrase": "She won't have been remaining calm under pressure for three years by next month."
+  },
+  {
+    "phrase": "Will she have been remaining calm under pressure for three years by next month?"
+  },
+  {
+    "phrase": "I suggest a better solution every day."
+  },
+  {
+    "phrase": "I don't suggest a better solution every day."
+  },
+  {
+    "phrase": "Do I suggest a better solution every day?"
+  },
+  {
+    "phrase": "He suggests a better solution every day."
+  },
+  {
+    "phrase": "He doesn't suggest a better solution every day."
+  },
+  {
+    "phrase": "Does he suggest a better solution every day?"
+  },
+  {
+    "phrase": "I am suggesting a better solution right now."
+  },
+  {
+    "phrase": "I am not suggesting a better solution right now."
+  },
+  {
+    "phrase": "Am I suggesting a better solution right now?"
+  },
+  {
+    "phrase": "He is suggesting a better solution right now."
+  },
+  {
+    "phrase": "He isn't suggesting a better solution right now."
+  },
+  {
+    "phrase": "Is he suggesting a better solution right now?"
+  },
+  {
+    "phrase": "I have suggested a better solution recently."
+  },
+  {
+    "phrase": "I haven't suggested a better solution recently."
+  },
+  {
+    "phrase": "Have I suggested a better solution recently?"
+  },
+  {
+    "phrase": "He has suggested a better solution recently."
+  },
+  {
+    "phrase": "He hasn't suggested a better solution recently."
+  },
+  {
+    "phrase": "Has he suggested a better solution recently?"
+  },
+  {
+    "phrase": "I have been suggesting a better solution for two hours."
+  },
+  {
+    "phrase": "I haven't been suggesting a better solution for two hours."
+  },
+  {
+    "phrase": "Have I been suggesting a better solution for two hours?"
+  },
+  {
+    "phrase": "He has been suggesting a better solution for two hours."
+  },
+  {
+    "phrase": "He hasn't been suggesting a better solution for two hours."
+  },
+  {
+    "phrase": "Has he been suggesting a better solution for two hours?"
+  },
+  {
+    "phrase": "I suggested a better solution yesterday."
+  },
+  {
+    "phrase": "I didn't suggest a better solution yesterday."
+  },
+  {
+    "phrase": "Did I suggest a better solution yesterday?"
+  },
+  {
+    "phrase": "He suggested a better solution yesterday."
+  },
+  {
+    "phrase": "He didn't suggest a better solution yesterday."
+  },
+  {
+    "phrase": "Did he suggest a better solution yesterday?"
+  },
+  {
+    "phrase": "I was suggesting a better solution at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't suggesting a better solution at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I suggesting a better solution at 8 PM yesterday?"
+  },
+  {
+    "phrase": "He was suggesting a better solution at 8 PM yesterday."
+  },
+  {
+    "phrase": "He wasn't suggesting a better solution at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was he suggesting a better solution at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had suggested a better solution before the meeting started."
+  },
+  {
+    "phrase": "I hadn't suggested a better solution before the meeting started."
+  },
+  {
+    "phrase": "Had I suggested a better solution before the meeting started?"
+  },
+  {
+    "phrase": "He had suggested a better solution before the meeting started."
+  },
+  {
+    "phrase": "He hadn't suggested a better solution before the meeting started."
+  },
+  {
+    "phrase": "Had he suggested a better solution before the meeting started?"
+  },
+  {
+    "phrase": "I had been suggesting a better solution for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been suggesting a better solution for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been suggesting a better solution for an hour before you arrived?"
+  },
+  {
+    "phrase": "He had been suggesting a better solution for an hour before you arrived."
+  },
+  {
+    "phrase": "He hadn't been suggesting a better solution for an hour before you arrived."
+  },
+  {
+    "phrase": "Had he been suggesting a better solution for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will suggest a better solution tomorrow."
+  },
+  {
+    "phrase": "I won't suggest a better solution tomorrow."
+  },
+  {
+    "phrase": "Will I suggest a better solution tomorrow?"
+  },
+  {
+    "phrase": "He will suggest a better solution tomorrow."
+  },
+  {
+    "phrase": "He won't suggest a better solution tomorrow."
+  },
+  {
+    "phrase": "Will he suggest a better solution tomorrow?"
+  },
+  {
+    "phrase": "I will be suggesting a better solution at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be suggesting a better solution at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be suggesting a better solution at this time tomorrow?"
+  },
+  {
+    "phrase": "He will be suggesting a better solution at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be suggesting a better solution at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be suggesting a better solution at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have suggested a better solution by next Friday."
+  },
+  {
+    "phrase": "I won't have suggested a better solution by next Friday."
+  },
+  {
+    "phrase": "Will I have suggested a better solution by next Friday?"
+  },
+  {
+    "phrase": "He will have suggested a better solution by next Friday."
+  },
+  {
+    "phrase": "He won't have suggested a better solution by next Friday."
+  },
+  {
+    "phrase": "Will he have suggested a better solution by next Friday?"
+  },
+  {
+    "phrase": "I will have been suggesting a better solution for three years by next month."
+  },
+  {
+    "phrase": "I won't have been suggesting a better solution for three years by next month."
+  },
+  {
+    "phrase": "Will I have been suggesting a better solution for three years by next month?"
+  },
+  {
+    "phrase": "He will have been suggesting a better solution for three years by next month."
+  },
+  {
+    "phrase": "He won't have been suggesting a better solution for three years by next month."
+  },
+  {
+    "phrase": "Will he have been suggesting a better solution for three years by next month?"
+  },
+  {
+    "phrase": "I raise important questions every day."
+  },
+  {
+    "phrase": "I don't raise important questions every day."
+  },
+  {
+    "phrase": "Do I raise important questions every day?"
+  },
+  {
+    "phrase": "She raises important questions every day."
+  },
+  {
+    "phrase": "She doesn't raise important questions every day."
+  },
+  {
+    "phrase": "Does she raise important questions every day?"
+  },
+  {
+    "phrase": "I am raising important questions right now."
+  },
+  {
+    "phrase": "I am not raising important questions right now."
+  },
+  {
+    "phrase": "Am I raising important questions right now?"
+  },
+  {
+    "phrase": "She is raising important questions right now."
+  },
+  {
+    "phrase": "She isn't raising important questions right now."
+  },
+  {
+    "phrase": "Is she raising important questions right now?"
+  },
+  {
+    "phrase": "I have raised important questions recently."
+  },
+  {
+    "phrase": "I haven't raised important questions recently."
+  },
+  {
+    "phrase": "Have I raised important questions recently?"
+  },
+  {
+    "phrase": "She has raised important questions recently."
+  },
+  {
+    "phrase": "She hasn't raised important questions recently."
+  },
+  {
+    "phrase": "Has she raised important questions recently?"
+  },
+  {
+    "phrase": "I have been raising important questions for two hours."
+  },
+  {
+    "phrase": "I haven't been raising important questions for two hours."
+  },
+  {
+    "phrase": "Have I been raising important questions for two hours?"
+  },
+  {
+    "phrase": "She has been raising important questions for two hours."
+  },
+  {
+    "phrase": "She hasn't been raising important questions for two hours."
+  },
+  {
+    "phrase": "Has she been raising important questions for two hours?"
+  },
+  {
+    "phrase": "I raised important questions yesterday."
+  },
+  {
+    "phrase": "I didn't raise important questions yesterday."
+  },
+  {
+    "phrase": "Did I raise important questions yesterday?"
+  },
+  {
+    "phrase": "She raised important questions yesterday."
+  },
+  {
+    "phrase": "She didn't raise important questions yesterday."
+  },
+  {
+    "phrase": "Did she raise important questions yesterday?"
+  },
+  {
+    "phrase": "I was raising important questions at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't raising important questions at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I raising important questions at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was raising important questions at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't raising important questions at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she raising important questions at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had raised important questions before the meeting started."
+  },
+  {
+    "phrase": "I hadn't raised important questions before the meeting started."
+  },
+  {
+    "phrase": "Had I raised important questions before the meeting started?"
+  },
+  {
+    "phrase": "She had raised important questions before the meeting started."
+  },
+  {
+    "phrase": "She hadn't raised important questions before the meeting started."
+  },
+  {
+    "phrase": "Had she raised important questions before the meeting started?"
+  },
+  {
+    "phrase": "I had been raising important questions for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been raising important questions for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been raising important questions for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been raising important questions for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been raising important questions for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been raising important questions for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will raise important questions tomorrow."
+  },
+  {
+    "phrase": "I won't raise important questions tomorrow."
+  },
+  {
+    "phrase": "Will I raise important questions tomorrow?"
+  },
+  {
+    "phrase": "She will raise important questions tomorrow."
+  },
+  {
+    "phrase": "She won't raise important questions tomorrow."
+  },
+  {
+    "phrase": "Will she raise important questions tomorrow?"
+  },
+  {
+    "phrase": "I will be raising important questions at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be raising important questions at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be raising important questions at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be raising important questions at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be raising important questions at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be raising important questions at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have raised important questions by next Friday."
+  },
+  {
+    "phrase": "I won't have raised important questions by next Friday."
+  },
+  {
+    "phrase": "Will I have raised important questions by next Friday?"
+  },
+  {
+    "phrase": "She will have raised important questions by next Friday."
+  },
+  {
+    "phrase": "She won't have raised important questions by next Friday."
+  },
+  {
+    "phrase": "Will she have raised important questions by next Friday?"
+  },
+  {
+    "phrase": "I will have been raising important questions for three years by next month."
+  },
+  {
+    "phrase": "I won't have been raising important questions for three years by next month."
+  },
+  {
+    "phrase": "Will I have been raising important questions for three years by next month?"
+  },
+  {
+    "phrase": "She will have been raising important questions for three years by next month."
+  },
+  {
+    "phrase": "She won't have been raising important questions for three years by next month."
+  },
+  {
+    "phrase": "Will she have been raising important questions for three years by next month?"
+  },
+  {
+    "phrase": "I pass the final exam every day."
+  },
+  {
+    "phrase": "I don't pass the final exam every day."
+  },
+  {
+    "phrase": "Do I pass the final exam every day?"
+  },
+  {
+    "phrase": "He passes the final exam every day."
+  },
+  {
+    "phrase": "He doesn't pass the final exam every day."
+  },
+  {
+    "phrase": "Does he pass the final exam every day?"
+  },
+  {
+    "phrase": "I am passing the final exam right now."
+  },
+  {
+    "phrase": "I am not passing the final exam right now."
+  },
+  {
+    "phrase": "Am I passing the final exam right now?"
+  },
+  {
+    "phrase": "He is passing the final exam right now."
+  },
+  {
+    "phrase": "He isn't passing the final exam right now."
+  },
+  {
+    "phrase": "Is he passing the final exam right now?"
+  },
+  {
+    "phrase": "I have passed the final exam recently."
+  },
+  {
+    "phrase": "I haven't passed the final exam recently."
+  },
+  {
+    "phrase": "Have I passed the final exam recently?"
+  },
+  {
+    "phrase": "He has passed the final exam recently."
+  },
+  {
+    "phrase": "He hasn't passed the final exam recently."
+  },
+  {
+    "phrase": "Has he passed the final exam recently?"
+  },
+  {
+    "phrase": "I have been passing the final exam for two hours."
+  },
+  {
+    "phrase": "I haven't been passing the final exam for two hours."
+  },
+  {
+    "phrase": "Have I been passing the final exam for two hours?"
+  },
+  {
+    "phrase": "He has been passing the final exam for two hours."
+  },
+  {
+    "phrase": "He hasn't been passing the final exam for two hours."
+  },
+  {
+    "phrase": "Has he been passing the final exam for two hours?"
+  },
+  {
+    "phrase": "I passed the final exam yesterday."
+  },
+  {
+    "phrase": "I didn't pass the final exam yesterday."
+  },
+  {
+    "phrase": "Did I pass the final exam yesterday?"
+  },
+  {
+    "phrase": "He passed the final exam yesterday."
+  },
+  {
+    "phrase": "He didn't pass the final exam yesterday."
+  },
+  {
+    "phrase": "Did he pass the final exam yesterday?"
+  },
+  {
+    "phrase": "I was passing the final exam at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't passing the final exam at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I passing the final exam at 8 PM yesterday?"
+  },
+  {
+    "phrase": "He was passing the final exam at 8 PM yesterday."
+  },
+  {
+    "phrase": "He wasn't passing the final exam at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was he passing the final exam at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had passed the final exam before the meeting started."
+  },
+  {
+    "phrase": "I hadn't passed the final exam before the meeting started."
+  },
+  {
+    "phrase": "Had I passed the final exam before the meeting started?"
+  },
+  {
+    "phrase": "He had passed the final exam before the meeting started."
+  },
+  {
+    "phrase": "He hadn't passed the final exam before the meeting started."
+  },
+  {
+    "phrase": "Had he passed the final exam before the meeting started?"
+  },
+  {
+    "phrase": "I had been passing the final exam for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been passing the final exam for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been passing the final exam for an hour before you arrived?"
+  },
+  {
+    "phrase": "He had been passing the final exam for an hour before you arrived."
+  },
+  {
+    "phrase": "He hadn't been passing the final exam for an hour before you arrived."
+  },
+  {
+    "phrase": "Had he been passing the final exam for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will pass the final exam tomorrow."
+  },
+  {
+    "phrase": "I won't pass the final exam tomorrow."
+  },
+  {
+    "phrase": "Will I pass the final exam tomorrow?"
+  },
+  {
+    "phrase": "He will pass the final exam tomorrow."
+  },
+  {
+    "phrase": "He won't pass the final exam tomorrow."
+  },
+  {
+    "phrase": "Will he pass the final exam tomorrow?"
+  },
+  {
+    "phrase": "I will be passing the final exam at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be passing the final exam at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be passing the final exam at this time tomorrow?"
+  },
+  {
+    "phrase": "He will be passing the final exam at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be passing the final exam at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be passing the final exam at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have passed the final exam by next Friday."
+  },
+  {
+    "phrase": "I won't have passed the final exam by next Friday."
+  },
+  {
+    "phrase": "Will I have passed the final exam by next Friday?"
+  },
+  {
+    "phrase": "He will have passed the final exam by next Friday."
+  },
+  {
+    "phrase": "He won't have passed the final exam by next Friday."
+  },
+  {
+    "phrase": "Will he have passed the final exam by next Friday?"
+  },
+  {
+    "phrase": "I will have been passing the final exam for three years by next month."
+  },
+  {
+    "phrase": "I won't have been passing the final exam for three years by next month."
+  },
+  {
+    "phrase": "Will I have been passing the final exam for three years by next month?"
+  },
+  {
+    "phrase": "He will have been passing the final exam for three years by next month."
+  },
+  {
+    "phrase": "He won't have been passing the final exam for three years by next month."
+  },
+  {
+    "phrase": "Will he have been passing the final exam for three years by next month?"
+  },
+  {
+    "phrase": "I sell handmade products every day."
+  },
+  {
+    "phrase": "I don't sell handmade products every day."
+  },
+  {
+    "phrase": "Do I sell handmade products every day?"
+  },
+  {
+    "phrase": "She sells handmade products every day."
+  },
+  {
+    "phrase": "She doesn't sell handmade products every day."
+  },
+  {
+    "phrase": "Does she sell handmade products every day?"
+  },
+  {
+    "phrase": "I am selling handmade products right now."
+  },
+  {
+    "phrase": "I am not selling handmade products right now."
+  },
+  {
+    "phrase": "Am I selling handmade products right now?"
+  },
+  {
+    "phrase": "She is selling handmade products right now."
+  },
+  {
+    "phrase": "She isn't selling handmade products right now."
+  },
+  {
+    "phrase": "Is she selling handmade products right now?"
+  },
+  {
+    "phrase": "I have sold handmade products recently."
+  },
+  {
+    "phrase": "I haven't sold handmade products recently."
+  },
+  {
+    "phrase": "Have I sold handmade products recently?"
+  },
+  {
+    "phrase": "She has sold handmade products recently."
+  },
+  {
+    "phrase": "She hasn't sold handmade products recently."
+  },
+  {
+    "phrase": "Has she sold handmade products recently?"
+  },
+  {
+    "phrase": "I have been selling handmade products for two hours."
+  },
+  {
+    "phrase": "I haven't been selling handmade products for two hours."
+  },
+  {
+    "phrase": "Have I been selling handmade products for two hours?"
+  },
+  {
+    "phrase": "She has been selling handmade products for two hours."
+  },
+  {
+    "phrase": "She hasn't been selling handmade products for two hours."
+  },
+  {
+    "phrase": "Has she been selling handmade products for two hours?"
+  },
+  {
+    "phrase": "I sold handmade products yesterday."
+  },
+  {
+    "phrase": "I didn't sell handmade products yesterday."
+  },
+  {
+    "phrase": "Did I sell handmade products yesterday?"
+  },
+  {
+    "phrase": "She sold handmade products yesterday."
+  },
+  {
+    "phrase": "She didn't sell handmade products yesterday."
+  },
+  {
+    "phrase": "Did she sell handmade products yesterday?"
+  },
+  {
+    "phrase": "I was selling handmade products at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't selling handmade products at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I selling handmade products at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was selling handmade products at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't selling handmade products at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she selling handmade products at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had sold handmade products before the meeting started."
+  },
+  {
+    "phrase": "I hadn't sold handmade products before the meeting started."
+  },
+  {
+    "phrase": "Had I sold handmade products before the meeting started?"
+  },
+  {
+    "phrase": "She had sold handmade products before the meeting started."
+  },
+  {
+    "phrase": "She hadn't sold handmade products before the meeting started."
+  },
+  {
+    "phrase": "Had she sold handmade products before the meeting started?"
+  },
+  {
+    "phrase": "I had been selling handmade products for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been selling handmade products for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been selling handmade products for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been selling handmade products for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been selling handmade products for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been selling handmade products for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will sell handmade products tomorrow."
+  },
+  {
+    "phrase": "I won't sell handmade products tomorrow."
+  },
+  {
+    "phrase": "Will I sell handmade products tomorrow?"
+  },
+  {
+    "phrase": "She will sell handmade products tomorrow."
+  },
+  {
+    "phrase": "She won't sell handmade products tomorrow."
+  },
+  {
+    "phrase": "Will she sell handmade products tomorrow?"
+  },
+  {
+    "phrase": "I will be selling handmade products at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be selling handmade products at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be selling handmade products at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be selling handmade products at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be selling handmade products at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be selling handmade products at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have sold handmade products by next Friday."
+  },
+  {
+    "phrase": "I won't have sold handmade products by next Friday."
+  },
+  {
+    "phrase": "Will I have sold handmade products by next Friday?"
+  },
+  {
+    "phrase": "She will have sold handmade products by next Friday."
+  },
+  {
+    "phrase": "She won't have sold handmade products by next Friday."
+  },
+  {
+    "phrase": "Will she have sold handmade products by next Friday?"
+  },
+  {
+    "phrase": "I will have been selling handmade products for three years by next month."
+  },
+  {
+    "phrase": "I won't have been selling handmade products for three years by next month."
+  },
+  {
+    "phrase": "Will I have been selling handmade products for three years by next month?"
+  },
+  {
+    "phrase": "She will have been selling handmade products for three years by next month."
+  },
+  {
+    "phrase": "She won't have been selling handmade products for three years by next month."
+  },
+  {
+    "phrase": "Will she have been selling handmade products for three years by next month?"
+  },
+  {
+    "phrase": "I require more time every day."
+  },
+  {
+    "phrase": "I don't require more time every day."
+  },
+  {
+    "phrase": "Do I require more time every day?"
+  },
+  {
+    "phrase": "It requires more time every day."
+  },
+  {
+    "phrase": "It doesn't require more time every day."
+  },
+  {
+    "phrase": "Does it require more time every day?"
+  },
+  {
+    "phrase": "I am requiring more time right now."
+  },
+  {
+    "phrase": "I am not requiring more time right now."
+  },
+  {
+    "phrase": "Am I requiring more time right now?"
+  },
+  {
+    "phrase": "It is requiring more time right now."
+  },
+  {
+    "phrase": "It isn't requiring more time right now."
+  },
+  {
+    "phrase": "Is it requiring more time right now?"
+  },
+  {
+    "phrase": "I have required more time recently."
+  },
+  {
+    "phrase": "I haven't required more time recently."
+  },
+  {
+    "phrase": "Have I required more time recently?"
+  },
+  {
+    "phrase": "It has required more time recently."
+  },
+  {
+    "phrase": "It hasn't required more time recently."
+  },
+  {
+    "phrase": "Has it required more time recently?"
+  },
+  {
+    "phrase": "I have been requiring more time for two hours."
+  },
+  {
+    "phrase": "I haven't been requiring more time for two hours."
+  },
+  {
+    "phrase": "Have I been requiring more time for two hours?"
+  },
+  {
+    "phrase": "It has been requiring more time for two hours."
+  },
+  {
+    "phrase": "It hasn't been requiring more time for two hours."
+  },
+  {
+    "phrase": "Has it been requiring more time for two hours?"
+  },
+  {
+    "phrase": "I required more time yesterday."
+  },
+  {
+    "phrase": "I didn't require more time yesterday."
+  },
+  {
+    "phrase": "Did I require more time yesterday?"
+  },
+  {
+    "phrase": "It required more time yesterday."
+  },
+  {
+    "phrase": "It didn't require more time yesterday."
+  },
+  {
+    "phrase": "Did it require more time yesterday?"
+  },
+  {
+    "phrase": "I was requiring more time at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't requiring more time at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I requiring more time at 8 PM yesterday?"
+  },
+  {
+    "phrase": "It was requiring more time at 8 PM yesterday."
+  },
+  {
+    "phrase": "It wasn't requiring more time at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was it requiring more time at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had required more time before the meeting started."
+  },
+  {
+    "phrase": "I hadn't required more time before the meeting started."
+  },
+  {
+    "phrase": "Had I required more time before the meeting started?"
+  },
+  {
+    "phrase": "It had required more time before the meeting started."
+  },
+  {
+    "phrase": "It hadn't required more time before the meeting started."
+  },
+  {
+    "phrase": "Had it required more time before the meeting started?"
+  },
+  {
+    "phrase": "I had been requiring more time for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been requiring more time for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been requiring more time for an hour before you arrived?"
+  },
+  {
+    "phrase": "It had been requiring more time for an hour before you arrived."
+  },
+  {
+    "phrase": "It hadn't been requiring more time for an hour before you arrived."
+  },
+  {
+    "phrase": "Had it been requiring more time for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will require more time tomorrow."
+  },
+  {
+    "phrase": "I won't require more time tomorrow."
+  },
+  {
+    "phrase": "Will I require more time tomorrow?"
+  },
+  {
+    "phrase": "It will require more time tomorrow."
+  },
+  {
+    "phrase": "It won't require more time tomorrow."
+  },
+  {
+    "phrase": "Will it require more time tomorrow?"
+  },
+  {
+    "phrase": "I will be requiring more time at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be requiring more time at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be requiring more time at this time tomorrow?"
+  },
+  {
+    "phrase": "It will be requiring more time at this time tomorrow."
+  },
+  {
+    "phrase": "It won't be requiring more time at this time tomorrow."
+  },
+  {
+    "phrase": "Will it be requiring more time at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have required more time by next Friday."
+  },
+  {
+    "phrase": "I won't have required more time by next Friday."
+  },
+  {
+    "phrase": "Will I have required more time by next Friday?"
+  },
+  {
+    "phrase": "It will have required more time by next Friday."
+  },
+  {
+    "phrase": "It won't have required more time by next Friday."
+  },
+  {
+    "phrase": "Will it have required more time by next Friday?"
+  },
+  {
+    "phrase": "I will have been requiring more time for three years by next month."
+  },
+  {
+    "phrase": "I won't have been requiring more time for three years by next month."
+  },
+  {
+    "phrase": "Will I have been requiring more time for three years by next month?"
+  },
+  {
+    "phrase": "It will have been requiring more time for three years by next month."
+  },
+  {
+    "phrase": "It won't have been requiring more time for three years by next month."
+  },
+  {
+    "phrase": "Will it have been requiring more time for three years by next month?"
+  },
+  {
+    "phrase": "I report the incident every day."
+  },
+  {
+    "phrase": "I don't report the incident every day."
+  },
+  {
+    "phrase": "Do I report the incident every day?"
+  },
+  {
+    "phrase": "He reports the incident every day."
+  },
+  {
+    "phrase": "He doesn't report the incident every day."
+  },
+  {
+    "phrase": "Does he report the incident every day?"
+  },
+  {
+    "phrase": "I am reporting the incident right now."
+  },
+  {
+    "phrase": "I am not reporting the incident right now."
+  },
+  {
+    "phrase": "Am I reporting the incident right now?"
+  },
+  {
+    "phrase": "He is reporting the incident right now."
+  },
+  {
+    "phrase": "He isn't reporting the incident right now."
+  },
+  {
+    "phrase": "Is he reporting the incident right now?"
+  },
+  {
+    "phrase": "I have reported the incident recently."
+  },
+  {
+    "phrase": "I haven't reported the incident recently."
+  },
+  {
+    "phrase": "Have I reported the incident recently?"
+  },
+  {
+    "phrase": "He has reported the incident recently."
+  },
+  {
+    "phrase": "He hasn't reported the incident recently."
+  },
+  {
+    "phrase": "Has he reported the incident recently?"
+  },
+  {
+    "phrase": "I have been reporting the incident for two hours."
+  },
+  {
+    "phrase": "I haven't been reporting the incident for two hours."
+  },
+  {
+    "phrase": "Have I been reporting the incident for two hours?"
+  },
+  {
+    "phrase": "He has been reporting the incident for two hours."
+  },
+  {
+    "phrase": "He hasn't been reporting the incident for two hours."
+  },
+  {
+    "phrase": "Has he been reporting the incident for two hours?"
+  },
+  {
+    "phrase": "I reported the incident yesterday."
+  },
+  {
+    "phrase": "I didn't report the incident yesterday."
+  },
+  {
+    "phrase": "Did I report the incident yesterday?"
+  },
+  {
+    "phrase": "He reported the incident yesterday."
+  },
+  {
+    "phrase": "He didn't report the incident yesterday."
+  },
+  {
+    "phrase": "Did he report the incident yesterday?"
+  },
+  {
+    "phrase": "I was reporting the incident at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't reporting the incident at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I reporting the incident at 8 PM yesterday?"
+  },
+  {
+    "phrase": "He was reporting the incident at 8 PM yesterday."
+  },
+  {
+    "phrase": "He wasn't reporting the incident at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was he reporting the incident at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had reported the incident before the meeting started."
+  },
+  {
+    "phrase": "I hadn't reported the incident before the meeting started."
+  },
+  {
+    "phrase": "Had I reported the incident before the meeting started?"
+  },
+  {
+    "phrase": "He had reported the incident before the meeting started."
+  },
+  {
+    "phrase": "He hadn't reported the incident before the meeting started."
+  },
+  {
+    "phrase": "Had he reported the incident before the meeting started?"
+  },
+  {
+    "phrase": "I had been reporting the incident for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been reporting the incident for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been reporting the incident for an hour before you arrived?"
+  },
+  {
+    "phrase": "He had been reporting the incident for an hour before you arrived."
+  },
+  {
+    "phrase": "He hadn't been reporting the incident for an hour before you arrived."
+  },
+  {
+    "phrase": "Had he been reporting the incident for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will report the incident tomorrow."
+  },
+  {
+    "phrase": "I won't report the incident tomorrow."
+  },
+  {
+    "phrase": "Will I report the incident tomorrow?"
+  },
+  {
+    "phrase": "He will report the incident tomorrow."
+  },
+  {
+    "phrase": "He won't report the incident tomorrow."
+  },
+  {
+    "phrase": "Will he report the incident tomorrow?"
+  },
+  {
+    "phrase": "I will be reporting the incident at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be reporting the incident at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be reporting the incident at this time tomorrow?"
+  },
+  {
+    "phrase": "He will be reporting the incident at this time tomorrow."
+  },
+  {
+    "phrase": "He won't be reporting the incident at this time tomorrow."
+  },
+  {
+    "phrase": "Will he be reporting the incident at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have reported the incident by next Friday."
+  },
+  {
+    "phrase": "I won't have reported the incident by next Friday."
+  },
+  {
+    "phrase": "Will I have reported the incident by next Friday?"
+  },
+  {
+    "phrase": "He will have reported the incident by next Friday."
+  },
+  {
+    "phrase": "He won't have reported the incident by next Friday."
+  },
+  {
+    "phrase": "Will he have reported the incident by next Friday?"
+  },
+  {
+    "phrase": "I will have been reporting the incident for three years by next month."
+  },
+  {
+    "phrase": "I won't have been reporting the incident for three years by next month."
+  },
+  {
+    "phrase": "Will I have been reporting the incident for three years by next month?"
+  },
+  {
+    "phrase": "He will have been reporting the incident for three years by next month."
+  },
+  {
+    "phrase": "He won't have been reporting the incident for three years by next month."
+  },
+  {
+    "phrase": "Will he have been reporting the incident for three years by next month?"
+  },
+  {
+    "phrase": "I decide on the best strategy every day."
+  },
+  {
+    "phrase": "I don't decide on the best strategy every day."
+  },
+  {
+    "phrase": "Do I decide on the best strategy every day?"
+  },
+  {
+    "phrase": "She decides on the best strategy every day."
+  },
+  {
+    "phrase": "She doesn't decide on the best strategy every day."
+  },
+  {
+    "phrase": "Does she decide on the best strategy every day?"
+  },
+  {
+    "phrase": "I am deciding on the best strategy right now."
+  },
+  {
+    "phrase": "I am not deciding on the best strategy right now."
+  },
+  {
+    "phrase": "Am I deciding on the best strategy right now?"
+  },
+  {
+    "phrase": "She is deciding on the best strategy right now."
+  },
+  {
+    "phrase": "She isn't deciding on the best strategy right now."
+  },
+  {
+    "phrase": "Is she deciding on the best strategy right now?"
+  },
+  {
+    "phrase": "I have decided on the best strategy recently."
+  },
+  {
+    "phrase": "I haven't decided on the best strategy recently."
+  },
+  {
+    "phrase": "Have I decided on the best strategy recently?"
+  },
+  {
+    "phrase": "She has decided on the best strategy recently."
+  },
+  {
+    "phrase": "She hasn't decided on the best strategy recently."
+  },
+  {
+    "phrase": "Has she decided on the best strategy recently?"
+  },
+  {
+    "phrase": "I have been deciding on the best strategy for two hours."
+  },
+  {
+    "phrase": "I haven't been deciding on the best strategy for two hours."
+  },
+  {
+    "phrase": "Have I been deciding on the best strategy for two hours?"
+  },
+  {
+    "phrase": "She has been deciding on the best strategy for two hours."
+  },
+  {
+    "phrase": "She hasn't been deciding on the best strategy for two hours."
+  },
+  {
+    "phrase": "Has she been deciding on the best strategy for two hours?"
+  },
+  {
+    "phrase": "I decided on the best strategy yesterday."
+  },
+  {
+    "phrase": "I didn't decide on the best strategy yesterday."
+  },
+  {
+    "phrase": "Did I decide on the best strategy yesterday?"
+  },
+  {
+    "phrase": "She decided on the best strategy yesterday."
+  },
+  {
+    "phrase": "She didn't decide on the best strategy yesterday."
+  },
+  {
+    "phrase": "Did she decide on the best strategy yesterday?"
+  },
+  {
+    "phrase": "I was deciding on the best strategy at 8 PM yesterday."
+  },
+  {
+    "phrase": "I wasn't deciding on the best strategy at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was I deciding on the best strategy at 8 PM yesterday?"
+  },
+  {
+    "phrase": "She was deciding on the best strategy at 8 PM yesterday."
+  },
+  {
+    "phrase": "She wasn't deciding on the best strategy at 8 PM yesterday."
+  },
+  {
+    "phrase": "Was she deciding on the best strategy at 8 PM yesterday?"
+  },
+  {
+    "phrase": "I had decided on the best strategy before the meeting started."
+  },
+  {
+    "phrase": "I hadn't decided on the best strategy before the meeting started."
+  },
+  {
+    "phrase": "Had I decided on the best strategy before the meeting started?"
+  },
+  {
+    "phrase": "She had decided on the best strategy before the meeting started."
+  },
+  {
+    "phrase": "She hadn't decided on the best strategy before the meeting started."
+  },
+  {
+    "phrase": "Had she decided on the best strategy before the meeting started?"
+  },
+  {
+    "phrase": "I had been deciding on the best strategy for an hour before you arrived."
+  },
+  {
+    "phrase": "I hadn't been deciding on the best strategy for an hour before you arrived."
+  },
+  {
+    "phrase": "Had I been deciding on the best strategy for an hour before you arrived?"
+  },
+  {
+    "phrase": "She had been deciding on the best strategy for an hour before you arrived."
+  },
+  {
+    "phrase": "She hadn't been deciding on the best strategy for an hour before you arrived."
+  },
+  {
+    "phrase": "Had she been deciding on the best strategy for an hour before you arrived?"
+  },
+  {
+    "phrase": "I will decide on the best strategy tomorrow."
+  },
+  {
+    "phrase": "I won't decide on the best strategy tomorrow."
+  },
+  {
+    "phrase": "Will I decide on the best strategy tomorrow?"
+  },
+  {
+    "phrase": "She will decide on the best strategy tomorrow."
+  },
+  {
+    "phrase": "She won't decide on the best strategy tomorrow."
+  },
+  {
+    "phrase": "Will she decide on the best strategy tomorrow?"
+  },
+  {
+    "phrase": "I will be deciding on the best strategy at this time tomorrow."
+  },
+  {
+    "phrase": "I won't be deciding on the best strategy at this time tomorrow."
+  },
+  {
+    "phrase": "Will I be deciding on the best strategy at this time tomorrow?"
+  },
+  {
+    "phrase": "She will be deciding on the best strategy at this time tomorrow."
+  },
+  {
+    "phrase": "She won't be deciding on the best strategy at this time tomorrow."
+  },
+  {
+    "phrase": "Will she be deciding on the best strategy at this time tomorrow?"
+  },
+  {
+    "phrase": "I will have decided on the best strategy by next Friday."
+  },
+  {
+    "phrase": "I won't have decided on the best strategy by next Friday."
+  },
+  {
+    "phrase": "Will I have decided on the best strategy by next Friday?"
+  },
+  {
+    "phrase": "She will have decided on the best strategy by next Friday."
+  },
+  {
+    "phrase": "She won't have decided on the best strategy by next Friday."
+  },
+  {
+    "phrase": "Will she have decided on the best strategy by next Friday?"
+  },
+  {
+    "phrase": "I will have been deciding on the best strategy for three years by next month."
+  },
+  {
+    "phrase": "I won't have been deciding on the best strategy for three years by next month."
+  },
+  {
+    "phrase": "Will I have been deciding on the best strategy for three years by next month?"
+  },
+  {
+    "phrase": "She will have been deciding on the best strategy for three years by next month."
+  },
+  {
+    "phrase": "She won't have been deciding on the best strategy for three years by next month."
+  },
+  {
+    "phrase": "Will she have been deciding on the best strategy for three years by next month?"
+  }
+]
